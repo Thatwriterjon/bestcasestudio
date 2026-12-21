@@ -69,9 +69,8 @@ import { studioClientLogos } from '../../data/logos';
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: brightness(0);
-    opacity: 0.72;
-    transition: opacity 0.15s, filter 0.15s;
+    opacity: 0.92;
+    transition: opacity 0.15s, transform 0.15s;
   }
   .logo.is-wide img {
     max-width: 184px;
@@ -82,8 +81,8 @@ import { studioClientLogos } from '../../data/logos';
     max-height: 20px;
   }
   .logo:hover img {
-    filter: none;
     opacity: 1;
+    transform: translateY(-1px);
   }
   .wordmark-fallback {
     font-family: var(--serif);
