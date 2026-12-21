@@ -10,26 +10,40 @@ const Tag = asLink ? 'a' : 'span';
 ---
 
 <Tag class="wordmark" {...asLink ? { href } : {}}>
-  bestcasestud<span class="dot" aria-hidden="true">.</span><span class="tld">io</span>
+  <svg
+    class="brand-mark"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 2000 2000"
+    width="28"
+    height="28"
+    aria-hidden="true"
+  >
+    <rect width="2000" height="2000" rx="140" fill="#292929" />
+    <path
+      fill="#ff7ae7"
+      d="M390 1524V999A525 525 0 0 1 915 474V667A332 332 0 0 0 583 999H915V1524ZM1088 1524V999A525 525 0 0 1 1613 474V667A332 332 0 0 0 1281 999H1613V1524Z"
+    />
+  </svg>
+  <span class="brand-name">Best Case Studio</span>
 </Tag>
 
 <style>
   .wordmark {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 22px;
-    letter-spacing: -0.01em;
+    font-size: 21px;
+    letter-spacing: -0.015em;
     color: var(--ink);
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+    white-space: nowrap;
   }
-  .wordmark .dot {
-    /* Defaults to pink; overridable via --wordmark-dot so the Nav can swap it to yellow when
-       it's sitting transparent over the pink hero (where pink-on-pink would vanish). */
-    color: var(--wordmark-dot, var(--pink));
-    font-weight: 700;
-  }
-  .wordmark .tld {
-    font-style: italic;
-    font-weight: 500;
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: block;
   }
 </style>

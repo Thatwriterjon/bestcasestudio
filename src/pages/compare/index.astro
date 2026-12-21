@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import MobileCta from '../../components/MobileCta.astro';
 import { pricingConfig } from '../../data/pricing.config';
 
-const { written, video } = pricingConfig;
+const { written, video, pack } = pricingConfig;
 
 /* Deep-dive cards + matrix rows. Facts here mirror the fact-checked figures used on the
    individual comparison pages — keep them in sync if a competitor's pricing changes. */
@@ -13,21 +13,21 @@ const comparisons = [
     name: 'Testimonial Hero',
     wedge: 'Accessible',
     blurb:
-      'The premium video incumbent, sold on annual credits. We win on price, speed, and getting the whole set from one interview.',
+      'The category leader for on-site film crews and enterprise advocacy. We win on single-story price ($4,500 vs $5,750 remote), 7 assets instead of 3, faster delivery (28 days vs ~45), and no credit tiers.',
   },
   {
     slug: 'best-case-studio-vs-uplift-content',
     name: 'Uplift Content',
     wedge: 'Complete',
     blurb:
-      'Excellent SaaS case-study writers. We add video, both testimonials, and social from the same conversation, for SaaS or services.',
+      'Excellent SaaS case-study writers. We add video, short cuts, social clips, and a LinkedIn carousel from the same conversation, for SaaS or services.',
   },
   {
     slug: 'best-case-studio-vs-storyvoice',
     name: 'StoryVoice',
     wedge: 'Real',
     blurb:
-      'An AI voice interview that drafts a written case study you finish yourself. We send a real human and produce video too.',
+      'An AI voice interview that drafts a written case study you finish yourself. We send a real human and produce video and social assets too.',
   },
   {
     slug: 'best-case-studio-vs-content-agencies',
@@ -49,18 +49,18 @@ const matrix = [
   {
     name: 'Best Case Studio',
     us: true,
-    get: 'Written case study, or written + video + social, from one interview',
-    price: `${written.price} written, ${video.price} written + video`,
-    time: '14 days',
+    get: '7 assets from one interview: written, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote, launch guide',
+    price: `${video.price} single · ${pack.price} 3-Story Pack (12 mos) · ${written.price} written-only`,
+    time: 'Within 28 days',
     who: 'B2B, mostly software, deals with a buying committee',
   },
   {
     name: 'Testimonial Hero',
     href: '/compare/best-case-studio-vs-testimonial-hero/',
-    get: 'Video testimonials (flagship) + written case studies',
-    price: '$5,750 remote story; $9,487–$12,190 on-site',
-    time: 'Weeks',
-    who: 'Funded marketing teams',
+    get: 'Remote "Test Drive" (3 assets: hero video, cutdown, AEO case study) or on-site film crew',
+    price: '$5,750 single remote · $12,190 on-site ($11,289 at Start); Storysnap credits $8,520–$120,400/yr',
+    time: '~45 days end-to-end',
+    who: 'Funded marketing teams & enterprise advocacy programs',
   },
   {
     name: 'Uplift Content',
@@ -105,12 +105,12 @@ const wedges = [
   {
     word: 'Complete',
     against: 'vs written specialists',
-    line: 'Uplift, Concurate, Ace. The full multi-format suite from one interview, not a single written asset or a subscription.',
+    line: 'Uplift, Concurate, Ace. Seven multi-format assets from one interview, not a single written asset or a subscription.',
   },
   {
     word: 'Accessible',
     against: 'vs premium video',
-    line: 'Testimonial Hero. Enterprise-grade proof at founder scale: fixed prices, two weeks, no annual credits or committee.',
+    line: 'Testimonial Hero. $1,250 cheaper per single remote story ($4,500 vs $5,750), 7 assets instead of 3, delivered in 28 days instead of ~45, with no credit tiers.',
   },
   {
     word: 'Focused',
@@ -144,7 +144,7 @@ const itemListSchema = {
       <p class="eyebrow mono">Compare</p>
       <h1>How Best Case Studio compares</h1>
       <p class="lede">
-        Six honest head-to-heads. Where each alternative is genuinely good, where it makes you
+        Five honest head-to-heads. Where each alternative is genuinely good, where it makes you
         trade something, and which job Best Case Studio is actually built for.
       </p>
       <MobileCta />
@@ -162,8 +162,10 @@ const itemListSchema = {
       </p>
       <p>
         We do done-for-you B2B case studies: when a prospect asks "why them?", you get an answer.
-        You tell us which customer, <a href="/pricing/">we handle the rest</a>, written from {written.price}
-        or written plus video from {video.price}, delivered in 14 days.
+        You tell us which customer, <a href="/pricing/">we handle the rest</a> — {video.price} for a
+        complete video, written, and social case study (7 assets from one interview), or {pack.price}
+        for a 3-Story Pack valid for 12 months, delivered within 28 days of the interview. Written-only
+        fallback available for {written.price}.
       </p>
       <p class="hub-note">
         Want the neutral rundown of the whole market, us included as one option among many? That
@@ -210,7 +212,7 @@ const itemListSchema = {
       </div>
       <p class="matrix-hint mono" aria-hidden="true">Swipe to see all columns →</p>
       <p class="matrix-foot mono">
-        Competitor pricing links to their own public pricing pages. Last checked: 10 November 2026.
+        Competitor pricing links to their own public pricing pages. Last checked: 20 December 2026.
         Tap any name for the full breakdown.
       </p>
     </div>
@@ -257,8 +259,8 @@ const itemListSchema = {
       <div class="cta-box">
         <h3>See what one conversation turns&nbsp;into.</h3>
         <p>
-          A real customer, on the record. Written from {written.price}, or written plus video from
-          {video.price}, delivered 14 days from the interview.
+          A real customer, on the record. {video.price} for a complete video, written, and social case
+          study ({pack.price} for a 3-Story Pack), delivered within 28 days of the interview.
         </p>
         <div class="cta-actions">
           <a href="/examples/saasydb-leadforce-solutions/" class="cta-btn">See a real example →</a>

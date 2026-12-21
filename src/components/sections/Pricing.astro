@@ -3,50 +3,54 @@ import SectionHead from '../SectionHead.astro';
 import Button from '../Button.astro';
 import { pricingConfig } from '../../data/pricing.config';
 
-const { written, video, monthly, guideNote } = pricingConfig;
+const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
 ---
 
 <section id="pricing">
   <div class="wrap">
-    <SectionHead title="Two things we make. <em>One way to buy more.</em>" />
+    <SectionHead title="One flagship format. <em>Two ways to buy.</em>" />
 
     <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-inner">
-          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{written.name}</span>
-          <h3>From the ask to your <em>approval</em>.</h3>
-          <div class="price-row">
-            <span class="price">{written.price}</span>
-          </div>
-          <span class="delivery-badge">Delivered {written.deliveryTime}</span>
-          <div class="included">
-            <h4>What you get</h4>
-            <ul>
-              {written.features.map((item) => (
-                <li><span>{item}</span></li>
-              ))}
-            </ul>
-          </div>
-          <Button href="/contact/" variant="primary">Book a call</Button>
-        </div>
-      </div>
-
       <div class="pricing-card featured">
         <div class="pricing-inner">
-          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{video.name}</span>
+          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{video.name} · Flagship</span>
           <h3>Written, video <em>and social</em>.</h3>
           <div class="price-row">
             <span class="price">{video.price}</span>
+            <span class="price-meta">one-off · no retainer</span>
           </div>
           <span class="delivery-badge">Delivered {video.deliveryTime}</span>
           <div class="included">
-            <h4>What you get</h4>
+            <h4>7 deliverables from one interview</h4>
             <ul>
               {video.features.map((item) => (
                 <li><span>{item}</span></li>
               ))}
             </ul>
           </div>
+          <p class="terms-note">{video.paymentTerms}</p>
+          <Button href="/contact/" variant="primary">Book a call</Button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-inner">
+          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{pack.name} · Save {pack.savings}</span>
+          <h3>Three stories, <em>at your own pace</em>.</h3>
+          <div class="price-row">
+            <span class="price">{pack.price}</span>
+            <span class="price-meta">{pack.perStoryPrice} per story</span>
+          </div>
+          <span class="delivery-badge">{pack.validity} · no monthly retainer</span>
+          <div class="included">
+            <h4>How the pack works</h4>
+            <ul>
+              {pack.features.map((item) => (
+                <li><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+          <p class="terms-note">{pack.paymentTerms}</p>
           <Button href="/contact/" variant="primary">Book a call</Button>
         </div>
       </div>
@@ -54,12 +58,8 @@ const { written, video, monthly, guideNote } = pricingConfig;
 
     <p class="guide-note">{guideNote}</p>
 
-    <div class="monthly-band">
-      <span class="monthly-label">Buying more than one?</span>
-      <p>
-        The monthly plan: {monthly.storiesPerMonth} stories a month, either type, {monthly.discountPercent}% off.
-        {monthly.rollover} <strong>{monthly.writtenPrice}</strong> for two written, or <strong>{monthly.videoPrice}</strong> for two video.
-      </p>
+    <div class="written-fallback">
+      <p>{writtenFallbackNote}</p>
     </div>
   </div>
 </section>
@@ -126,8 +126,6 @@ const { written, video, monthly, guideNote } = pricingConfig;
     letter-spacing: -0.02em;
     margin: 0;
     max-width: 18ch;
-    /* Reserves space for two lines so the price badge below lines up across both cards
-       regardless of how many lines this specific headline wraps to. */
     min-height: 68px;
   }
   .pricing-card h3 :global(em) {
@@ -136,7 +134,8 @@ const { written, video, monthly, guideNote } = pricingConfig;
   .price-row {
     display: flex;
     align-items: baseline;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
   }
   .price {
     font-family: var(--serif);
@@ -150,12 +149,20 @@ const { written, video, monthly, guideNote } = pricingConfig;
     display: inline-block;
     color: var(--ink);
   }
+  .price-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
   .delivery-badge {
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--pink);
+    color: #a6197e;
     font-weight: 500;
     display: block;
   }
@@ -200,6 +207,15 @@ const { written, video, monthly, guideNote } = pricingConfig;
     font-weight: 500;
   }
 
+  .terms-note {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
   .pricing-inner :global(.btn) {
     align-self: flex-start;
     margin-top: auto;
@@ -212,33 +228,22 @@ const { written, video, monthly, guideNote } = pricingConfig;
     font-size: 15px;
     line-height: 1.5;
     color: #cfcabd;
-    max-width: 60ch;
+    max-width: 64ch;
   }
 
-  .monthly-band {
-    margin-top: 40px;
-    padding-top: 32px;
-    border-top: 1px solid rgba(246, 243, 236, 0.2);
+  .written-fallback {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(246, 243, 236, 0.18);
   }
-  .monthly-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--pink);
-    font-weight: 500;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .monthly-band p {
+  .written-fallback p {
     margin: 0;
-    font-size: 17px;
-    line-height: 1.5;
-    max-width: 60ch;
-    color: var(--bg);
-  }
-  .monthly-band p strong {
-    font-weight: 600;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 68ch;
+    color: #cfcabd;
   }
 
   @media (max-width: 900px) {

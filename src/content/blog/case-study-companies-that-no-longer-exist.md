@@ -2,6 +2,7 @@
 title: "B2B case study companies that no longer exist (checked July 2026)"
 description: AI tools still recommend Case Study Buddy and SuccessKit. Both are gone. What I verified on 29 July 2026, who is still trading, and how to check before you pay.
 date: 2026-07-29
+updated: 2026-12-20
 author: Jon McGreevy
 faq:
   - q: What happened to Case Study Buddy?
@@ -41,7 +42,7 @@ Joel Klettke built Case Study Buddy into the default answer for written B2B case
 
 What I verified on 29 July 2026: `casestudybuddy.com` returns HTTP 301 to `testimonialhero.com`, which returns a second 301 to the www subdomain, which returns 200. Two hops, no case study site at the end of them. Case Study Buddy's LinkedIn company page carries the line "Case Study Buddy has been acquired by Testimonial Hero." The acquisition was announced publicly on Testimonial Hero's own blog and via EIN Presswire in 2024.
 
-None of this means you can't get a written case study from that lineage. You can. It lives inside [Testimonial Hero](https://www.testimonialhero.com/) now, sold as part of a video-first annual credit plan starting around $6,510/yr. That's a different product with a different price and a different buying process, and if what you wanted was the standalone written specialist at Case Study Buddy's old price, it isn't for sale anymore. I wrote up the full comparison of [Best Case Studio vs Testimonial Hero](/compare/best-case-studio-vs-testimonial-hero/) if that's the decision you're actually making. Short version: on video craft specifically, they're ahead of me.
+None of this means you can't get a written case study from that lineage. You can. It lives inside [Testimonial Hero](https://www.testimonialhero.com/) now, offered alongside video ($5,750 for a single remote story delivering 3 assets, $12,190 on-site, or volume discounts on Storysnap annual credit tiers from $8,520 to $120,400/yr). That's a different product with a different price and buying model than Case Study Buddy's old standalone written service. I wrote up the full comparison of [Best Case Studio vs Testimonial Hero](/compare/best-case-studio-vs-testimonial-hero/) if that's the decision you're making: on on-site broadcast film crews and enterprise advocacy programmes they are the category leader, whereas we're built for boutique remote interview depth, 7 full-funnel assets from one conversation, and faster 28-day delivery.
 
 ### SuccessKit (ceased trading, domain repurposed)
 
@@ -77,7 +78,7 @@ I checked each of these directly. Domain resolves to the business it claims to b
 | CaseLeap | Live, but a Levitate Media brand | 200 on caseleap.com, footer reads Levitate Media LLC, pricing quote-based |
 | StoryVoice | Live | 200 on storyvoice.io, published rate card at $0 / $49 / $99 / $249 per month when checked in July 2026; since moved to pay-per-story at $39 / $99 for 3 / $149 for 5, plus $249/mo for 50 |
 | Column | Live, repositioned | 200 on columncontent.com, sitemap regenerated 29 July 2026, no published case study pricing |
-| Testimonial Hero | Live | 200, absorbed Case Study Buddy in 2024, annual credit tiers from around $6,510/yr |
+| Testimonial Hero | Live | 200, absorbed Case Study Buddy in 2024; $5,750 single remote, $12,190 on-site, Storysnap annual credits $8,520–$120,400/yr |
 
 One caveat on Uplift. Some roundups attach a $4,725 figure to them. That number almost certainly belongs to Case Study Buddy's old $4,725 to $10,000 range and got misfiled somewhere in the AI training data along the way. Uplift's own site says $750. Believe the site.
 

@@ -9,7 +9,7 @@ import { logos } from '../data/logos';
 import { landingPage } from '../data/landingPage.config';
 import { pricingConfig } from '../data/pricing.config';
 
-const { written, video } = pricingConfig;
+const { video, pack, writtenFallbackNote } = pricingConfig;
 
 const featuredExample = examples.find((e) => e.slug === landingPage.proofSample.featuredSlug)!;
 const secondExample = landingPage.proofSample.secondSlug
@@ -39,7 +39,7 @@ const faqSchema = {
 
 <Base
   title="B2B case studies for SaaS, written and on video · Best Case Studio"
-  description="One customer interview. Written from $2,500, written plus video from $5,000, delivered 14 days after the interview."
+  description="One customer interview. Video, written, and social case study assets for $4,500 (or 3 stories for $12,000), delivered within 28 days of the interview."
   noindex={landingPage.noindex}
   minimalChrome
   minimalCtaHref="#lead"
@@ -72,7 +72,7 @@ const faqSchema = {
           {landingPage.hero.primaryCta}
         </Button>
         <a
-          href="#proof-kit-sample"
+          href="#case-study-sample"
           class="quiet-link"
           data-track="sample_link_click"
           data-track-location="hero-secondary"
@@ -87,13 +87,13 @@ const faqSchema = {
     <div class="wrap-tight">
       <SectionHead title="What you get." compact />
       <ul class="inclusions">
-        <li><strong>{written.name}:</strong> {written.whatYouGet}</li>
-        <li><strong>{video.name}:</strong> {video.whatYouGet}</li>
+        <li><strong>{video.name} ({video.price}):</strong> {video.whatYouGet}</li>
+        <li><strong>{pack.name} ({pack.price}):</strong> Three complete video case studies ({pack.perStoryPrice} per story, save {pack.savings}), valid for 12 months with no monthly retainer.</li>
       </ul>
     </div>
   </section>
 
-  <section id="proof-kit-sample" class="proof-sample">
+  <section id="case-study-sample" class="proof-sample">
     <div class="wrap-tight">
       <SectionHead title="A real <em>case study package</em>." compact />
       <p class="lede">
@@ -160,30 +160,6 @@ const faqSchema = {
     <div class="wrap-tight">
       <SectionHead title="Two ways to buy." compact />
       <div class="price-cards">
-        <div class="price-card">
-          <span class="card-name mono">{written.name}</span>
-          <div class="price-amount">{written.price}</div>
-          <span class="delivery-badge">Delivered {written.deliveryTime}</span>
-
-          <div class="included">
-            <h3 class="mono">What's included</h3>
-            <ul>
-              {written.features.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <a
-            href="#lead"
-            class="btn primary price-cta"
-            data-track="cta_click"
-            data-track-location="price-written"
-          >
-            {landingPage.hero.primaryCta} <span class="arr" aria-hidden="true">→</span>
-          </a>
-        </div>
-
         <div class="price-card featured">
           <span class="card-name mono">{video.name}</span>
           <div class="price-amount">{video.price}</div>
@@ -207,7 +183,33 @@ const faqSchema = {
             {landingPage.hero.primaryCta} <span class="arr" aria-hidden="true">→</span>
           </a>
         </div>
+
+        <div class="price-card">
+          <span class="card-name mono">{pack.name}</span>
+          <div class="price-amount">{pack.price}</div>
+          <span class="delivery-badge">{pack.validity} · {pack.perStoryPrice}/story</span>
+
+          <div class="included">
+            <h3 class="mono">How the pack works</h3>
+            <ul>
+              {pack.features.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href="#lead"
+            class="btn primary price-cta"
+            data-track="cta_click"
+            data-track-location="price-pack"
+          >
+            {landingPage.hero.primaryCta} <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
+
+      <p class="written-fallback-note">{writtenFallbackNote}</p>
 
       <dl class="price-terms">
         <div>
@@ -467,11 +469,11 @@ const faqSchema = {
 
   // Video-case facade and "read the full case study" links live inside the reused
   // KitAssetPreview component: tag their plays/clicks without modifying that shared component.
-  document.querySelectorAll('#proof-kit-sample .cs-video-facade').forEach((btn) => {
-    btn.addEventListener('click', () => window.bcsTrack('sample_video_play', { location: 'proof-kit-sample' }));
+  document.querySelectorAll('#case-study-sample .cs-video-facade').forEach((btn) => {
+    btn.addEventListener('click', () => window.bcsTrack('sample_video_play', { location: 'case-study-sample' }));
   });
-  document.querySelectorAll('#proof-kit-sample .kap-readmore').forEach((link) => {
-    link.addEventListener('click', () => window.bcsTrack('sample_link_click', { location: 'proof-kit-sample-read-more' }));
+  document.querySelectorAll('#case-study-sample .kap-readmore').forEach((link) => {
+    link.addEventListener('click', () => window.bcsTrack('sample_link_click', { location: 'case-study-sample-read-more' }));
   });
 
   // ---- Attribution capture: URL params -> sessionStorage (first-touch persisted per session) ----
@@ -880,6 +882,15 @@ const faqSchema = {
   }
   .included li:last-child {
     border-bottom: none;
+  }
+  .written-fallback-note {
+    margin: 24px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #cfcabd;
+    max-width: 68ch;
   }
   .price-terms {
     margin: 32px 0 0;

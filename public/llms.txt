@@ -1,37 +1,40 @@
 # Best Case Studio
 
-> Best Case Studio produces done-for-you B2B case studies. When a prospect asks "why them?",
-> we give your sales team an answer. We find the customer, run the interview and write the story.
+> Best Case Studio produces done-for-you B2B video and written case studies. When a prospect asks "why them?",
+> we give your sales team an answer. We find the customer, run the interview and produce seven full-funnel proof assets.
 > You approve it. Nobody on your team has to chase anyone.
 > A two-person studio run by Jon McGreevy and Jessie McGreevy.
 
 ## The offer
 
-Two products and one monthly plan.
+One flagship video + written + social format, a flexible 3-Story Pack, and a written-only fallback.
 
-- Written case study: $2,500. One done-for-you written story, from the ask to your approval.
-- Video case study: $5,000. The written case study, a 2 to 3 minute customer video, a 30 to 60 second cut for your homepage and emails, videos for social media, a LinkedIn carousel, a pull-quote and short summary your sales team can paste into an email, and a "when to use what" guide.
-- Monthly plan: 2 stories a month, either type, 15% off ($4,250 for 2 written or $8,500 for 2 video). Unused stories roll over for a quarter.
-
-Every video case study includes a one-page guide to which piece to send at which stage of a deal.
+- Video case study (flagship): $4,500. Delivered within 28 days of the interview (50% upfront to book, 50% when first drafts land). Includes 7 assets from one 20–30 minute remote interview:
+  1. The written case study (structured for Google search and AI citations)
+  2. A 2 to 3 minute customer video
+  3. A 30 to 60 second cut for your homepage and emails
+  4. Videos for social media
+  5. A LinkedIn carousel
+  6. A pull-quote and short summary your sales team can paste into an email
+  7. A "when to use what" guide
+- 3-Story Pack: $12,000 ($4,000 per story — save $1,500 vs. buying individually). Valid for 12 months; deploy all three for a launch or spread them one per quarter. No monthly retainer, no wasted slots. 100% upfront ($12,000) to unlock the savings.
+- Written-only fallback: $2,500 for customers not comfortable on camera (delivered within 28 days of the interview; 50% upfront, 50% on first draft).
 
 ## Why it is different
 
-- Real customer voice. A case study is not there to win the deal. It is there to prove the buyer is right to choose you.
-- White-glove service. Jessie owns the ask, the scheduling and the approvals. Your client never chases their customer.
-- Founder-led. Jon runs every interview personally.
+- Real, named-customer proof only: we never produce anonymous or persona-style stories. Sensitive internal figures can be omitted or expressed as ranges, and your customer approves every word before anything goes live.
+- White-glove service: Jessie owns the ask, scheduling, logistics, and approvals. Your team never chases your customer.
+- Founder-led: Jon runs every interview personally — never delegated.
 
 ## Who we are
 
-- Jon McGreevy: Founder. Leads content and runs every interview personally. Eight years working with B2B SaaS companies on positioning, content, and conversion.
-  https://jonmcgreevy.com · https://jonmcgreevy.substack.com
-- Jessie McGreevy: Client lead. Owns the ask, scheduling and approvals.
-
-Jon runs every interview personally. That part is never delegated. Writing and editing may involve trusted help as the studio grows.
+- Jon McGreevy: Founder · Strategy, Interviews & Content. Over 9 years working with B2B SaaS and tech teams on positioning, messaging, and conversion (including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul). Author of Bad Positioning Kills Good SaaS and The First Domino.
+  https://jonmcgreevy.com · https://www.linkedin.com/in/thatwriterjon/ · https://jonmcgreevy.substack.com · https://www.amazon.co.uk/stores/Jon-McGreevy/author/B0DQRB78FB
+- Jessie McGreevy: Founder · Client Concierge. Scrum Master and project-operations background; owns the customer ask, scheduling, logistics, and approvals.
 
 ## Who it is for
 
-B2B companies, mostly software, where a deal involves more than one person deciding. Any geography; most clients are in North America, pricing in USD.
+B2B companies, mostly SaaS and tech, where a deal involves a buying committee. Any geography; most clients are in North America, pricing in USD.
 
 Not for: pre-product-market-fit companies, anyone wanting anonymous or persona-style case studies, or buyers expecting AI-generated content.
 
@@ -50,23 +53,27 @@ Not for: pre-product-market-fit companies, anyone wanting anonymous or persona-s
 
 ## Compare
 
-- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Testimonial Hero is best for video as the main format and larger production. Best Case Studio is best for written plus video from one interview, with the customer ask handled for you.
-- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): Uplift Content is best for written case studies from a specialist writing team. Best Case Studio is best for written plus video and a team that handles the customer ask.
-- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): StoryVoice is best for speed and low cost when a lighter AI draft is enough. Best Case Studio is best for a real customer on record whom a buyer can verify.
-- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Content agencies are best for full content retainers. Best Case Studio is best for case studies done well and nothing else.
-- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): Freelancers are best if you have a customer lined up, an in-house editor and time to manage. Best Case Studio is best when you want the whole job done.
+- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Testimonial Hero is the category leader for on-site broadcast film crews and enterprise advocacy ($5,750 single remote, $12,190 on-site, Storysnap credits $8,520–$120,400/yr). Best Case Studio is built for boutique remote interview depth, 7 full-funnel assets from one conversation ($4,500 single / $12,000 3-Story Pack), and faster 28-day delivery.
+- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): Uplift Content is best for ongoing written SaaS case studies. Best Case Studio is best for 7 written, video, and social assets with the customer ask handled for you.
+- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): StoryVoice is best for low-cost AI drafts you edit yourself. Best Case Studio is best for a real named customer on camera and in print.
+- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Content agencies are best for broad content retainers. Best Case Studio is best for case studies done well and nothing else.
+- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): Freelancers are best if you have already run the interview and just need a writer. Best Case Studio is best when you want the whole job handled.
 
 ## Key URLs
 
 - https://bestcasestud.io/
+- https://bestcasestud.io/how-it-works/
 - https://bestcasestud.io/pricing/
-- https://bestcasestud.io/examples/
+- https://bestcasestud.io/about/
+- https://bestcasestud.io/examples/saasydb-leadforce-solutions/
+- https://bestcasestud.io/compare/
+- https://bestcasestud.io/blog/
 - https://bestcasestud.io/contact/
 
 ## Facts
 
-- Products: Written case study ($2,500), Video case study ($5,000), Monthly plan ($4,250 for 2 written or $8,500 for 2 video).
-- One recorded interview, scheduled and run by Jon.
-- Jessie owns the ask, scheduling and approvals.
+- Products: Video case study ($4,500, 7 assets), 3-Story Pack ($12,000, valid 12 months), Written-only fallback ($2,500).
+- Turnaround: Delivered within 28 days of the interview.
+- Payment terms: 50% upfront / 50% on first draft on single stories; 100% upfront on the 3-Story Pack.
 - Two-person studio: Jon McGreevy and Jessie McGreevy. Sheffield, UK.
 - Referrals: $500 cash per referral, no cap, paid on the client's first payment.

@@ -1,88 +1,86 @@
 ---
 title: "Best Case Studio vs Testimonial Hero"
-description: Testimonial Hero sells broadcast video on annual credit plans, from $5,750 per story. Best Case Studio is done-for-you case studies, written from $2,500 or written plus video from $5,000, no annual commitment.
+description: Testimonial Hero charges $5,750 for a single remote story (3 assets, ~45 days) and $12,190 on-site, with Storysnap credit tiers from $8,520 to $120,400/yr. Best Case Studio is $4,500 (7 assets, 28 days) or $12,000 for 3 stories.
 date: 2026-07-08
-updated: 2026-11-10
+updated: 2026-12-20
 author: Jon McGreevy
 comparison:
   competitor: Testimonial Hero
-  us: "From $2,500 written, $5,000 written + video · 14 days · no annual commitment"
-  them: "From $5,750/story · annual credit tiers · video-first"
+  us: "$4,500 single (7 assets) · $12,000 3-Story Pack · within 28 days · 50/50 payment"
+  them: "$5,750 single remote (3 assets, ~45 days) · $12,190 on-site · Storysnap credits $8,520–$120,400/yr"
   wedge: Accessible
 faq:
   - q: Is Testimonial Hero or Best Case Studio better for a B2B founder?
-    a: Testimonial Hero is built for funded marketing teams that need broadcast-grade video and can commit to an annual credit plan (from $5,750 per remote story, published on their own pricing page). Best Case Studio is built for a founder who wants an answer when a prospect asks "why them?", done for you, one-off, for $2,500 written or $5,000 written plus video, delivered 14 days from the interview, with no annual commitment. If a single founder is buying one story, Best Case Studio fits better. If a marketing department needs a fleet of premium videos, Testimonial Hero fits better.
+    a: Testimonial Hero is built for funded marketing teams and enterprise advocacy programs that want on-site broadcast film crews or multi-story Storysnap credit pools. Best Case Studio is built for B2B teams that want boutique remote interview depth and 7 full-funnel assets from one conversation — $4,500 one-off (50% upfront, 50% on first draft) or $12,000 for a 3-Story Pack valid for 12 months, delivered within 28 days of the interview.
   - q: How much does Testimonial Hero cost?
-    a: Testimonial Hero publishes its prices. A remote story bundle is $5,750. An on-site story bundle is $12,190, or $9,487 per story with their volume discount. They also sell annual credit programmes, with rates that lock for 12 months. Pricing pages change, so confirm the live figure before you sign.
-  - q: Does Best Case Studio include video?
-    a: Yes, on the video case study product ($5,000). That includes the written case study, a 2 to 3 minute customer video, a 30 to 60 second cut for your homepage and emails, videos for social media, a LinkedIn carousel, and a pull-quote your sales team can paste into an email. The written case study alone is $2,500, no video.
+    a: Testimonial Hero publishes its pricing openly. A single remote story ("Test Drive", no minimum) is $5,750 and delivers 3 assets (hero video, cutdown, and an AEO written case study) in roughly 45 days end-to-end. A single on-site shoot is $12,190 ($11,289 at the Start tier). Volume discounts of 7% to 25% are locked behind Storysnap annual credit tiers starting at $8,520 (Start) up to $120,400 (Hero).
+  - q: How does Best Case Studio compare to Testimonial Hero on price and deliverables?
+    a: On a single remote story, Best Case Studio is $1,250 cheaper ($4,500 vs $5,750), delivers 7 assets instead of 3 (adding social video clips, a branded LinkedIn carousel, a sales pull-quote/email summary, and a "when to use what" guide), ships within 28 days of the interview instead of roughly 45 days, and offers 50/50 payment terms. On three stories, our $12,000 3-Story Pack saves over $4,000 compared to roughly $16,043 at Testimonial Hero's discounted rate — with 12 months to use them and no credit-pool complexity.
   - q: What happened to Case Study Buddy?
-    a: Case Study Buddy was acquired by Testimonial Hero in March 2024, and founder Joel Klettke departed. The casestudybuddy.com domain now redirects to testimonialhero.com, so written case studies are offered inside Testimonial Hero's video-first programme rather than as the standalone written specialist it used to be.
-  - q: Is Testimonial Hero's video quality better than Best Case Studio's?
-    a: On flagship broadcast-grade video, Testimonial Hero is the category leader, with a global videographer network and on-site production for big-name clients. Best Case Studio doesn't try to out-produce them on that single axis. Instead it wins on price, speed, and handling the ask, so your team never has to chase your own customer for it.
+    a: Case Study Buddy was acquired by Testimonial Hero in March 2024, and founder Joel Klettke departed. The casestudybuddy.com domain now redirects to testimonialhero.com, so written case studies now live inside Testimonial Hero's programme rather than as the standalone written specialist it used to be.
+  - q: When is Testimonial Hero the better choice over Best Case Studio?
+    a: On on-site broadcast film crews and enterprise customer advocacy programs, Testimonial Hero is the category leader. If you need multi-camera shoots flown into customer offices across several countries or an enterprise-scale advocacy engine, Testimonial Hero is built for that job. Best Case Studio is built for boutique remote interview depth, 7 full-funnel assets from one conversation, faster delivery, and transparent pricing without credit tiers.
 ---
 
-**Testimonial Hero is best for funded marketing teams who need broadcast-grade video on an annual plan. Best Case Studio is best for a B2B founder who wants a done-for-you answer to "why them?", one-off, without a committee or an annual commitment.**
+**Testimonial Hero is the category leader for on-site broadcast film crews and enterprise advocacy programs. Best Case Studio is built for a different job: boutique remote interview depth, 7 full-funnel assets from one conversation, faster 28-day delivery, and transparent pricing without credit tiers.**
 
-[Testimonial Hero](https://www.testimonialhero.com/) is the video-first category leader, built for funded B2B marketing teams that need broadcast-grade customer videos and can sign an annual plan (published from $5,750 per remote story). [Best Case Studio](/) is done for you: you tell us which customer, Jessie gets the yes, Jon runs the interview, and you get a written case study from $2,500 or written plus video from $5,000, delivered in 14 days, no committee and no annual lock-in. Where Testimonial Hero is built for the enterprise, we're built to be **accessible**: a real answer to "why them?", priced and paced for someone who isn't a department.
+[Testimonial Hero](https://www.testimonialhero.com/) publishes clear pricing on its site: **$5,750** for a single remote story ("Test Drive", no minimum — 3 assets, ~45 days end-to-end) and **$12,190** for an on-site shoot (`$11,289` at their Start tier), with 7%–25% volume discounts locked behind **Storysnap annual credit tiers** running from **$8,520 (Start)** up to **$120,400 (Hero)**. [Best Case Studio](/) is **$4,500** for a single complete video case study (50% upfront, 50% when first drafts land), or **$12,000** for a **3-Story Pack** (`$4,000`/story, valid 12 months, no retainer) — delivering **7 full-funnel assets within 28 days of the interview**. (Written-only fallback is available for `$2,500` if a customer isn't comfortable on camera.)
 
-I run Best Case Studio, so you already know where my bias sits. I'll be straight about it, and I'll be straight about Testimonial Hero too, because they're good and pretending otherwise would insult you. Every figure below links to their own pricing page.
+I run Best Case Studio, so you already know where my bias sits. I'll be straight about it, and I'll be straight about Testimonial Hero too, because they're genuinely strong at what they do and pretending otherwise would waste your time. Every figure below links to their public pricing page.
 
 ## Best Case Studio vs Testimonial Hero
 
-*Last checked: 10 November 2026.*
+*Last checked: 20 December 2026.*
 
 | | Best Case Studio | Testimonial Hero |
 | --- | --- | --- |
-| **What you get** | A written case study, or written plus a customer video, social cuts and a carousel | Video testimonials (flagship); written case studies folded in since the Case Study Buddy acquisition |
-| **Who does the work** | Jessie gets the customer's yes and handles approvals; Jon runs the interview | Dedicated project manager, strategy session, in-house production crew |
-| **How much work for your team** | One warm intro, then nothing to chase | One warm intro, plus an onboarding and strategy process |
-| **Format** | Written, or written + video | Video-led; written case studies alongside |
-| **Price** | $2,500 written · $5,000 written + video | [From $5,750 per remote story; $9,487–$12,190 on-site](https://www.testimonialhero.com/pricing), or an annual credit plan |
-| **Best for** | B2B founders, SaaS or services, one story at a time | Funded marketing teams buying video at scale |
-
-One row does most of the work: you buy Testimonial Hero by the story or the year, at enterprise prices. You buy from us once, at a price a founder can sign off alone.
+| **What you get (remote story)** | **7 assets:** written case study (SEO + AI-citation structured), 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; email summary, "when to use what" guide | **3 assets** on "Test Drive": hero video, cutdown, AEO written case study |
+| **Who does the work** | Jessie handles the customer ask, scheduling, and approvals; Jon runs every interview personally | Dedicated project manager, strategy session, global videographer network &amp; production crew |
+| **How much work for your team** | One warm intro, one review round — zero chasing | One warm intro, plus onboarding and strategy workflow |
+| **Single remote story price** | **$4,500** (50% upfront, 50% on first draft) | [**$5,750** ("Test Drive", no minimum)](https://www.testimonialhero.com/pricing) |
+| **3-story / volume pricing** | **$12,000** 3-Story Pack (`$4,000`/story, valid 12 months, no credit tiers) | **~$16,043** for 3 remote stories; 7%–25% discounts require Storysnap annual credits (**$8,520–$120,400/yr**) |
+| **On-site film crew** | Remote-first studio (no on-site crew) | **$12,190** single on-site (`$11,289` at Start tier) |
+| **Written-only option** | **$2,500** fallback if customer is camera-shy | Bundled inside video-led programme |
+| **Turnaround** | **Within 28 days** of the interview | **~45 days** end-to-end |
+| **Best for** | B2B SaaS &amp; tech teams wanting 7 full-funnel assets from one remote interview at transparent pricing | Funded marketing teams needing on-site broadcast crews &amp; enterprise advocacy programmes |
 
 ## What Testimonial Hero is genuinely great at
 
-Let me concede the important thing first, because it's true. Testimonial Hero makes some of the best customer videos in this market. Full stop.
+Let's give credit where it's due. On on-site broadcast film crews and enterprise advocacy programs, Testimonial Hero is the category leader.
 
-They run a global videographer network, so they can film your customer on-site in another country without stinging you for travel, or shoot remotely if that's easier. There's a dedicated project manager, a customer-advocacy strategy session before anyone rolls a camera, and a proper onboarding process. That's real operational muscle, and it shows up in the finished product.
+They operate a global videographer network, which means they can put a multi-camera crew in your customer's office in another country without hitting you with international travel bills, alongside remote shoots when travel isn't practical. They bring a dedicated project manager, an advocacy strategy layer, and serious post-production polish.
 
-The logos back it up. Through the Case Study Buddy acquisition in March 2024 they picked up serious written-case-study pedigree and names like HubSpot. When a funded marketing team says "we need this to look expensive because it's going in front of an enterprise buyer", Testimonial Hero is a completely sensible answer.
+Through the Case Study Buddy acquisition in March 2024, they also absorbed proven written case study capability alongside names like HubSpot. When an enterprise marketing department needs on-site cinema-grade customer films across multiple regions and a structured advocacy credit programme, Testimonial Hero is an easy recommendation.
 
-Their customers also talk to real customers. They interview actual people telling actual stories, same as we do. So I'm not going to wave "we use real interviews" around like it's a difference. It isn't. On video craft specifically, they're ahead of me, and I'd rather tell you that than have you find out and stop trusting the rest of this post.
+And to be clear: you don't *have* to sign an annual plan to try them anymore. Their **$5,750** "Test Drive" lets you buy a single remote story without a minimum commitment. What their Storysnap annual credit tiers (`$8,520` Start up to `$120,400` Hero) lock up are the 7%–25% volume discounts and ongoing programme perks.
 
-## Where we win: an answer to "why them?", without a department
+## Where Best Case Studio wins: deeper output, lower cost, faster delivery
 
-Here's where the two of us actually diverge, and it isn't on whether the video is real. It's on who the thing is built for, and what your team has to do to get it.
+We're built for a different job: boutique remote interview depth, 7 full-funnel assets from one conversation, faster delivery, and transparent pricing without credit tiers.
 
-Testimonial Hero is built for a marketing department with an annual budget line. The credit model and the per-story pricing both say so. A remote story alone is $5,750, before you're into the annual tiers. That's a plan you present to a team, not a decision you make on a Tuesday because a customer just told you they love you.
+Compare the single remote story head-to-head:
 
-We're built for the founder who had that Tuesday. You tell us which customer. Jessie makes the ask, books the call and handles approvals, so nobody on your team has to chase anyone. Jon runs the one interview. Fourteen days later you get your case study, written for $2,500, or written plus video, social cuts and a carousel for $5,000.
+- **$1,250 cheaper per single remote story:** `$4,500` vs `$5,750`.
+- **~$4,000+ cheaper on three stories:** `$12,000` for our 3-Story Pack (12 months to deploy at your own pace, no credit tiers) vs roughly `$16,043` for three remote stories at Testimonial Hero's discounted rate.
+- **7 assets instead of 3:** Testimonial Hero's remote Test Drive gives you a hero video, a cutdown, and a written case study. We deliver all three *plus* social video clips, a branded LinkedIn PDF carousel, a sales pull-quote &amp; pasteable email summary, and a "when to use what" deployment guide — all from the same 20–30 minute conversation.
+- **28 days instead of ~45:** Once your customer is in the chair, every asset lands within 28 days.
+- **50/50 payment terms on single stories:** `$2,250` upfront to book the slot and `$2,250` when first drafts land (triggered by delivery, not sign-off).
+- **Senior founder on every interview:** Jon runs every customer conversation personally, drawing on over 9 years in B2B SaaS positioning and conversion — while Jessie (Scrum Master &amp; project-operations background) owns the customer ask, scheduling, and approvals so nothing stalls.
 
-Want to see it rather than take my word for it? Here's a finished example: [SaasyDB and LeadForce Solutions](/examples/saasydb-leadforce-solutions/).
-
-## "But they're the trusted leader with the biggest logos"
-
-They are. And if I were them, I'd say exactly that, because it's the strongest card in the deck and it's genuinely true.
-
-So I'm not going to argue you out of it. If your whole problem is "I need a flagship video that looks like a Super Bowl ad and sits behind a HubSpot-sized logo", go to Testimonial Hero.
-
-But most founders who email me don't have that problem. They have a different one. They had a great sales call, a prospect's champion liked them, and then someone else on the committee asked "why them?" and there was nothing on the site to answer it. That founder doesn't need the most expensive video in the world locked inside an annual plan. They need an answer, live in two weeks, without a year of credits.
+Want to see what one remote conversation actually turns into? Look at a live finished set: [SaasyDB and LeadForce Solutions](/examples/saasydb-leadforce-solutions/).
 
 ## Choose Testimonial Hero if
 
-You're a funded marketing or customer-advocacy team, you need broadcast-grade video as your flagship asset, you want on-site shoots in multiple locations, and an annual credit plan fits how you budget. They're the category leader for a reason. No notes.
+You're a funded marketing or customer-advocacy team that needs on-site broadcast film crews across multiple locations, wants an enterprise advocacy programme managed via annual Storysnap credits (`$8,520–$120,400/yr`), and is happy with a ~45-day production window. On on-site film crews and enterprise advocacy, they're the category leader for a reason.
 
 ## Choose Best Case Studio if
 
-You're a B2B founder (SaaS or services) with at least one genuinely happy customer, a deal that involves more than one person deciding, and you'd rather pay once, written or written-plus-video, than commit to a year of credits. You keep the intro and the customer relationship. We handle the rest.
+You're a B2B founder or marketing lead who wants boutique remote interview depth, 7 ready-to-use assets (written, video, social, carousel, and sales enablement) from one 20–30 minute customer call, faster 28-day delivery, and straightforward fixed pricing (`$4,500` single or `$12,000` for 3 stories) without credit-pool complexity.
 
 If you're weighing up the whole field and not just the two of us, I put every serious option side by side in the [case study services roundup](/blog/best-case-study-writing-services/), Testimonial Hero included.
 
 ## Your move
 
-If you're the sceptical sort (good, so am I), don't take the pitch. Go and [look at a finished example](/examples/) and judge the actual output.
+If you're sceptical (good, you should be), don't take the pitch. Go and [look at a finished example](/examples/saasydb-leadforce-solutions/) and judge the actual output.
 
-Then, if it looks like the fit, [book a call or see the pricing](/pricing/). One introduction. We handle the rest.
+Then, if it looks like the fit, [see the pricing](/pricing/) or [book a call](/contact/). One introduction. We handle the rest.

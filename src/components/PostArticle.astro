@@ -1,6 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
+import { pricingConfig } from '../data/pricing.config';
+
+const { video, pack } = pricingConfig;
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -65,10 +68,14 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
         <div class="author-info">
           <p class="author-name">{post.data.author}</p>
           <p class="author-bio">
-            Founder of Best Case Studio. Eight years experience writing copy and content for B2B
-            SaaS companies including Google, Elastic, and Scoro. Co-host of the SaaSy as F*ck podcast.
+            Founder of Best Case Studio. Over 9 years working with B2B SaaS and tech teams on
+            positioning, messaging, and conversion — including Google, Elastic, Float, Scoro, and
+            ISMS.online.
           </p>
-          <a href="https://www.linkedin.com/in/thatwriterjon/" class="author-link mono" rel="noopener" target="_blank">LinkedIn →</a>
+          <div class="author-links">
+            <a href="/about/" class="author-link mono">About the studio →</a>
+            <a href="https://www.linkedin.com/in/thatwriterjon/" class="author-link mono" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -96,8 +103,8 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
         <div class="cta-box cmp-cta">
           <h3>See what one conversation turns&nbsp;into.</h3>
           <p>
-            A real customer, on the record. Written from $2,500, or written plus video from
-            $5,000, delivered 14 days from the interview.
+            A real customer, on the record. {video.price} for 7 video, written, and social assets
+            ({pack.price} for a 3-Story Pack), delivered within 28 days of the interview.
           </p>
           <div class="cta-actions">
             <a href="/examples/saasydb-leadforce-solutions/" class="cta-btn">See a real example →</a>
@@ -275,6 +282,11 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
     color: var(--ink-soft);
     margin: 0 0 10px;
     max-width: 52ch;
+  }
+  .author-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
   }
   .author-link {
     font-size: 12px;

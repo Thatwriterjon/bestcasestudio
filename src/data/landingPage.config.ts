@@ -24,7 +24,7 @@ export const landingPage = {
 
   hero: {
     h1: 'B2B case studies for SaaS, written and on video',
-    subhead: 'One customer interview. Written from $2,500, written plus video from $5,000, delivered 14 days after the interview.',
+    subhead: 'One customer interview. Video, written, and social assets for $4,500 (or 3 stories for $12,000), delivered within 28 days of the interview.',
     primaryCta: 'Book a 20-minute call',
     secondaryLinkLabel: 'See a real example',
   },
@@ -40,8 +40,7 @@ export const landingPage = {
     secondSlug: undefined as string | undefined,
   },
 
-  /** Mirrors HowItWorks.astro's three steps, with step 3 reworded to always say "14 days
-   *  after the interview" per this page's copy rules. */
+  /** Mirrors HowItWorks.astro's steps for the paid-landing page. */
   steps: [
     {
       num: '01',
@@ -51,29 +50,25 @@ export const landingPage = {
     {
       num: '02',
       title: 'We run the <em>interview</em>.',
-      body: 'One recorded conversation, 30 to 45 minutes. We handle the scheduling, the questions, the awkward bits.',
+      body: 'One recorded conversation, 20 to 30 minutes. We handle the scheduling, the questions, the awkward bits.',
     },
     {
       num: '03',
       title: 'You get your <em>case study package</em>.',
-      body: 'Everything above, delivered 14 days after the interview, ready to publish.',
+      body: 'All 7 deliverables, delivered within 28 days of the interview, ready to publish.',
     },
   ],
 
-  /** Commercial terms shown alongside the two price cards in the #price section. Deliberately
-   *  worded differently from pages/pricing.astro's payment FAQ (which ties the second payment
-   *  to drafts landing): this page names a single, later trigger, client approval of the
-   *  delivered package, ahead of the interview subject's own sign-off. */
   terms: {
-    paymentTerms: 'Half up front to book the slot. Half when you approve the delivered package, ahead of your customer\'s final sign-off on the published piece.',
+    paymentTerms: '50% upfront ($2,250) to book a single video case study, 50% when first drafts land. The $12,000 3-Story Pack is 100% upfront, unlocking the $1,500 savings.',
     revisions: 'One consolidated round from you. If your customer wants changes after they review it, we make those too.',
     notIncludedNote: 'No upsells. The only thing you\'ll spend after is the time it takes to post it.',
   },
 
   who: {
     intro: 'Best Case Studio is a two-person, husband-and-wife studio. Jon runs every interview personally, that part is never delegated.',
-    jonBio: 'Jon McGreevy leads every project end to end, using his eight years experience working with B2B companies on positioning, content, and conversion. Co-host of the SaaSy as F**k podcast.',
-    studioNote: 'Best Case Studio is a brand new company. We don\'t have testimonials for this package yet, we\'ll add them here as real clients deliver results.',
+    jonBio: 'Jon McGreevy leads every project end to end, drawing on over 9 years working with B2B SaaS and tech teams on positioning, content, and conversion. Jessie McGreevy brings a Scrum Master and project-operations background to owning the ask, scheduling, and approvals.',
+    studioNote: 'Named-customer stories only — every asset is approved by your customer before anything goes live.',
   },
 
   /** Order numbers from src/content/faq/*.yaml to show on this page, in that order. Orders 4

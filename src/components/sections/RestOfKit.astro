@@ -26,10 +26,10 @@ const rest = kitAssets.filter((a) => a.key !== 'written-case');
     </p>
 
     <div class="rok-list">
-      {rest.map((a) => (
+      {rest.map((a, idx) => (
         <div class="rok-asset">
           <div class="rok-asset-head">
-            <span class="rok-asset-n">{a.n}</span>
+            <span class="rok-asset-n">{String(idx + 1).padStart(2, '0')}</span>
             <h3 class="rok-asset-title">{a.title}</h3>
             <span class="rok-asset-tag">{a.tag}</span>
           </div>

@@ -36,8 +36,8 @@ const homepageSchema = [
     offers: [
       {
         '@type': 'Offer',
-        name: pricingConfig.written.name,
-        price: String(pricingConfig.written.priceNumeric),
+        name: pricingConfig.video.name,
+        price: String(pricingConfig.video.priceNumeric),
         priceCurrency: 'USD',
         url: 'https://bestcasestud.io/pricing/',
         availability: 'https://schema.org/InStock',
@@ -45,8 +45,17 @@ const homepageSchema = [
       },
       {
         '@type': 'Offer',
-        name: pricingConfig.video.name,
-        price: String(pricingConfig.video.priceNumeric),
+        name: pricingConfig.pack.name,
+        price: String(pricingConfig.pack.priceNumeric),
+        priceCurrency: 'USD',
+        url: 'https://bestcasestud.io/pricing/',
+        availability: 'https://schema.org/InStock',
+        category: 'Marketing services',
+      },
+      {
+        '@type': 'Offer',
+        name: pricingConfig.written.name,
+        price: String(pricingConfig.written.priceNumeric),
         priceCurrency: 'USD',
         url: 'https://bestcasestud.io/pricing/',
         availability: 'https://schema.org/InStock',

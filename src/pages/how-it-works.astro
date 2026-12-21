@@ -1,0 +1,830 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import MobileCta from '../components/MobileCta.astro';
+import { pricingConfig } from '../data/pricing.config';
+
+const { video, pack, written } = pricingConfig;
+
+/**
+ * Drop the YouTube embed URL here once Jon records the 60–90 sec founder explainer video
+ * (e.g. 'https://www.youtube.com/embed/VIDEO_ID'). The lazy-loaded .cs-video-facade player
+ * activates automatically when set.
+ */
+const founderVideoEmbedUrl = '';
+const founderVideoId = founderVideoEmbedUrl.match(/embed\/([\w-]+)/)?.[1];
+const founderVideoThumb = founderVideoId
+  ? `https://img.youtube.com/vi/${founderVideoId}/hqdefault.jpg`
+  : undefined;
+
+const timelineSteps = [
+  {
+    num: '01',
+    timing: 'Day 0',
+    title: 'One warm intro',
+    body: 'You tell us which customer you want featured and send one short warm intro email. We have a quick alignment chat on the story angle and messaging pillars — no giant briefing doc or 12-page creative questionnaire required.',
+  },
+  {
+    num: '02',
+    timing: 'Week 1',
+    title: 'Jessie handles the ask & scheduling',
+    body: 'Jessie takes over from the moment you hit send. She reaches out politely, finds a time that fits your customer\'s calendar, sends simple browser-recording tips, and handles reminders. Zero chasing for your sales or CS team.',
+  },
+  {
+    num: '03',
+    timing: 'The interview',
+    title: 'Jon runs the recorded conversation',
+    body: 'Jon hosts a relaxed, 20 to 30 minute remote interview on Riverside. No rigid script, no stiff interrogation — just an experienced B2B interviewer guiding your customer to tell the story naturally in their own words.',
+  },
+  {
+    num: '04',
+    timing: 'Within 28 days of the interview',
+    title: 'Production, edits & approvals',
+    body: 'We write, edit, design, and structure all seven assets. You get one consolidated review round, and your customer approves every word and clip before anything goes live so nobody is ever misquoted.',
+  },
+];
+
+const customerExperience = [
+  {
+    kicker: 'Time commitment',
+    title: '20 to 30 minutes, zero prep required',
+    body: 'We respect your customer\'s calendar. They do not need to write answers beforehand, memorise talking points, or read from a teleprompter.',
+  },
+  {
+    kicker: 'Interview style',
+    title: 'A casual, guided conversation',
+    body: 'Jon leads a natural chat about what they were dealing with before, why they chose you, and what changed. Customers consistently tell us it felt effortless.',
+  },
+  {
+    kicker: 'Zero tech friction',
+    title: 'One browser link — no downloads',
+    body: 'We record remotely on Riverside right inside Chrome, Edge, or Safari. We send simple two-minute mic and lighting pointers ahead of time so they look and sound sharp.',
+  },
+  {
+    kicker: 'Full control',
+    title: 'Final approval before anything goes live',
+    body: 'Your customer reviews the finished written story and video cuts before publication. If they want a line trimmed or a figure expressed as a percentage, we change it immediately.',
+  },
+  {
+    kicker: 'Co-branded upside',
+    title: 'Polished assets they can share too',
+    body: 'They walk away looking like a smart operator who solved a real business problem — with crisp video clips and LinkedIn assets they can share on their own channels.',
+  },
+];
+
+const deliverables = [
+  {
+    num: '01',
+    name: 'The written case study',
+    tag: 'SEO + AI citations',
+    desc: 'Long-form narrative structured with clear question-led headings, concrete customer quotes, and clean schema markup so it converts buyers, ranks on Google, and gets cited by AI search tools.',
+  },
+  {
+    num: '02',
+    name: 'A 2 to 3 minute customer video',
+    tag: 'Flagship video',
+    desc: 'Edited, captioned, colour-balanced customer story built for your case studies hub, sales follow-ups, and enterprise evaluation packs.',
+  },
+  {
+    num: '03',
+    name: 'A 30 to 60 second cut',
+    tag: 'Homepage & email',
+    desc: 'A tight, high-impact highlight cut sized for your homepage, landing pages, and outbound or nurture sequences where attention is scarce.',
+  },
+  {
+    num: '04',
+    name: 'Videos for social media',
+    tag: 'LinkedIn & short-form',
+    desc: 'Vertical/square social cuts pulled from the sharpest moments of the interview, subtitled for silent autoplay in B2B feeds.',
+  },
+  {
+    num: '05',
+    name: 'A branded LinkedIn carousel',
+    tag: 'PDF document post',
+    desc: 'Swipeable LinkedIn PDF carousel turning the customer\'s problem, switch, and result into a thumb-stopping feed asset.',
+  },
+  {
+    num: '06',
+    name: 'Sales pull-quote & pasteable email summary',
+    tag: 'Sales enablement',
+    desc: 'A clean proof block and short summary your reps can drop directly into a live deal thread when a prospect asks "who else like us uses this?".',
+  },
+  {
+    num: '07',
+    name: 'A "when to use what" launch guide',
+    tag: 'Deployment playbook',
+    desc: 'A practical one-page guide mapping each of the six assets to the exact stage of the funnel and deal cycle where it pulls the most weight.',
+  },
+];
+
+const hiwFaq = [
+  {
+    q: 'How much time does my customer actually need to give?',
+    a: 'Just 20 to 30 minutes for the recorded conversation, plus a quick review before anything is published. No prep work, no written questionnaire, and no software downloads.',
+  },
+  {
+    q: 'How much time does my own team have to spend?',
+    a: 'Less than an hour total across the whole project: one quick alignment chat, one warm intro email to your customer, and one consolidated review round when first drafts land. Jessie handles all scheduling, reminders, and customer approvals.',
+  },
+  {
+    q: 'What if our customer wants edits after seeing the draft?',
+    a: 'We make them. Your customer has full approval rights before anything goes live — if they want a quote tightened, a clip trimmed, or a sensitive number expressed as a percentage or range, we handle it promptly.',
+  },
+  {
+    q: 'How does the 28-day turnaround work?',
+    a: 'The 28-day clock starts the day your customer sits down for the interview. Within 28 days, you receive all seven deliverables ready for review and publication.',
+  },
+  {
+    q: 'Do you produce anonymous or disguised case studies?',
+    a: 'No. We only produce named-customer stories — if a prospect cannot verify who said it, it does not build trust. We can omit confidential internal figures or share results as ranges, and your customer approves every word.',
+  },
+  {
+    q: 'What if my customer is camera-shy?',
+    a: `If a great customer is happy to go on the record in writing but not on video, we also offer written-only case studies for ${written.price} — delivered within 28 days of the interview.`,
+  },
+];
+
+const howToSchema = {
+  '@type': 'HowTo',
+  name: 'How Best Case Studio produces a done-for-you B2B video case study in 28 days',
+  description:
+    'One 20 to 30 minute remote customer interview turned into seven verified written, video, and social proof assets within 28 days.',
+  totalTime: 'P28D',
+  step: timelineSteps.map((s, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: s.title,
+    text: s.body,
+  })),
+};
+
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': 'https://bestcasestud.io/how-it-works/#page',
+  url: 'https://bestcasestud.io/how-it-works/',
+  name: 'How It Works · Best Case Studio',
+  description:
+    'See how one 20 to 30 minute customer interview becomes 7 written, video, and social case study assets in 28 days — with zero chasing for your team.',
+  inLanguage: 'en',
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: hiwFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+/* Ready-to-enable VideoObject schema once Jon drops the explainer video URL above:
+const videoObjectSchema = founderVideoEmbedUrl
+  ? {
+      '@type': 'VideoObject',
+      name: 'How Best Case Studio turns one customer interview into 7 proof assets in 28 days',
+      description:
+        'Founder Jon McGreevy walks through the 28-day done-for-you B2B video case study process.',
+      thumbnailUrl: founderVideoThumb,
+      embedUrl: founderVideoEmbedUrl,
+      uploadDate: '2026-12-20',
+      publisher: { '@id': 'https://bestcasestud.io/#org' },
+    }
+  : null;
+*/
+---
+
+<Base
+  title="How It Works · Best Case Studio"
+  description="One 20–30 minute customer conversation turned into 7 ready-to-use written, video, and social proof assets within 28 days — without chasing anyone."
+  schema={[webPageSchema, howToSchema, faqSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'How it works', url: '/how-it-works/' },
+  ]}
+>
+  <section class="hiw-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">How it works</p>
+          <h1>
+            One conversation. <span class="yel">Seven proof assets</span> in 28 days.
+          </h1>
+          <p class="lede">
+            You send one warm intro email. Jessie handles the ask, scheduling, and approvals. Jon runs a relaxed 20 to 30 minute remote interview. Within 28 days, your team has a finished written case study, customer videos, social clips, a LinkedIn carousel, and sales enablement copy ready to deploy.
+          </p>
+          <div class="hero-ctas">
+            <Button href="/contact/" variant="primary">Book a discovery call</Button>
+            <Button href="/examples/saasydb-leadforce-solutions/" variant="secondary">See a finished example</Button>
+          </div>
+          <MobileCta />
+        </div>
+
+        <figure class="founder-video">
+          <div class="cs-video-frame">
+            {founderVideoEmbedUrl ? (
+              <button
+                type="button"
+                class="cs-video-facade"
+                data-embed-url={founderVideoEmbedUrl}
+                aria-label="Play video: How Best Case Studio works in 90 seconds"
+              >
+                {founderVideoThumb && (
+                  <img
+                    src={founderVideoThumb}
+                    width="480"
+                    height="360"
+                    alt="Jon McGreevy explaining how Best Case Studio works"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
+                <span class="cs-video-play" aria-hidden="true">▶</span>
+              </button>
+            ) : (
+              <div class="video-placeholder">
+                <span class="vp-kicker mono">Founder walkthrough · 90 sec</span>
+                <p class="vp-title">How one 25-minute interview turns into seven proof assets.</p>
+                <span class="vp-note mono">Video walkthrough dropping shortly · Book a call or see a live example below</span>
+              </div>
+            )}
+          </div>
+          <figcaption class="mono video-caption">Jon McGreevy · How the 28-day process runs</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div class="wrap">
+      <p class="eyebrow mono">Step-by-step · 28-day timeline</p>
+      <h2>Four steps from intro to <em>published proof</em>.</h2>
+      <div class="timeline-grid">
+        {timelineSteps.map((step) => (
+          <article class="t-step">
+            <div class="t-head">
+              <span class="t-num mono">{step.num}</span>
+              <span class="t-timing mono">{step.timing}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="customer-exp">
+    <div class="wrap">
+      <div class="ce-head">
+        <p class="eyebrow mono">For your customer</p>
+        <h2>What your customer <em>actually experiences</em>.</h2>
+        <p class="ce-lede">
+          The biggest hesitation most founders have isn't budget — it's worrying a case study will feel like an awkward favour that burns goodwill with a great customer. We designed the entire interview experience so your customer enjoys it.
+        </p>
+      </div>
+      <div class="ce-grid">
+        {customerExperience.map((item) => (
+          <article class="ce-card">
+            <span class="ce-kicker mono">{item.kicker}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="deliverables">
+    <div class="wrap">
+      <div class="del-head">
+        <p class="eyebrow mono">All 7 deliverables · {video.price}</p>
+        <h2>Everything you get from <em>one interview</em>.</h2>
+        <p class="del-lede">
+          One 20 to 30 minute conversation fuels your website, outbound sequences, LinkedIn feed, and live enterprise deals — delivered within 28 days of the interview.
+        </p>
+      </div>
+      <ol class="del-list">
+        {deliverables.map((d) => (
+          <li class="del-row">
+            <span class="del-num mono">{d.num}</span>
+            <div class="del-main">
+              <h3>{d.name}</h3>
+              <span class="del-tag mono">{d.tag}</span>
+            </div>
+            <p class="del-desc">{d.desc}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="del-footer">
+        <p>
+          Want to inspect a real, finished set before we talk? <a href="/examples/saasydb-leadforce-solutions/">Explore the SaasyDB × LeadForce Solutions example →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="policy-cta">
+    <div class="wrap cols">
+      <div class="col-head">
+        <p class="eyebrow mono">Our one hard rule</p>
+        <h2>Named-customer stories <em>only</em>.</h2>
+      </div>
+      <div class="col-body">
+        <p>
+          We never produce anonymous or "Leading FinTech Company" case studies. If a sceptical buying committee cannot verify who spoke, the story doesn't do its job. We can always leave out sensitive internal numbers or frame results as percentages or ranges — and your customer signs off on every word before publication.
+        </p>
+        <p>
+          <strong>Simple pricing:</strong> {video.price} for a complete single video case study (50% upfront, 50% on first draft), or {pack.price} for a 3-Story Pack ({pack.perStoryPrice}/story, valid 12 months, no retainer). Customer not comfortable on camera? Written-only stories are {written.price}.
+        </p>
+        <div class="policy-links">
+          <Button href="/contact/" variant="primary">Book a discovery call</Button>
+          <Button href="/pricing/" variant="secondary">See full pricing</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hiw-faq">
+    <div class="wrap-tight">
+      <p class="eyebrow mono">Common questions</p>
+      <h2>Process &amp; customer experience <em>FAQ</em>.</h2>
+      <div class="faq-list">
+        {hiwFaq.map((item) => (
+          <details class="q">
+            <summary>
+              <span>{item.q}</span>
+              <span class="marker" aria-hidden="true">+</span>
+            </summary>
+            <div class="a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll('.cs-video-facade:not([data-bound])').forEach((btn) => {
+    btn.setAttribute('data-bound', '');
+    btn.addEventListener('click', () => {
+      const url = btn.getAttribute('data-embed-url');
+      if (!url) return;
+      const iframe = document.createElement('iframe');
+      const separator = url.includes('?') ? '&' : '?';
+      iframe.src = `${url}${separator}autoplay=1`;
+      iframe.title = btn.getAttribute('aria-label') || 'Video';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+      btn.replaceWith(iframe);
+    });
+  });
+</script>
+
+<style>
+  .eyebrow {
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+  .yel {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 0.12em 0.04em;
+    display: inline-block;
+  }
+
+  /* ---- Hero ---- */
+  .hiw-hero {
+    background: var(--bg);
+    padding: 168px 0 96px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hiw-hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0 0 24px;
+    max-width: 15ch;
+  }
+  .hiw-hero .lede {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin: 0 0 32px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ---- Founder video facade ---- */
+  .founder-video {
+    margin: 0;
+  }
+  .cs-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .cs-video-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cs-video-facade img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+  }
+  .cs-video-facade:hover img {
+    opacity: 1;
+  }
+  .cs-video-play {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 20px;
+    padding-left: 4px;
+    transition: transform 0.15s;
+  }
+  .cs-video-facade:hover .cs-video-play {
+    transform: scale(1.08);
+  }
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #292929;
+    color: var(--bg);
+    border-left: 6px solid var(--pink);
+  }
+  .vp-kicker {
+    font-size: 11px;
+    color: var(--pink);
+  }
+  .vp-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 24ch;
+  }
+  .vp-note {
+    font-size: 10.5px;
+    color: #bdb7a8;
+  }
+  .video-caption {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin: 14px 0 0;
+  }
+
+  /* ---- Timeline ---- */
+  .timeline {
+    background: var(--yellow);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .timeline .eyebrow {
+    color: var(--ink);
+  }
+  .timeline h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 56px;
+    max-width: 20ch;
+  }
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+    border-top: 1px solid var(--ink);
+    padding-top: 40px;
+  }
+  .t-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .t-num {
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .t-timing {
+    font-size: 10px;
+    color: var(--ink-soft);
+    padding: 3px 8px;
+    border: 1px solid rgba(28, 27, 24, 0.3);
+  }
+  .t-step h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+  }
+  .t-step p {
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ---- Customer experience ---- */
+  .customer-exp {
+    background: var(--pink);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .customer-exp .eyebrow {
+    color: var(--ink);
+  }
+  .ce-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    max-width: 22ch;
+  }
+  .ce-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 62ch;
+    margin: 0 0 48px;
+    color: var(--ink);
+  }
+  .ce-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ce-card {
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ce-kicker {
+    font-size: 10.5px;
+    color: #a6197e;
+  }
+  .ce-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .ce-card p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---- Deliverables ---- */
+  .deliverables {
+    background: var(--bg);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .del-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    max-width: 22ch;
+  }
+  .del-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 48px;
+  }
+  .del-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .del-row {
+    display: grid;
+    grid-template-columns: 56px minmax(220px, 1fr) 1.6fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .del-num {
+    font-size: 12px;
+    color: #a6197e;
+  }
+  .del-main h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+  .del-tag {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
+  .del-desc {
+    font-size: 17px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 58ch;
+  }
+  .del-footer {
+    margin-top: 36px;
+    font-size: 18px;
+  }
+  .del-footer a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 500;
+  }
+
+  /* ---- Policy + Pricing CTA ---- */
+  .policy-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 112px 0;
+  }
+  .policy-cta .eyebrow {
+    color: var(--pink);
+  }
+  .policy-cta h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--bg);
+  }
+  .policy-cta p {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #d6d1c4;
+    margin: 0 0 20px;
+    max-width: 60ch;
+  }
+  .policy-cta strong {
+    color: var(--bg);
+  }
+  .policy-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .policy-cta :global(.btn) {
+    border-color: var(--bg);
+    color: var(--bg);
+  }
+  .policy-cta :global(.btn.primary) {
+    background: var(--pink);
+    color: var(--ink);
+    border-color: var(--pink);
+  }
+
+  /* ---- FAQ ---- */
+  .hiw-faq {
+    background: var(--bg);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hiw-faq h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 40px;
+  }
+  .faq-list {
+    border-top: 1px solid var(--ink);
+  }
+  details.q {
+    border-bottom: 1px solid var(--rule);
+  }
+  details.q summary {
+    list-style: none;
+    padding: 28px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  details.q summary::-webkit-details-marker {
+    display: none;
+  }
+  details.q .marker {
+    flex: 0 0 32px;
+    text-align: right;
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1;
+    font-style: italic;
+    transition: transform 0.2s;
+  }
+  details.q[open] .marker {
+    transform: rotate(45deg);
+  }
+  details.q .a {
+    padding: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+  details.q .a p {
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .timeline-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ce-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .hiw-hero {
+      padding: 132px 0 64px;
+    }
+    .timeline-grid,
+    .ce-grid,
+    .del-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .video-placeholder {
+      padding: 24px;
+    }
+  }
+</style>

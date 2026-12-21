@@ -1,0 +1,676 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import MobileCta from '../components/MobileCta.astro';
+import jonPhoto from '../assets/team/jon-portrait-1.jpg';
+import jessiePhoto from '../assets/team/jessie.jpg';
+
+const books = [
+  {
+    title: 'Bad Positioning Kills Good SaaS',
+    kicker: 'Published book · Positioning & Messaging',
+    summary:
+      'Why strong B2B SaaS products stall when buyers cannot tell what makes them different — and how to sharpen positioning around real customer proof.',
+    href: 'https://amzn.eu/d/0aqOtrTw',
+    label: 'View on Amazon ↗',
+  },
+  {
+    title: 'The First Domino',
+    kicker: 'Published book · B2B Growth & Conversion',
+    summary:
+      'Finding the single highest-leverage piece of clarity that moves sceptical B2B buyers from polite interest to closed revenue.',
+    href: 'https://amzn.eu/d/0egyciKv',
+    label: 'View on Amazon ↗',
+  },
+];
+
+const boutiqueReasons = [
+  {
+    num: '01',
+    title: 'Direct senior access, start to finish',
+    body: 'The person who talks through your positioning on the discovery call is the exact same person who interviews your customer and shapes the narrative. Nothing gets lost in a game of telephone between sales, account management, and a junior freelancer.',
+  },
+  {
+    num: '02',
+    title: 'Zero junior hand-offs',
+    body: 'A great case study lives or dies in the interview. Follow-up questions only work when the interviewer understands B2B buying committees, messaging hierarchy, and how to help a customer speak naturally on camera. Jon runs every single interview personally.',
+  },
+  {
+    num: '03',
+    title: 'Capped monthly capacity',
+    body: 'We intentionally cap the number of client stories we take on each month. That keeps quality high, prevents agency bottlenecks, and means your customer gets white-glove treatment from a real human rather than automated drip emails.',
+  },
+  {
+    num: '04',
+    title: 'A predictable 28-day timeline',
+    body: 'Once your customer sits down for their 20 to 30 minute interview, all seven assets are delivered within 28 days. Clear milestones, structured project operations, and one clean review round — no lingering six-month agency projects.',
+  },
+];
+
+const aboutSchema = [
+  {
+    '@type': 'AboutPage',
+    '@id': 'https://bestcasestud.io/about/#page',
+    url: 'https://bestcasestud.io/about/',
+    name: 'About Best Case Studio',
+    description:
+      'Meet Jon McGreevy and Jessie McGreevy — the two-person studio behind Best Case Studio, producing done-for-you B2B video and written case studies.',
+    mainEntity: { '@id': 'https://bestcasestud.io/#org' },
+    inLanguage: 'en',
+  },
+  {
+    '@type': 'Person',
+    '@id': 'https://bestcasestud.io/#jon',
+    name: 'Jon McGreevy',
+    jobTitle: 'Founder · Strategy, Interviews & Content',
+    description:
+      'Over 9 years working with B2B SaaS and tech teams on positioning, messaging, and conversion — including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul. Author of Bad Positioning Kills Good SaaS and The First Domino.',
+    worksFor: { '@id': 'https://bestcasestud.io/#org' },
+    url: 'https://jonmcgreevy.com',
+    knowsAbout: [
+      'B2B case studies',
+      'B2B SaaS positioning',
+      'Customer interviews',
+      'Conversion copywriting',
+      'Customer proof marketing',
+    ],
+    sameAs: [
+      'https://jonmcgreevy.com',
+      'https://www.linkedin.com/in/thatwriterjon/',
+      'https://jonmcgreevy.substack.com',
+      'https://www.amazon.co.uk/stores/Jon-McGreevy/author/B0DQRB78FB',
+    ],
+  },
+  {
+    '@type': 'Person',
+    '@id': 'https://bestcasestud.io/#jessie',
+    name: 'Jessie McGreevy',
+    jobTitle: 'Founder · Client Concierge',
+    description:
+      'Brings a Scrum Master and project-operations background to Best Case Studio, owning the customer ask, scheduling, logistics, and approvals so every story ships on time.',
+    worksFor: { '@id': 'https://bestcasestud.io/#org' },
+    knowsAbout: ['Scrum Master', 'Project operations', 'Client concierge', 'Customer approval workflows'],
+  },
+];
+---
+
+<Base
+  title="About · Best Case Studio"
+  description="Meet Jon and Jessie McGreevy — the two-person B2B case study studio turning one customer conversation into seven verifiable proof assets in 28 days."
+  schema={aboutSchema}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about/' },
+  ]}
+>
+  <section class="about-hero">
+    <div class="wrap">
+      <p class="eyebrow mono">About Best Case Studio</p>
+      <h1>
+        B2B buyers ignore marketing claims and AI slop. They trust a <span class="yel">real customer</span>, on the record.
+      </h1>
+      <p class="lede">
+        Best Case Studio exists for one reason: giving B2B sales and marketing teams verifiable, named-customer proof in their buyer's own words — without anybody on your team having to chase a single customer.
+      </p>
+      <div class="hero-ctas">
+        <Button href="/contact/" variant="primary">Book a discovery call</Button>
+        <Button href="/how-it-works/" variant="secondary">See how it works</Button>
+      </div>
+      <MobileCta />
+    </div>
+  </section>
+
+  <section class="positioning">
+    <div class="wrap cols">
+      <div class="col-head">
+        <p class="eyebrow mono">Why we exist</p>
+        <h2>Proof is the only thing we <em>do</em>.</h2>
+      </div>
+      <div class="col-body">
+        <p>
+          Every B2B website now sounds the same. AI made it effortless to publish polished claims, generic "customer success stories", and vague quotes attributed to "VP of Operations, Fortune 500 Company". Buying committees know it — and they tune it out.
+        </p>
+        <p>
+          What still cuts through in a committee deal is a real person, with a real job title, talking plainly on camera and in print about what was broken before they bought, why they chose you, and what changed afterwards.
+        </p>
+        <p>
+          Most teams know they need better case studies. They just never get built because nobody wants to pester happy customers, book interviews, wrangle video production, and chase approvals across three departments. We built Best Case Studio to take the entire job off your plate — from the first polite outreach to seven ready-to-use assets delivered within 28 days of the interview.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="founders">
+    <div class="wrap">
+      <p class="eyebrow mono">The two people doing the work</p>
+      <h2>A husband-and-wife studio, <em>built for depth</em>.</h2>
+
+      <div class="founder-list">
+        <article class="founder-card">
+          <div class="portrait">
+            <Image src={jonPhoto} alt="Jon McGreevy, Founder of Best Case Studio" width={280} height={350} format="webp" />
+          </div>
+          <div class="founder-meta">
+            <span class="role-tag">Founder · Strategy, Interviews &amp; Content</span>
+            <h3>Jon McGreevy</h3>
+            <p class="bio">
+              Jon has spent <strong>over 9 years</strong> working with B2B SaaS and technology teams on positioning, messaging, and conversion — including <strong>Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul</strong>.
+            </p>
+            <p class="bio">
+              He runs every customer interview personally. That part is never delegated. Getting past rehearsed soundbites to the exact moment a buyer hesitated, switched, and saw results takes someone who understands both B2B positioning and how to hold a relaxed conversation on camera.
+            </p>
+            <ul class="founder-links">
+              <li><a href="https://jonmcgreevy.com" target="_blank" rel="noopener noreferrer">jonmcgreevy.com ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/thatwriterjon/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="https://jonmcgreevy.substack.com" target="_blank" rel="noopener noreferrer">Substack ↗</a></li>
+              <li><a href="https://www.amazon.co.uk/stores/Jon-McGreevy/author/B0DQRB78FB" target="_blank" rel="noopener noreferrer">Amazon Author ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="founder-card jess">
+          <div class="portrait">
+            <Image src={jessiePhoto} alt="Jessie McGreevy, Founder and Client Concierge at Best Case Studio" width={280} height={350} format="webp" />
+          </div>
+          <div class="founder-meta">
+            <span class="role-tag">Founder · Client Concierge</span>
+            <h3>Jessie McGreevy</h3>
+            <p class="bio">
+              Jessie brings a <strong>Scrum Master and project-operations background</strong> to the part of case study production where almost every agency drops the ball: actually making it happen without creating work for your team.
+            </p>
+            <p class="bio">
+              Once you make a single warm introduction, Jessie owns the customer ask, calendar coordination, recording prep, production tracking, and final approvals. Nothing stalls in someone's inbox, your customer feels looked after from start to finish, and your team never has to chase anyone.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="books">
+    <div class="wrap">
+      <div class="books-head">
+        <p class="eyebrow mono">Published work</p>
+        <h2>Two books on B2B positioning and <em>conversion</em>.</h2>
+        <p class="books-lede">
+          Case studies don't work in a vacuum — they work when they reinforce the exact argument your sales team needs to win. Jon wrote two books on the positioning and messaging foundations behind every story we produce.
+        </p>
+      </div>
+      <div class="book-grid">
+        {books.map((book, idx) => (
+          <a class="book-card" href={book.href} target="_blank" rel="noopener noreferrer">
+            <div class="book-cover" aria-hidden="true">
+              <span class="cover-num mono">0{idx + 1}</span>
+              <span class="cover-title">{book.title}</span>
+              <span class="cover-author mono">Jon McGreevy</span>
+            </div>
+            <div class="book-info">
+              <span class="book-kicker mono">{book.kicker}</span>
+              <h3>{book.title}</h3>
+              <p>{book.summary}</p>
+              <span class="book-link mono">{book.label}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="why-two">
+    <div class="wrap">
+      <p class="eyebrow mono">Capacity &amp; reliability</p>
+      <h2>Why a two-person studio works <em>better</em> than an agency.</h2>
+      <p class="why-lede">
+        Buyers sometimes ask whether a boutique two-person studio can deliver reliably. The short answer is that our size is the exact reason projects don't stall, dilute, or slip.
+      </p>
+      <div class="reasons-grid">
+        {boutiqueReasons.map((r) => (
+          <div class="reason">
+            <span class="reason-num mono">{r.num}</span>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="enterprise-quote">
+    <div class="wrap-tight">
+      <p class="eyebrow mono">Client perspective</p>
+      <blockquote>
+        <p>
+          “I had the pleasure of working with Jon on a full rewrite of our website copy and messaging. Jon approached the work with a high level of organisation, asked insightful questions to really understand our messaging pillars, and was highly receptive to feedback throughout the project. I'd happily recommend him to businesses looking for a reliable and thoughtful copywriter for brand and website projects.”
+        </p>
+        <footer>
+          <strong>Rebecca Harper</strong>
+          <span class="mono">Head of Content Marketing · ISMS.online</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div class="wrap">
+      <p class="eyebrow mono">Ready when you are</p>
+      <h2>Want to see if a customer story is the right move <span class="yel">right now</span>?</h2>
+      <p class="cta-sub">
+        Book a free 30-minute discovery call with zero pitch — or read through the step-by-step 28-day process first.
+      </p>
+      <div class="cta-actions">
+        <Button href="/contact/" variant="primary">Book a discovery call</Button>
+        <Button href="/how-it-works/" variant="secondary">See how it works</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow {
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+
+  /* ---- Hero ---- */
+  .about-hero {
+    background: var(--bg);
+    padding: 168px 0 96px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .about-hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 5.6vw, 80px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0 0 28px;
+    max-width: 19ch;
+  }
+  .yel {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 0.12em 0.04em;
+    display: inline-block;
+  }
+  .about-hero .lede {
+    font-size: 21px;
+    line-height: 1.48;
+    max-width: 58ch;
+    color: var(--ink-soft);
+    margin: 0 0 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ---- Positioning ---- */
+  .positioning {
+    background: var(--bg-2);
+    padding: 96px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .positioning h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .positioning p {
+    font-size: 19px;
+    line-height: 1.62;
+    max-width: 62ch;
+    margin: 0 0 20px;
+  }
+  .positioning p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Founders ---- */
+  .founders {
+    background: var(--yellow);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .founders .eyebrow {
+    color: var(--ink);
+  }
+  .founders h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 56px;
+    max-width: 20ch;
+  }
+  .founder-list {
+    border-top: 1px solid var(--ink);
+  }
+  .founder-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    padding: 56px 0;
+    border-bottom: 1px solid rgba(28, 27, 24, 0.25);
+    align-items: start;
+  }
+  .founder-card:last-child {
+    border-bottom: 1px solid var(--ink);
+  }
+  .portrait {
+    width: 280px;
+    height: 350px;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .founder-card.jess .portrait {
+    background: var(--pink);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .role-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+    padding: 6px 10px;
+    border: 1px solid var(--ink);
+    margin-bottom: 18px;
+  }
+  .founder-meta h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .founder-meta .bio {
+    font-size: 19px;
+    line-height: 1.58;
+    margin: 0 0 18px;
+    max-width: 58ch;
+  }
+  .founder-links {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  .founder-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ---- Books ---- */
+  .books {
+    background: var(--bg);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .books-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    max-width: 22ch;
+  }
+  .books-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 48px;
+  }
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .book-card {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 28px;
+    padding: 32px;
+    border: 1px solid var(--ink);
+    background: var(--bg-2);
+    transition: transform 0.2s, background 0.2s;
+    align-items: stretch;
+  }
+  .book-card:hover {
+    transform: translateY(-3px);
+    background: var(--yellow);
+  }
+  .book-cover {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    border-left: 5px solid var(--pink);
+  }
+  .cover-num {
+    font-size: 11px;
+    color: var(--pink);
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 500;
+  }
+  .cover-author {
+    font-size: 10px;
+    color: #bdb7a8;
+  }
+  .book-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .book-kicker {
+    font-size: 11px;
+    color: #a6197e;
+  }
+  .book-info h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.12;
+    margin: 0;
+  }
+  .book-info p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    flex: 1;
+  }
+  .book-link {
+    font-size: 12px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-top: 4px;
+  }
+
+  /* ---- Why two-person ---- */
+  .why-two {
+    background: var(--bg-2);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .why-two h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    max-width: 24ch;
+  }
+  .why-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 56px;
+  }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 56px;
+    border-top: 1px solid var(--ink);
+    padding-top: 40px;
+  }
+  .reason-num {
+    display: block;
+    font-size: 11px;
+    color: #a6197e;
+    margin-bottom: 14px;
+  }
+  .reason h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .reason p {
+    font-size: 17px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 50ch;
+  }
+
+  /* ---- Enterprise testimonial ---- */
+  .enterprise-quote {
+    background: var(--pink);
+    padding: 112px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .enterprise-quote .eyebrow {
+    color: var(--ink);
+  }
+  .enterprise-quote blockquote {
+    margin: 0;
+    padding: 48px;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+  }
+  .enterprise-quote blockquote p {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    margin: 0 0 28px;
+  }
+  .enterprise-quote footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .enterprise-quote footer strong {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .enterprise-quote footer span {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  /* ---- Closing CTA ---- */
+  .about-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 120px 0;
+  }
+  .about-cta .eyebrow {
+    color: #bdb7a8;
+  }
+  .about-cta h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 5.2vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+    max-width: 19ch;
+    color: var(--bg);
+  }
+  .cta-sub {
+    font-size: 19px;
+    line-height: 1.55;
+    color: #bdb7a8;
+    max-width: 54ch;
+    margin: 0 0 36px;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .about-cta :global(.btn) {
+    border-color: var(--bg);
+    color: var(--bg);
+  }
+  .about-cta :global(.btn.primary) {
+    background: var(--pink);
+    color: var(--ink);
+    border-color: var(--pink);
+  }
+
+  @media (max-width: 960px) {
+    .founder-card {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .portrait {
+      width: 100%;
+      max-width: 300px;
+      height: 360px;
+    }
+    .book-grid,
+    .reasons-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .about-hero {
+      padding: 132px 0 64px;
+    }
+    .book-card {
+      grid-template-columns: 1fr;
+    }
+    .book-cover {
+      min-height: 150px;
+    }
+    .enterprise-quote blockquote {
+      padding: 28px;
+    }
+  }
+</style>

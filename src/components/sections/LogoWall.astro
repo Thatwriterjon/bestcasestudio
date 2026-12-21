@@ -1,30 +1,57 @@
 ---
-import { logos, LOGOS_FINAL } from '../../data/logos';
+import { studioClientLogos, writerClientLogos, LOGOS_FINAL } from '../../data/logos';
 ---
 
-<section class="logos" aria-label="Brands Jon has worked with as a writer">
+<section class="logos" aria-label="Clients and brands worked with">
   <div class="wrap">
-    <div class="head mono">
-      <span>Brands Jon has worked with as a writer</span>
-      <span class="rule" aria-hidden="true"></span>
+    <div class="logo-group">
+      <div class="head mono">
+        <span>Best Case Studio clients</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <ul class="studio-grid">
+        {studioClientLogos.map((logo) => (
+          <li class:list={['logo', 'studio-logo', logo.svgPath && 'has-image', logo.scale && `is-${logo.scale}`]}>
+            {logo.svgPath ? (
+              <img
+                src={logo.svgPath}
+                alt={logo.name}
+                loading="eager"
+                width="160"
+                height="36"
+              />
+            ) : (
+              <span class="wordmark-fallback">{logo.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="logo-grid">
-      {logos.map((logo, i) => (
-        <li class:list={['logo', logo.svgPath && 'has-image']}>
-          {logo.svgPath ? (
-            <img
-              src={logo.svgPath}
-              alt={logo.name}
-              loading={i < 7 ? 'eager' : 'lazy'}
-              width="130"
-              height="36"
-            />
-          ) : (
-            <span class="wordmark-fallback">{logo.name}</span>
-          )}
-        </li>
-      ))}
-    </ul>
+
+    <div class="logo-group writer-group">
+      <div class="head mono">
+        <span>Brands Jon has worked with as a writer</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <ul class="logo-grid">
+        {writerClientLogos.map((logo, i) => (
+          <li class:list={['logo', logo.svgPath && 'has-image']}>
+            {logo.svgPath ? (
+              <img
+                src={logo.svgPath}
+                alt={logo.name}
+                loading={i < 6 ? 'eager' : 'lazy'}
+                width="130"
+                height="36"
+              />
+            ) : (
+              <span class="wordmark-fallback">{logo.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
     {!LOGOS_FINAL && (
       <p class="placeholder-note">⌁ Wordmarks shown as type placeholders. Drop actual logo SVGs in here.</p>
     )}
@@ -37,24 +64,36 @@ import { logos, LOGOS_FINAL } from '../../data/logos';
     border-bottom: 1px solid var(--rule);
     background: var(--bg);
   }
+  .writer-group {
+    margin-top: 48px;
+  }
   .head {
     display: flex;
     align-items: center;
     gap: 18px;
     color: var(--ink-soft);
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .head .rule {
     flex: 1;
     height: 1px;
     background: var(--rule);
   }
+  .studio-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 64px;
+  }
   .logo-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 24px 32px;
     align-items: center;
   }
@@ -63,11 +102,13 @@ import { logos, LOGOS_FINAL } from '../../data/logos';
     align-items: center;
     justify-content: center;
     padding: 14px 8px;
-    /* Dashed cell border only shown when the cell holds a text placeholder; once real
-       SVGs are dropped in (LOGOS_FINAL = true) it just adds visual noise. */
     border-bottom: 1px dashed var(--rule);
     color: var(--ink);
     min-height: 56px;
+  }
+  .studio-logo {
+    justify-content: flex-start;
+    padding: 10px 0;
   }
   .logo.has-image {
     border-bottom: none;
@@ -78,11 +119,21 @@ import { logos, LOGOS_FINAL } from '../../data/logos';
     width: auto;
     height: auto;
     object-fit: contain;
-    /* brightness(0) flattens every logo to pure black silhouette regardless of source colour
-       or luminance. Opacity then dials in a uniform mid-grey on the off-white wall. */
     filter: brightness(0);
     opacity: 0.55;
     transition: opacity 0.15s, filter 0.15s;
+  }
+  .studio-logo img {
+    opacity: 0.78;
+    max-height: 34px;
+  }
+  .studio-logo.is-wide img {
+    max-width: 168px;
+    max-height: 28px;
+  }
+  .studio-logo.is-xwide img {
+    max-width: 196px;
+    max-height: 20px;
   }
   .logo:hover img {
     filter: none;
@@ -109,10 +160,16 @@ import { logos, LOGOS_FINAL } from '../../data/logos';
     .logo-grid {
       grid-template-columns: repeat(3, 1fr);
     }
+    .studio-grid {
+      gap: 20px 40px;
+    }
   }
   @media (max-width: 500px) {
     .logo-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .studio-grid {
+      gap: 16px 28px;
     }
   }
 </style>

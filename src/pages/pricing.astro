@@ -5,16 +5,16 @@ import Pricing from '../components/sections/Pricing.astro';
 import CloseCta from '../components/sections/CloseCta.astro';
 import { pricingConfig } from '../data/pricing.config';
 
-const { written, video, monthly } = pricingConfig;
+const { written, video, pack } = pricingConfig;
 
 const comparison = [
   { option: 'DIY / AI tools', cost: '$0–$500', get: 'Written only, no interview', highlight: false },
   { option: 'Freelance writer', cost: '$1,000–$2,500', get: 'Written only', highlight: false },
   { option: 'Written specialist', cost: '$1,500–$3,000', get: 'Written, video as paid add-on', highlight: false },
-  { option: 'Best Case Studio (written)', cost: written.price, get: 'Written case study, done for you', highlight: true },
-  { option: 'Best Case Studio (video)', cost: video.price, get: 'Written, video and social, done for you', highlight: true },
-  { option: 'Premium video production', cost: '$6,000+', get: 'Video, often annual commitment', highlight: false },
-  { option: 'Full-service agency', cost: '$5,000–$15,000+', get: 'Video, long engagement', highlight: false },
+  { option: 'Best Case Studio (video + written + social)', cost: video.price, get: '7 assets from one interview, delivered within 28 days', highlight: true },
+  { option: 'Best Case Studio (3-Story Pack)', cost: `${pack.price} (${pack.perStoryPrice}/story)`, get: '3 complete video + written + social stories, valid 12 months', highlight: true },
+  { option: 'Remote video specialist (e.g. Testimonial Hero)', cost: '$5,750+', get: '3 assets (hero video, cutdown, written), ~45 days', highlight: false },
+  { option: 'Full-service / on-site video agency', cost: '$8,000–$15,000+', get: 'On-site video crew, longer engagement', highlight: false },
 ];
 
 /* Commercial-mechanics FAQ — distinct from the homepage's objection-handling set. Single source
@@ -22,20 +22,20 @@ const comparison = [
  * so they always match verbatim. */
 const faq = [
   {
-    q: 'Can I buy just a written case study?',
-    a: 'Yes. That is the entry product: one done-for-you written story, from the ask to your approval.',
-  },
-  {
     q: 'What do I get with the video case study?',
-    a: `${video.whatYouGet}.`,
+    a: `For ${video.price}, you get seven assets from one interview: ${video.whatYouGet}.`,
   },
   {
     q: 'Can I buy several at once?',
-    a: `Yes, the monthly plan: ${monthly.storiesPerMonth} stories a month, either type, ${monthly.discountPercent}% off. ${monthly.rollover}`,
+    a: `Yes — our ${pack.name} is ${pack.price} (${pack.perStoryPrice} per story, saving ${pack.savings} compared to buying individually). It's valid for 12 months so you can deploy all three for a launch or spread them one per quarter, with no monthly retainer and no wasted slots.`,
+  },
+  {
+    q: 'Can I buy just a written case study?',
+    a: `Yes. If your customer isn't comfortable on camera, we offer written-only case studies for ${written.price} — delivered ${written.deliveryTime}, with 50% upfront and 50% when first drafts land.`,
   },
   {
     q: 'How long does it take?',
-    a: `${written.deliveryTime}, for either product. The clock starts when your customer's in the chair, so the only variable is how fast you make the intro.`,
+    a: `Delivered ${video.deliveryTime}. The clock starts when your customer is in the chair, so the only variable is how fast you make the intro.`,
   },
   {
     q: 'How many rounds of revisions?',
@@ -43,7 +43,7 @@ const faq = [
   },
   {
     q: 'What are the payment terms?',
-    a: 'Half up front to book the slot, half when your first drafts land. The second payment is triggered by our delivery, not your sign-off, so you\'re never paying for work you haven\'t seen, and we\'re never chasing you for feedback before we can invoice.',
+    a: 'On a single story, 50% upfront ($2,250 on a video case study, or $1,250 written-only) to book the slot, and 50% when your first drafts land. The second payment is triggered by our delivery, not your sign-off, so you\'re never paying for work you haven\'t seen, and we\'re never chasing you for feedback before we can invoice. On the $12,000 3-Story Pack, payment is 100% upfront — which unlocks the $1,500 savings.',
   },
 ];
 
@@ -59,8 +59,8 @@ const offerSchema = {
   offers: [
     {
       '@type': 'Offer',
-      name: written.name,
-      price: String(written.priceNumeric),
+      name: video.name,
+      price: String(video.priceNumeric),
       priceCurrency: 'USD',
       url: 'https://bestcasestud.io/pricing/',
       availability: 'https://schema.org/InStock',
@@ -68,8 +68,17 @@ const offerSchema = {
     },
     {
       '@type': 'Offer',
-      name: video.name,
-      price: String(video.priceNumeric),
+      name: pack.name,
+      price: String(pack.priceNumeric),
+      priceCurrency: 'USD',
+      url: 'https://bestcasestud.io/pricing/',
+      availability: 'https://schema.org/InStock',
+      category: 'Marketing services',
+    },
+    {
+      '@type': 'Offer',
+      name: written.name,
+      price: String(written.priceNumeric),
       priceCurrency: 'USD',
       url: 'https://bestcasestud.io/pricing/',
       availability: 'https://schema.org/InStock',
@@ -80,8 +89,8 @@ const offerSchema = {
     '@type': 'OfferCatalog',
     name: 'What you get',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: written.name, description: written.whatYouGet } },
       ...video.features.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f } })),
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: written.name, description: written.whatYouGet } },
     ],
   },
 };
@@ -98,7 +107,7 @@ const faqSchema = {
 
 <Base
   title="Pricing | Best Case Studio"
-  description="Two done-for-you case study products: written from $2,500, written plus video from $5,000. See what's included and book a call."
+  description="Done-for-you B2B video case studies for $4,500, or a 3-Story Pack for $12,000 (valid 12 months). Written-only available for $2,500. Delivered within 28 days of the interview."
   schema={[offerSchema, faqSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -109,7 +118,7 @@ const faqSchema = {
     <div class="wrap">
       <p class="eyebrow mono">Pricing</p>
       <h1>
-        Done-for-you B2B case studies, from <em>{written.price}.</em>
+        Done-for-you B2B video case studies, <em>{video.price}.</em>
       </h1>
       <MobileCta />
     </div>
@@ -119,7 +128,7 @@ const faqSchema = {
 
   <section class="cost-compare">
     <div class="wrap">
-      <h2>What a B2B case study costs in 2026</h2>
+      <h2>What a B2B case study costs</h2>
       <div class="table-wrap">
         <div class="table-scroll">
           <table>
