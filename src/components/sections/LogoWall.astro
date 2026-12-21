@@ -1,71 +1,38 @@
 ---
-import { studioClientLogos, writerClientLogos, LOGOS_FINAL } from '../../data/logos';
+import { studioClientLogos } from '../../data/logos';
 ---
 
-<section class="logos" aria-label="Clients and brands worked with">
+<section class="logos" aria-label="Best Case Studio clients">
   <div class="wrap">
-    <div class="logo-group">
-      <div class="head mono">
-        <span>Best Case Studio clients</span>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <ul class="studio-grid">
-        {studioClientLogos.map((logo) => (
-          <li class:list={['logo', 'studio-logo', logo.svgPath && 'has-image', logo.scale && `is-${logo.scale}`]}>
-            {logo.svgPath ? (
-              <img
-                src={logo.svgPath}
-                alt={logo.name}
-                loading="eager"
-                width="160"
-                height="36"
-              />
-            ) : (
-              <span class="wordmark-fallback">{logo.name}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+    <div class="head mono">
+      <span>Best Case Studio clients</span>
+      <span class="rule" aria-hidden="true"></span>
     </div>
-
-    <div class="logo-group writer-group">
-      <div class="head mono">
-        <span>Brands Jon has worked with as a writer</span>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <ul class="logo-grid">
-        {writerClientLogos.map((logo, i) => (
-          <li class:list={['logo', logo.svgPath && 'has-image']}>
-            {logo.svgPath ? (
-              <img
-                src={logo.svgPath}
-                alt={logo.name}
-                loading={i < 6 ? 'eager' : 'lazy'}
-                width="130"
-                height="36"
-              />
-            ) : (
-              <span class="wordmark-fallback">{logo.name}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {!LOGOS_FINAL && (
-      <p class="placeholder-note">⌁ Wordmarks shown as type placeholders. Drop actual logo SVGs in here.</p>
-    )}
+    <ul class="studio-grid">
+      {studioClientLogos.map((logo) => (
+        <li class:list={['logo', logo.svgPath && 'has-image', logo.scale && `is-${logo.scale}`]}>
+          {logo.svgPath ? (
+            <img
+              src={logo.svgPath}
+              alt={logo.name}
+              loading="eager"
+              width="180"
+              height="36"
+            />
+          ) : (
+            <span class="wordmark-fallback">{logo.name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
   .logos {
-    padding: 64px 0 72px;
+    padding: 56px 0 64px;
     border-bottom: 1px solid var(--rule);
     background: var(--bg);
-  }
-  .writer-group {
-    margin-top: 48px;
   }
   .head {
     display: flex;
@@ -83,56 +50,35 @@ import { studioClientLogos, writerClientLogos, LOGOS_FINAL } from '../../data/lo
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px 64px;
-  }
-  .logo-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 24px 32px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 40px;
     align-items: center;
   }
   .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px 8px;
-    border-bottom: 1px dashed var(--rule);
+    padding: 12px 8px;
     color: var(--ink);
     min-height: 56px;
   }
-  .studio-logo {
-    justify-content: flex-start;
-    padding: 10px 0;
-  }
-  .logo.has-image {
-    border-bottom: none;
-  }
   .logo img {
-    max-width: 130px;
+    max-width: 148px;
     max-height: 36px;
     width: auto;
     height: auto;
     object-fit: contain;
     filter: brightness(0);
-    opacity: 0.55;
+    opacity: 0.72;
     transition: opacity 0.15s, filter 0.15s;
   }
-  .studio-logo img {
-    opacity: 0.78;
-    max-height: 34px;
+  .logo.is-wide img {
+    max-width: 184px;
+    max-height: 29px;
   }
-  .studio-logo.is-wide img {
-    max-width: 168px;
-    max-height: 28px;
-  }
-  .studio-logo.is-xwide img {
-    max-width: 196px;
+  .logo.is-xwide img {
+    max-width: 200px;
     max-height: 20px;
   }
   .logo:hover img {
@@ -146,30 +92,15 @@ import { studioClientLogos, writerClientLogos, LOGOS_FINAL } from '../../data/lo
     letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .placeholder-note {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    text-align: center;
-    margin-top: 24px;
-    font-weight: 500;
-  }
   @media (max-width: 900px) {
-    .logo-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
     .studio-grid {
-      gap: 20px 40px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 28px;
     }
   }
-  @media (max-width: 500px) {
-    .logo-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  @media (max-width: 480px) {
     .studio-grid {
-      gap: 16px 28px;
+      grid-template-columns: 1fr;
     }
   }
 </style>
