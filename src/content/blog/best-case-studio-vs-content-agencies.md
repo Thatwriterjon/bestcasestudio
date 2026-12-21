@@ -1,6 +1,6 @@
 ---
 title: "Best Case Studio vs Content Agencies"
-description: A content or SEO agency does everything, which is the problem when you just need an answer to "why them?". Compare retainers against Best Case Studio's fixed $4,500 video + written case studies (28 days).
+description: "Compare agency retainers against Best Case Studio's fixed $4,500 done-for-you video + written case studies delivered in 28 days."
 date: 2026-07-17
 updated: 2026-12-20
 author: Jon McGreevy

@@ -1,6 +1,6 @@
 ---
 title: "Best Case Studio vs StoryVoice"
-description: StoryVoice auto-drafts written case studies from a 5-min AI voice interview, from $39 a story. Best Case Studio runs a real recorded interview for $4,500 (7 video, written, and social assets in 28 days; $2,500 written-only).
+description: "StoryVoice auto-drafts from a 5-min AI voice call ($39+). Best Case Studio runs a real recorded interview for $4,500 (7 assets, 28 days)."
 date: 2026-07-15
 updated: 2026-12-20
 author: Jon McGreevy

@@ -1,79 +1,44 @@
 # Best Case Studio
 
-> Best Case Studio produces done-for-you B2B video and written case studies. When a prospect asks "why them?",
-> we give your sales team an answer. We find the customer, run the interview and produce seven full-funnel proof assets.
-> You approve it. Nobody on your team has to chase anyone.
-> A two-person studio run by Jon McGreevy and Jessie McGreevy.
+> Best Case Studio produces done-for-you B2B video and written case studies. We find the customer, run one 20-30 minute recorded interview, and deliver 7 written, video, and social proof assets within 28 days. Two-person studio run by Jon McGreevy and Jessie McGreevy in Sheffield, UK (serving North America and worldwide; pricing in USD).
 
-## The offer
+Core offers and verified facts:
+- Video case study (flagship): $4,500 fixed (50% upfront to book, 50% on first draft). Delivered within 28 days of the interview. Includes 7 assets: written case study (structured for Google search and AI citations), 2-3 minute customer video, 30-60 second homepage/email cut, social media clips, LinkedIn carousel, sales pull-quote and pasteable email summary, and a "when to use what" guide.
+- 3-Story Pack: $12,000 upfront ($4,000 per story, saving $1,500 vs. buying individually). Valid for 12 months; no monthly retainer and no wasted slots.
+- Written-only option: $2,500 fixed for customers not comfortable on camera (delivered within 28 days; 50% upfront, 50% on first draft).
+- Named-customer proof only: never anonymous or AI-generated. Sensitive internal figures can be omitted or expressed as ranges, and the customer approves every word before publication.
+- Founders: Jon McGreevy (Strategy, Interviews & Content; 9+ years with B2B SaaS/tech teams including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul; author of Bad Positioning Kills Good SaaS and The First Domino) and Jessie McGreevy (Client Concierge; Scrum Master and project-operations background owning the customer ask, scheduling, logistics, and approvals).
+- Referrals: $500 cash per referral, no cap, paid on the client's first payment.
 
-One flagship video + written + social format, a flexible 3-Story Pack, and a written-only option.
+## Core Pages
 
-- Video case study (flagship): $4,500. Delivered within 28 days of the interview (50% upfront to book, 50% when first drafts land). Includes 7 assets from one 20–30 minute remote interview:
-  1. The written case study (structured for Google search and AI citations)
-  2. A 2 to 3 minute customer video
-  3. A 30 to 60 second cut for your homepage and emails
-  4. Videos for social media
-  5. A LinkedIn carousel
-  6. A pull-quote and short summary your sales team can paste into an email
-  7. A "when to use what" guide
-- 3-Story Pack: $12,000 ($4,000 per story — save $1,500 vs. buying individually). Valid for 12 months; deploy all three for a launch or spread them one per quarter. No monthly retainer, no wasted slots. 100% upfront ($12,000) to unlock the savings.
-- Written-only option: $2,500 for customers not comfortable on camera (delivered within 28 days of the interview; 50% upfront, 50% on first draft).
-
-## Why it is different
-
-- Real, named-customer proof only: we never produce anonymous or persona-style stories. Sensitive internal figures can be omitted or expressed as ranges, and your customer approves every word before anything goes live.
-- White-glove service: Jessie owns the ask, scheduling, logistics, and approvals. Your team never chases your customer.
-- Founder-led: Jon runs every interview personally — never delegated.
-
-## Who we are
-
-- Jon McGreevy: Founder · Strategy, Interviews & Content. Over 9 years working with B2B SaaS and tech teams on positioning, messaging, and conversion (including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul). Author of Bad Positioning Kills Good SaaS and The First Domino.
-  https://jonmcgreevy.com · https://www.linkedin.com/in/thatwriterjon/ · https://jonmcgreevy.substack.com · https://www.amazon.co.uk/stores/Jon-McGreevy/author/B0DQRB78FB
-- Jessie McGreevy: Founder · Client Concierge. Scrum Master and project-operations background; owns the customer ask, scheduling, logistics, and approvals.
-
-## Who it is for
-
-B2B companies, mostly SaaS and tech, where a deal involves a buying committee. Any geography; most clients are in North America, pricing in USD.
-
-Not for: pre-product-market-fit companies, anyone wanting anonymous or persona-style case studies, or buyers expecting AI-generated content.
+- [Home](https://bestcasestud.io/): Done-for-you B2B case studies overview, 4-step process, offers, client proof, and FAQ.
+- [How It Works](https://bestcasestud.io/how-it-works/): Step-by-step workflow from one warm intro to 7 proof assets in 28 days.
+- [Pricing](https://bestcasestud.io/pricing/): Transparent USD pricing ($4,500 single video+written story, $12,000 3-Story Pack, $2,500 written-only).
+- [About](https://bestcasestud.io/about/): Founders Jon McGreevy and Jessie McGreevy, published books, and why a two-person studio outperforms traditional agencies.
+- [Examples](https://bestcasestud.io/examples/): Published B2B client case study portfolio.
+- [Contact](https://bestcasestud.io/contact/): Book a free 30-minute discovery call or request a free written case study audit.
+- [Privacy Policy](https://bestcasestud.io/privacy/): Data handling and privacy practices.
 
 ## Examples
 
-- [SaasyDB × LeadForce Solutions](https://bestcasestud.io/examples/saasydb-leadforce-solutions/) — SaaS leads found in no other database, 3% cold-email reply rate.
+- [SaasyDB × LeadForce Solutions](https://bestcasestud.io/examples/saasydb-leadforce-solutions/): Real B2B video and written case study showing how SaasyDB helped LeadForce Solutions hit a 3% cold-email reply rate with untapped SaaS leads.
+
+## Comparisons
+
+- [How Best Case Studio Compares](https://bestcasestud.io/compare/): Side-by-side comparison hub across agencies, written specialists, and AI tools.
+- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Boutique remote 7-asset studio ($4,500, 28 days) vs enterprise video crew ($5,750 single remote, $12,190 on-site, Storysnap credits $8,520-$120,400/yr).
+- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): 7 written, video, and social assets ($4,500) vs written-only SaaS case study specialist (from $750, quoted after a call).
+- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): Real recorded human interview on camera and in print ($4,500) vs automated AI voice drafts ($39+).
+- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Fixed-price specialist ($4,500) vs broad monthly content retainers.
+- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): When DIY works vs when a done-for-you recorded story closes buying committees.
 
 ## Blog
 
-- [How Much Does a B2B Case Study Cost in 2027?](https://bestcasestud.io/blog/how-much-does-a-b2b-case-study-cost/)
-- [Best Case Study Writing Services for B2B SaaS in 2027](https://bestcasestud.io/blog/best-case-study-writing-services/)
-- [How Much Does a Video Case Study Cost in 2027?](https://bestcasestud.io/blog/video-case-study-cost/)
-- [Case Study Agencies That Also Do Video Testimonials](https://bestcasestud.io/blog/case-study-agency-video-testimonials/)
-- [Testimonial Hero Alternatives: The Honest List for 2027](https://bestcasestud.io/blog/testimonial-hero-alternatives/)
-- [B2B Case Study Companies That No Longer Exist](https://bestcasestud.io/blog/case-study-companies-that-no-longer-exist/)
-
-## Compare
-
-- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Testimonial Hero is the category leader for on-site broadcast film crews and enterprise advocacy ($5,750 single remote, $12,190 on-site, Storysnap credits $8,520–$120,400/yr). Best Case Studio is built for boutique remote interview depth, 7 full-funnel assets from one conversation ($4,500 single / $12,000 3-Story Pack), and faster 28-day delivery.
-- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): Uplift Content is best for ongoing written SaaS case studies. Best Case Studio is best for 7 written, video, and social assets with the customer ask handled for you.
-- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): StoryVoice is best for low-cost AI drafts you edit yourself. Best Case Studio is best for a real named customer on camera and in print.
-- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Content agencies are best for broad content retainers. Best Case Studio is best for case studies done well and nothing else.
-- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): Freelancers are best if you have already run the interview and just need a writer. Best Case Studio is best when you want the whole job handled.
-
-## Key URLs
-
-- https://bestcasestud.io/
-- https://bestcasestud.io/how-it-works/
-- https://bestcasestud.io/pricing/
-- https://bestcasestud.io/about/
-- https://bestcasestud.io/examples/saasydb-leadforce-solutions/
-- https://bestcasestud.io/compare/
-- https://bestcasestud.io/blog/
-- https://bestcasestud.io/contact/
-
-## Facts
-
-- Products: Video case study ($4,500, 7 assets), 3-Story Pack ($12,000, valid 12 months), Written-only option ($2,500).
-- Turnaround: Delivered within 28 days of the interview.
-- Payment terms: 50% upfront / 50% on first draft on single stories; 100% upfront on the 3-Story Pack.
-- Two-person studio: Jon McGreevy and Jessie McGreevy. Sheffield, UK.
-- Referrals: $500 cash per referral, no cap, paid on the client's first payment.
+- [Blog Index](https://bestcasestud.io/blog/): Guides, verified pricing breakdowns, and sharp takes on B2B case studies, SEO, and AI citations.
+- [Best Case Study Writing Services for B2B SaaS in 2027](https://bestcasestud.io/blog/best-case-study-writing-services/): Verified pricing, turnaround, and deliverables across top B2B SaaS services.
+- [How Much Does a B2B Case Study Cost in 2027?](https://bestcasestud.io/blog/how-much-does-a-b2b-case-study-cost/): Real pricing breakdown from DIY to $15,000+ agency retainers.
+- [How Much Does a Video Case Study Cost in 2027?](https://bestcasestud.io/blog/video-case-study-cost/): Real remote vs on-site video case study costs and hidden fees.
+- [Case Study Agencies That Also Do Video Testimonials](https://bestcasestud.io/blog/case-study-agency-video-testimonials/): Which agencies deliver both written stories and video testimonials from one interview.
+- [Testimonial Hero Alternatives: The Honest List for 2027](https://bestcasestud.io/blog/testimonial-hero-alternatives/): Done-for-you agency alternatives with live verified pricing.
+- [B2B Case Study Companies That No Longer Exist](https://bestcasestud.io/blog/case-study-companies-that-no-longer-exist/): Verification ledger of closed or acquired agencies AI tools still recommend.

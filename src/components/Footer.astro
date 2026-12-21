@@ -32,11 +32,12 @@ const year = new Date().getFullYear();
         <p>Done-for-you B2B case studies.</p>
       </div>
       <div class="col">
-        <h6>Site</h6>
+        <p class="col-head">Site</p>
         <ul>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href={exampleNavHref}>Example</a></li>
+          <li><a href="/examples/">All examples</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/#proof">Proof</a></li>
@@ -46,7 +47,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div class="col">
-        <h6>Compare</h6>
+        <p class="col-head">Compare</p>
         <ul>
           <li><a href="/compare/">How we compare →</a></li>
           <li><a href="/compare/best-case-studio-vs-testimonial-hero/">vs Testimonial Hero</a></li>
@@ -57,7 +58,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div class="col">
-        <h6>Elsewhere</h6>
+        <p class="col-head">Elsewhere</p>
         <ul>
           <li><a href="https://www.linkedin.com/in/thatwriterjon/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
           <li><a href="https://jonmcgreevy.substack.com" target="_blank" rel="noopener noreferrer">Substack ↗</a></li>
@@ -113,7 +114,7 @@ const year = new Date().getFullYear();
     border-bottom: 1px solid var(--rule);
     margin-bottom: 24px;
   }
-  .col h6 {
+  .col .col-head {
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.14em;

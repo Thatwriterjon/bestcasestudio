@@ -31,7 +31,7 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
                   width="480"
                   height="360"
                   alt="SaasyDB × LeadForce Solutions video case study thumbnail"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               )}
@@ -60,9 +60,12 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
           LeadForce Solutions founder Aaron Gusinov needed SaaS contacts untouched by competing outbound agencies. One 25-minute remote interview turned into a full written case study, customer video, 30-second testimonial cut, social clips, and LinkedIn carousel.
         </p>
 
-        <a class="showcase-cta" href={featuredHref}>
-          Read full case study &amp; watch interview <span class="arr" aria-hidden="true">→</span>
-        </a>
+        <div class="showcase-actions">
+          <a class="showcase-cta" href={featuredHref}>
+            Read full case study &amp; watch interview <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="showcase-all mono" href="/examples/">See all examples →</a>
+        </div>
       </div>
     </article>
   </div>
@@ -224,11 +227,17 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
     color: var(--ink-soft);
     margin: 0;
   }
+  .showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 4px;
+  }
   .showcase-cta {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-top: 4px;
     background: var(--ink);
     color: var(--bg);
     font-family: var(--mono);
@@ -239,6 +248,14 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
     padding: 14px 24px;
     border-radius: 999px;
     transition: background 0.2s, transform 0.2s;
+  }
+  .showcase-all {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--ink);
   }
   .showcase-cta:hover {
     background: #000;

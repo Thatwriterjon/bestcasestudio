@@ -1,6 +1,7 @@
 ---
 title: Best case study writing services for B2B SaaS in 2027
-description: The best B2B SaaS case study services compared — real pricing, turnaround, and exactly what each one hands you back.
+seoTitle: "Best B2B SaaS Case Study Services (2027)"
+description: "Top B2B SaaS case study writing and video services compared for 2027: verified pricing, turnaround times, deliverables, and who each fits."
 date: 2026-07-02
 updated: 2026-12-21
 author: Jon McGreevy

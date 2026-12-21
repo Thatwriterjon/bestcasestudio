@@ -151,27 +151,13 @@ const hiwFaq = [
   },
 ];
 
-const howToSchema = {
-  '@type': 'HowTo',
-  name: 'How Best Case Studio produces a done-for-you B2B video case study in 28 days',
-  description:
-    'One 20 to 30 minute remote customer interview turned into seven verified written, video, and social proof assets within 28 days.',
-  totalTime: 'P28D',
-  step: timelineSteps.map((s, idx) => ({
-    '@type': 'HowToStep',
-    position: idx + 1,
-    name: s.title,
-    text: s.body,
-  })),
-};
-
 const webPageSchema = {
   '@type': 'WebPage',
   '@id': 'https://bestcasestud.io/how-it-works/#page',
   url: 'https://bestcasestud.io/how-it-works/',
-  name: 'How It Works · Best Case Studio',
+  name: 'How It Works: 7 Proof Assets in 28 Days | Best Case Studio',
   description:
-    'See how one 20 to 30 minute customer interview becomes 7 written, video, and social case study assets in 28 days — with zero chasing for your team.',
+    'One 20-30 minute customer interview turned into 7 written, video, and social proof assets in 28 days — with zero chasing for your team.',
   inLanguage: 'en',
 };
 
@@ -201,9 +187,9 @@ const videoObjectSchema = founderVideoEmbedUrl
 ---
 
 <Base
-  title="How It Works · Best Case Studio"
-  description="One 20–30 minute customer conversation turned into 7 ready-to-use written, video, and social proof assets within 28 days — without chasing anyone."
-  schema={[webPageSchema, howToSchema, faqSchema]}
+  title="How It Works: 7 Proof Assets in 28 Days | Best Case Studio"
+  description="One 20-30 minute customer interview turned into 7 written, video, and social proof assets in 28 days — with zero chasing for your team."
+  schema={[webPageSchema, faqSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'How it works', url: '/how-it-works/' },
@@ -319,7 +305,7 @@ const videoObjectSchema = founderVideoEmbedUrl
       </ol>
       <div class="del-footer">
         <p>
-          Want to inspect a real, finished set before we talk? <a href="/examples/saasydb-leadforce-solutions/">Explore the SaasyDB × LeadForce Solutions example →</a>
+          Want to inspect a real, finished set before we talk? <a href="/examples/saasydb-leadforce-solutions/">Explore the SaasyDB × LeadForce Solutions example →</a> Or compare <a href="/blog/case-study-agency-video-testimonials/">which case study agencies also produce video testimonials</a>.
         </p>
       </div>
     </div>

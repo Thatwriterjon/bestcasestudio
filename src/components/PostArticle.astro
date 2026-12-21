@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { pricingConfig } from '../data/pricing.config';
 
 const { video, pack } = pricingConfig;
@@ -13,6 +13,11 @@ interface Props {
 
 const { post, basePath = '/blog' } = Astro.props;
 const { Content } = await render(post);
+
+const allGuides = (await getCollection('blog'))
+  .filter((p) => !p.data.comparison && p.id !== post.id)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const relatedGuides = allGuides.slice(0, 4);
 
 const dateStr = post.data.date.toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -95,6 +100,21 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
         </dl>
       </div>
     </section>
+  )}
+
+  {relatedGuides.length > 0 && (
+    <aside class="post-related" aria-label="Related guides">
+      <div class="wrap-article">
+        <p class="related-eyebrow mono">Further reading</p>
+        <ul class="related-list">
+          {relatedGuides.map((g) => (
+            <li>
+              <a href={`/blog/${g.id}/`}>{g.data.title} →</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
   )}
 
   <section class="post-cta">
@@ -330,6 +350,38 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
     font-size: 17px;
     line-height: 1.6;
     color: var(--ink-soft);
+  }
+
+  /* ---- Related reading ---- */
+  .post-related {
+    padding: 40px 0 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .related-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+  }
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .related-list a {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--ink-faint);
+  }
+  .related-list a:hover {
+    text-decoration-color: var(--ink);
   }
 
   /* ---- CTA ---- */

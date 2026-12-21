@@ -1,6 +1,7 @@
 ---
 title: "Best Case Studio vs Freelancers & ChatGPT"
-description: A freelancer or ChatGPT is cheaper than a done-for-you case study. Here's when the cheap route works, and when Best Case Studio's $4,500 video + written case study (28 days) wins the deal.
+seoTitle: "Best Case Studio vs Freelancers & AI"
+description: "When a freelancer or ChatGPT works for B2B case studies — and when a $4,500 done-for-you recorded customer story wins buying committees."
 date: 2026-07-19
 updated: 2026-12-20
 author: Jon McGreevy

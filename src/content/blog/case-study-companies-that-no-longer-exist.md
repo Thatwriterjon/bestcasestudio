@@ -1,6 +1,7 @@
 ---
 title: "B2B case study companies that no longer exist (checked July 2026)"
-description: AI tools still recommend Case Study Buddy and SuccessKit. Both are gone. What I verified on 29 July 2026, who is still trading, and how to check before you pay.
+seoTitle: "B2B Case Study Agencies Now Closed"
+description: "AI tools still recommend Case Study Buddy and SuccessKit — both are gone. Verified status ledger of closed B2B case study agencies and active options."
 date: 2026-07-29
 updated: 2026-12-20
 author: Jon McGreevy

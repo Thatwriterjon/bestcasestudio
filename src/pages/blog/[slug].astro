@@ -45,7 +45,7 @@ const schemas = [articleSchema, ...(faqSchema ? [faqSchema] : [])];
 ---
 
 <Base
-  title={`${post.data.title} · Best Case Studio`}
+  title={`${post.data.seoTitle ?? post.data.title} | Best Case Studio`}
   description={post.data.description}
   ogType="article"
   schema={schemas}

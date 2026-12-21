@@ -1,6 +1,6 @@
 ---
 title: "Best Case Studio vs Uplift Content"
-description: "Uplift Content writes strong SaaS case studies from $750, quoted after a call. Best Case Studio turns one interview into 7 video, written, and social assets for $4,500 ($12,000 3-Story Pack) in 28 days."
+description: "Uplift Content writes strong SaaS case studies (from $750, call-quoted) vs Best Case Studio's 7 video, written & social assets ($4,500, 28 days)."
 date: 2026-07-10
 updated: 2026-12-20
 author: Jon McGreevy

@@ -1,6 +1,7 @@
 ---
 title: "Case study agencies that also do video testimonials"
-description: Which agencies deliver both a written case study and video testimonials from one interview — and which make you book your customer twice. Verified pricing, formats, and turnaround.
+seoTitle: "Case Study Agencies With Video (2027)"
+description: "Which B2B case study agencies deliver written stories and video testimonials from one interview? Verified pricing, formats, and turnaround."
 date: 2026-07-29
 updated: 2026-12-20
 author: Jon McGreevy

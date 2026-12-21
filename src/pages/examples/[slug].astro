@@ -51,10 +51,11 @@ const youtubeId = ex.video?.embedUrl.match(/embed\/([\w-]+)/)?.[1];
 const videoSchema: Record<string, unknown> | null = ex.video
   ? {
       '@type': 'VideoObject',
-      name: ex.video.label,
+      name: `${ex.client} & ${ex.customer} — B2B Video Case Study`,
       description: ex.pageDescription,
       embedUrl: ex.video.embedUrl,
       uploadDate: new Date(datePublished).toISOString(),
+      publisher: { '@id': 'https://bestcasestud.io/#org' },
       ...(youtubeId ? { thumbnailUrl: [`https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`] } : {}),
     }
   : null;
@@ -63,7 +64,7 @@ const schemas = [articleSchema, ...(videoSchema ? [videoSchema] : [])];
 ---
 
 <Base
-  title={`Case study example: ${ex.client} & ${ex.customer} | Best Case Studio`}
+  title={`${ex.client} × ${ex.customer} Case Study | Best Case Studio`}
   description={ex.pageDescription}
   ogType="article"
   schema={schemas}

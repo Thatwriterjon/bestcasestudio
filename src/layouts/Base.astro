@@ -110,9 +110,6 @@ const organization = {
     },
   ],
   sameAs: [
-    'https://jonmcgreevy.com',
-    'https://www.linkedin.com/in/thatwriterjon/',
-    'https://jonmcgreevy.substack.com',
     'https://www.youtube.com/@thebestcasestudio',
   ],
 };
@@ -179,6 +176,24 @@ const twDescription = twitterDescription ?? description;
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prefetch: [
+          {
+            source: 'document',
+            where: {
+              and: [
+                { href_matches: '/*' },
+                { not: { href_matches: '/cdn-cgi/*' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
     <slot name="head" />
     <script
       type="application/ld+json"
