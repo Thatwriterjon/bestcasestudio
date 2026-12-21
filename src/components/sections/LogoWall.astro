@@ -5,7 +5,7 @@ import { studioClientLogos } from '../../data/logos';
 <section class="logos" aria-label="Best Case Studio clients">
   <div class="wrap">
     <div class="head mono">
-      <span>Best Case Studio clients</span>
+      <span class="head-label"><span class="pip" aria-hidden="true"></span>Best Case Studio clients</span>
       <span class="rule" aria-hidden="true"></span>
     </div>
     <ul class="studio-grid">
@@ -30,7 +30,8 @@ import { studioClientLogos } from '../../data/logos';
 
 <style>
   .logos {
-    padding: 52px 0 56px;
+    padding: 56px 0 64px;
+    border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
     background: var(--bg-2);
   }
@@ -40,6 +41,18 @@ import { studioClientLogos } from '../../data/logos';
     gap: 18px;
     color: #1a1917;
     margin-bottom: 28px;
+  }
+  .head-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pip {
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    display: inline-block;
+    flex-shrink: 0;
   }
   .head .rule {
     flex: 1;
@@ -52,39 +65,50 @@ import { studioClientLogos } from '../../data/logos';
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px 40px;
-    align-items: center;
+    gap: 20px;
+    align-items: stretch;
   }
   .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 8px;
-    color: var(--ink);
-    min-height: 56px;
+    padding: 28px 24px;
+    background: var(--pk-surface);
+    border: 1px solid rgba(28, 27, 24, 0.14);
+    border-bottom: 3px solid var(--yellow);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px -18px rgba(28, 27, 24, 0.28);
+    color: #1a1917;
+    min-height: 92px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .logo:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    border-bottom-color: var(--pink);
+    box-shadow: 0 16px 32px -22px rgba(28, 27, 24, 0.36);
   }
   .logo img {
     max-width: 148px;
-    max-height: 36px;
+    max-height: 34px;
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: grayscale(100%) contrast(1.05);
-    opacity: 0.62;
-    transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+    filter: brightness(0);
+    opacity: 0.82;
+    transition: opacity 0.2s ease, filter 0.2s ease;
   }
   .logo.is-wide img {
-    max-width: 184px;
-    max-height: 29px;
+    max-width: 176px;
+    max-height: 28px;
   }
   .logo.is-xwide img {
-    max-width: 200px;
+    max-width: 192px;
     max-height: 20px;
   }
   .logo:hover img {
-    filter: grayscale(0%);
+    filter: none;
     opacity: 1;
-    transform: translateY(-1px);
   }
   .wordmark-fallback {
     font-family: var(--serif);
@@ -96,7 +120,11 @@ import { studioClientLogos } from '../../data/logos';
   @media (max-width: 900px) {
     .studio-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px 28px;
+      gap: 16px;
+    }
+    .logo {
+      padding: 24px 20px;
+      min-height: 82px;
     }
   }
   @media (max-width: 480px) {
