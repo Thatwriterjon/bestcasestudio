@@ -149,7 +149,7 @@ const aboutSchema = [
       <div class="founder-list">
         <article class="founder-card">
           <div class="portrait">
-            <Image src={jonPhoto} alt="Jon McGreevy, Founder of Best Case Studio" width={280} height={350} format="webp" />
+            <Image src={jonPhoto} alt="Jon McGreevy" loading="eager" decoding="sync" width={240} height={300} format="webp" />
           </div>
           <div class="founder-meta">
             <span class="role-tag">Founder · Strategy, Interviews &amp; Content</span>
@@ -171,7 +171,7 @@ const aboutSchema = [
 
         <article class="founder-card jess">
           <div class="portrait">
-            <Image src={jessiePhoto} alt="Jessie McGreevy, Founder and Client Concierge at Best Case Studio" width={280} height={350} format="webp" />
+            <Image src={jessiePhoto} alt="Jessie McGreevy" loading="eager" decoding="sync" width={240} height={300} format="webp" />
           </div>
           <div class="founder-meta">
             <span class="role-tag">Founder · Client Concierge</span>
@@ -352,7 +352,7 @@ const aboutSchema = [
   }
   .founder-card {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 240px 1fr;
     gap: 64px;
     padding: 56px 0;
     border-bottom: 1px solid rgba(28, 27, 24, 0.25);
@@ -362,18 +362,19 @@ const aboutSchema = [
     border-bottom: 1px solid var(--ink);
   }
   .portrait {
-    width: 280px;
-    height: 350px;
-    background: var(--ink);
+    width: 240px;
+    height: 300px;
+    background: var(--bg-2);
     overflow: hidden;
   }
   .founder-card.jess .portrait {
-    background: var(--pink);
+    background: var(--bg-2);
   }
   .portrait img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
   .role-tag {
     display: inline-block;

@@ -24,11 +24,11 @@ A video case study will cost you somewhere between **$0 and $12,000+ per video**
 - **DIY (phone and Zoom/Riverside):** $0–$300.
 - **Self-serve collection software:** $0–$249/mo.
 - **Freelance videographer:** roughly $1,000–$4,000 per finished video (filming + editing, usually without interviewing).
-- **Productised remote studio (Best Case Studio):** **$4,500** fixed for 7 written, video, and social assets (`$12,000` for a 3-Story Pack valid 12 months; `$4,000`/story).
-- **Video-first agency (e.g. Testimonial Hero):** **$5,750** single remote story (3 assets, ~45 days) or **$12,190** on-site (`$11,289` at Start tier), with 7%–25% discounts inside Storysnap annual credits (**$8,520–$120,400/yr**).
+- **Productised remote studio (Best Case Studio):** **$4,500** fixed for 7 written, video, and social assets ($12,000 for a 3-Story Pack valid 12 months; $4,000/story).
+- **Video-first agency (e.g. Testimonial Hero):** **$5,750** single remote story (3 assets, ~45 days) or **$12,190** on-site ($11,289 at Start tier), with 7%–25% discounts inside Storysnap annual credits (**$8,520–$120,400/yr**).
 - **Full-service production house:** $10,000–$15,000+ per film.
 
-I run [Best Case Studio](/), and we sit in the productised remote studio tier at **$4,500** (`$12,000` for 3 stories), so read this knowing where our revenue comes from. There's a separate breakdown for the written side ([how much a B2B case study costs](/blog/how-much-does-a-b2b-case-study-cost/)), so this one stays focused on video. Every published figure below comes from the company's own pricing page (re-verified December 2026).
+I run [Best Case Studio](/), and we sit in the productised remote studio tier at **$4,500** ($12,000 for 3 stories), so read this knowing where our revenue comes from. There's a separate breakdown for the written side ([how much a B2B case study costs](/blog/how-much-does-a-b2b-case-study-cost/)), so this one stays focused on video. Every published figure below comes from the company's own pricing page (re-verified December 2026).
 
 ## Quick-reference pricing table
 
@@ -68,7 +68,7 @@ What you're buying is a camera operator and an editor. What you're usually *not*
 
 ## What does a productised remote studio charge?
 
-**$4,000–$4,500 fixed.** [Ours is $4,500](/pricing/) for a single complete video case study (50% upfront, 50% when first drafts land), or **$12,000** for a **3-Story Pack** (`$4,000`/story, valid for 12 months, no retainer).
+**$4,000–$4,500 fixed.** [Ours is $4,500](/pricing/) for a single complete video case study (50% upfront, 50% when first drafts land), or **$12,000** for a **3-Story Pack** ($4,000/story, valid for 12 months, no retainer).
 
 One 20 to 30 minute remote interview becomes **7 finished assets** delivered **within 28 days of the interview**:
 1. The written case study (structured for Google search and AI citations)
@@ -79,15 +79,15 @@ One 20 to 30 minute remote interview becomes **7 finished assets** delivered **w
 6. A pull-quote and short summary your sales team can paste into an email
 7. A "when to use what" guide
 
-*(If a customer isn't comfortable on camera, we also offer written-only stories for `$2,500`.)*
+*(If a customer isn't comfortable on camera, we also offer written-only stories for $2,500.)*
 
-Buy those pieces à la carte across separate vendors (~$3,500+ video, $1,750+ written, $2,000+ short cut, plus social clips and carousel) and you spend `$7,500–$10,000+` across three timelines. [See a finished set here](/examples/saasydb-leadforce-solutions/).
+Buy those pieces à la carte across separate vendors (~$3,500+ video, $1,750+ written, $2,000+ short cut, plus social clips and carousel) and you spend $7,500–$10,000+ across three timelines. [See a finished set here](/examples/saasydb-leadforce-solutions/).
 
 ## What does a video-first agency charge?
 
-[Testimonial Hero](https://www.testimonialhero.com/) publishes clear numbers: **$5,750** for a single remote story ("Test Drive", no minimum — 3 assets: hero video, cutdown, and AEO written case study; ~45 days end-to-end) and **$12,190** for an on-site shoot (`$11,289` at their Start tier). Volume discounts of 7%–25% sit inside **Storysnap annual credit tiers**, running from **$8,520 (Start)** up to **$120,400 (Hero)**.
+[Testimonial Hero](https://www.testimonialhero.com/) publishes clear numbers: **$5,750** for a single remote story ("Test Drive", no minimum — 3 assets: hero video, cutdown, and AEO written case study; ~45 days end-to-end) and **$12,190** for an on-site shoot ($11,289 at their Start tier). Volume discounts of 7%–25% sit inside **Storysnap annual credit tiers**, running from **$8,520 (Start)** up to **$120,400 (Hero)**.
 
-On on-site broadcast film crews and enterprise advocacy programmes, Testimonial Hero is the category leader. We're built for a different job: boutique remote interview depth, 7 full-funnel assets from one conversation instead of 3, faster 28-day delivery instead of ~45, and `$1,250` lower cost on a single remote story (`$4,500` vs `$5,750`) — or `~$4,000+` less on three stories (`$12,000` vs `~$16,043`) — with no credit tiers. [Read the full head-to-head here](/compare/best-case-studio-vs-testimonial-hero/).
+On on-site broadcast film crews and enterprise advocacy programmes, Testimonial Hero is the category leader. We're built for a different job: boutique remote interview depth, 7 full-funnel assets from one conversation instead of 3, faster 28-day delivery instead of ~45, and $1,250 lower cost on a single remote story ($4,500 vs $5,750) — or ~$4,000+ less on three stories ($12,000 vs ~$16,043) — with no credit tiers. [Read the full head-to-head here](/compare/best-case-studio-vs-testimonial-hero/).
 
 ## What does a full-service video production house charge?
 
@@ -109,7 +109,7 @@ Read this bit twice:
 - **DIY** if you're testing customer video for the first time with zero budget.
 - **Collection software** if you want dozens of short wall-of-love clips.
 - **A freelance videographer** if you already have an interviewer and writer in-house.
-- **A productised remote studio like Best Case Studio** if you want 7 ready-to-use written, video, and social assets from one interview for `$4,500` (`$12,000` for 3 stories) delivered within 28 days — with zero customer chasing.
+- **A productised remote studio like Best Case Studio** if you want 7 ready-to-use written, video, and social assets from one interview for $4,500 ($12,000 for 3 stories) delivered within 28 days — with zero customer chasing.
 - **Testimonial Hero** if you need on-site broadcast film crews across multiple locations or an enterprise advocacy programme.
 
 Whichever route you pick, [inspect a finished example](/examples/saasydb-leadforce-solutions/) before spending anything so you're comparing full deliverables, not just headline numbers.

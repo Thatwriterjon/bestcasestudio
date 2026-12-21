@@ -6,7 +6,7 @@ updated: 2026-12-20
 author: Jon McGreevy
 faq:
   - q: What are the best alternatives to Testimonial Hero?
-    a: It depends on which half of the question you're asking. If you want someone else to produce the story, the real alternatives are Best Case Studio ($4,500 fixed for 7 written, video, and social assets in 28 days — or $12,000 for a 3-Story Pack valid 12 months; $2,500 written-only fallback), CaseLeap (quote-based done-for-you video), Uplift Content (from $750, written-led with video as a paid add-on), or a local video crew. If you're happy to capture footage yourself, the software tier is Vocal Video (free, then $99/mo), Boast (from $50/mo billed annually), Senja (free, then $29/mo), and Testimonial.to (free, then $25/mo).
+    a: It depends on which half of the question you're asking. If you want someone else to produce the story, the real alternatives are Best Case Studio ($4,500 fixed for 7 written, video, and social assets in 28 days — or $12,000 for a 3-Story Pack valid 12 months; $2,500 written-only option), CaseLeap (quote-based done-for-you video), Uplift Content (from $750, written-led with video as a paid add-on), or a local video crew. If you're happy to capture footage yourself, the software tier is Vocal Video (free, then $99/mo), Boast (from $50/mo billed annually), Senja (free, then $29/mo), and Testimonial.to (free, then $25/mo).
   - q: Is Vocal Video a real alternative to Testimonial Hero?
     a: Not for the same job. Vocal Video is self-serve collection software (free tier, then $99, $149 or $249 a month billed yearly, with Enterprise from $1,250/mo). You email your customer a link, they record themselves on their own webcam, and you assemble the result. Testimonial Hero runs a professional production team for you. Vocal Video is an excellent tool and much cheaper, but swapping one for the other means taking the production work in-house, not outsourcing it elsewhere.
   - q: How much does Testimonial Hero cost compared to the alternatives?
@@ -38,10 +38,10 @@ They run a global videographer network, so they can film your customer on-site i
 And unlike what older roundups still claim, **Testimonial Hero does not force an annual contract for a single story**. Here is their live published pricing:
 
 - **Single remote story ("Test Drive", no minimum):** **$5,750** — delivers **3 assets** (hero video, cutdown, and an AEO written case study) in roughly **45 days** end-to-end.
-- **Single on-site shoot:** **$12,190** (`$11,289` at their Start tier).
+- **Single on-site shoot:** **$12,190** ($11,289 at their Start tier).
 - **Volume discounts (7%–25% off):** locked behind **Storysnap annual credit tiers**, starting at **$8,520 (Start)** and scaling up to **$120,400 (Hero)**.
 
-So the reason buyers look for Testimonial Hero alternatives isn't quality. It's usually one of four commercial trade-offs: paying `$5,750` for 3 remote assets when you want full-funnel social and sales assets too, waiting ~45 days end-to-end, navigating Storysnap annual credit pools to unlock multi-story discounts, or not actually needing an on-site broadcast crew in the first place.
+So the reason buyers look for Testimonial Hero alternatives isn't quality. It's usually one of four commercial trade-offs: paying $5,750 for 3 remote assets when you want full-funnel social and sales assets too, waiting ~45 days end-to-end, navigating Storysnap annual credit pools to unlock multi-story discounts, or not actually needing an on-site broadcast crew in the first place.
 
 ## Option 1: you want someone else to do the production
 
@@ -61,11 +61,11 @@ On on-site broadcast film crews and enterprise advocacy programmes, Testimonial 
 
 Here's the concrete comparison on remote customer stories:
 
-- **$4,500 fixed for a single story** (50% upfront, 50% when first drafts land) — **$1,250 cheaper** than Testimonial Hero's `$5,750` single remote Test Drive.
-- **$12,000 for a 3-Story Pack** (`$4,000`/story, valid for 12 months, no monthly retainer) — saving **~$4,000+** compared to roughly `$16,043` for three remote stories at Testimonial Hero's discounted rate, with zero credit-pool complexity.
+- **$4,500 fixed for a single story** (50% upfront, 50% when first drafts land) — **$1,250 cheaper** than Testimonial Hero's $5,750 single remote Test Drive.
+- **$12,000 for a 3-Story Pack** ($4,000/story, valid for 12 months, no monthly retainer) — saving **~$4,000+** compared to roughly $16,043 for three remote stories at Testimonial Hero's discounted rate, with zero credit-pool complexity.
 - **7 assets instead of 3:** the written case study (structured for Google search and AI citations), a 2–3 min customer video, a 30–60s homepage/email cut, social video clips, a branded LinkedIn carousel, a sales pull-quote &amp; pasteable email summary, and a "when to use what" launch guide.
 - **Within 28 days of the interview** (vs ~45 days end-to-end).
-- **Written-only fallback at `$2,500`** if a customer isn't comfortable on camera.
+- **Written-only option at $2,500** if a customer isn't comfortable on camera.
 
 You send one warm intro email. Jessie (Scrum Master / project-operations background) owns the ask, scheduling, and approvals; Jon runs every interview personally. Look at a live finished example: [SaasyDB and LeadForce Solutions](/examples/saasydb-leadforce-solutions/), or read the full [Best Case Studio vs Testimonial Hero comparison](/compare/best-case-studio-vs-testimonial-hero/).
 
@@ -114,9 +114,9 @@ Buying video and writing à la carte from separate vendors adds up quickly: ~$3,
 
 ## So which one?
 
-- **Stay with Testimonial Hero** if you need on-site broadcast film crews across multiple locations or an enterprise advocacy programme backed by Storysnap credits (`$8,520–$120,400/yr`).
+- **Stay with Testimonial Hero** if you need on-site broadcast film crews across multiple locations or an enterprise advocacy programme backed by Storysnap credits ($8,520–$120,400/yr).
 - **Pick CaseLeap** if you want a quote-based on-site/remote production alternative.
-- **Pick Best Case Studio** if you want boutique remote interview depth, **7 full-funnel assets** from one conversation (`$4,500` single or `$12,000` for a 3-Story Pack valid 12 months), faster **28-day delivery**, and transparent pricing without credit tiers.
+- **Pick Best Case Studio** if you want boutique remote interview depth, **7 full-funnel assets** from one conversation ($4,500 single or $12,000 for a 3-Story Pack valid 12 months), faster **28-day delivery**, and transparent pricing without credit tiers.
 - **Pick Vocal Video, Boast, Senja, or Testimonial.to** if you want high-volume self-serve clips and have someone in-house to chase and edit.
 - **Pick Uplift Content** if written-only SaaS case studies are the sole gap.
 

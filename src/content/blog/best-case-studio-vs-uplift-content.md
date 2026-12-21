@@ -13,7 +13,7 @@ faq:
   - q: Is Uplift Content or Best Case Studio better for B2B case studies?
     a: It depends on what you want back and who you sell to. Uplift Content is the stronger pick if you're a SaaS marketing team wanting an ongoing written-content partner with enterprise logos and you're happy to scope video separately. Best Case Studio is the better fit if you want a done-for-you answer to "why them?" from one interview — 7 written, video, and social assets for $4,500 ($12,000 for a 3-Story Pack valid 12 months), delivered within 28 days of the interview, no retainer, for SaaS or services.
   - q: How much does Uplift Content cost?
-    a: Uplift Content publishes a starting point on their site — case studies start at $750, plus a one-time onboarding fee of $250 to $500, with the full price quoted after a discovery call. Best Case Studio publishes transparent fixed pricing — $4,500 for a complete video, written, and social case study, $12,000 for a 3-Story Pack (valid 12 months), or $2,500 for a written-only fallback if a customer isn't comfortable on camera.
+    a: Uplift Content publishes a starting point on their site — case studies start at $750, plus a one-time onboarding fee of $250 to $500, with the full price quoted after a discovery call. Best Case Studio publishes transparent fixed pricing — $4,500 for a complete video, written, and social case study, $12,000 for a 3-Story Pack (valid 12 months), or $2,500 for a written-only option if a customer isn't comfortable on camera.
   - q: Does Uplift Content include video case studies?
     a: Not as standard. Uplift is a written-led case study specialist, and video is offered as a separate add-on on top of the written deliverable. Best Case Studio's $4,500 flagship offer includes 7 assets from one interview — written case study (SEO + AI-citation structured), 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote/email summary, and a "when to use what" guide.
   - q: Does Uplift Content work with non-SaaS companies?
@@ -37,8 +37,8 @@ I run [Best Case Studio](/), so I'm not a neutral referee here and I won't prete
 | **What you get** | 7 assets from one interview: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; guide | A written case study; video and design as scoped add-ons |
 | **Who does the work** | Jessie gets the customer's yes and handles approvals; Jon runs every interview personally | A dedicated Uplift writer, assigned per engagement |
 | **How much work for your team** | One warm intro, one review round — zero chasing | One intro, plus a discovery call to scope the quote |
-| **Format** | Video + written + social flagship (`$2,500` written-only fallback) | Written-led; video scoped separately |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · `$2,500` written-only | [From $750/case study](https://www.upliftcontent.com/content-writing-services/case-study-writing-service/), plus a $250–$500 onboarding fee, full quote after a call |
+| **Format** | Video + written + social flagship ($2,500 written-only option) | Written-led; video scoped separately |
+| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | [From $750/case study](https://www.upliftcontent.com/content-writing-services/case-study-writing-service/), plus a $250–$500 onboarding fee, full quote after a call |
 | **Turnaround** | Within 28 days of the interview | Weeks; leans toward ongoing partnerships |
 | **Best for** | B2B founders &amp; teams wanting multi-format proof without a retainer | SaaS marketing teams wanting an ongoing writing partner |
 
@@ -60,7 +60,7 @@ So if what you need is an outstanding written case study from an ongoing writing
 
 Here's the thing Uplift's model asks you to accept: you still have to coordinate the customer, and if you also want video and social proof, you're scoping add-ons or hiring a second vendor.
 
-We start one step earlier. You tell us which customer. Jessie makes the ask, books the call, and handles approvals, so nobody on your team has to chase your own customer. Jon runs the 20 to 30 minute interview personally. Within 28 days of the interview, you receive all 7 deliverables for **$4,500** (`$12,000` for a 3-Story Pack valid 12 months): the written case study (structured for Google search and AI citations), a 2 to 3 minute customer video, a 30 to 60 second homepage/email cut, social video clips, a LinkedIn carousel, a sales pull-quote &amp; email summary, and a "when to use what" guide. (If a customer isn't comfortable on camera, we also offer written-only stories for `$2,500`.) You can [see what a finished one looks like](/examples/saasydb-leadforce-solutions/) if you'd rather not take my word for it.
+We start one step earlier. You tell us which customer. Jessie makes the ask, books the call, and handles approvals, so nobody on your team has to chase your own customer. Jon runs the 20 to 30 minute interview personally. Within 28 days of the interview, you receive all 7 deliverables for **$4,500** ($12,000 for a 3-Story Pack valid 12 months): the written case study (structured for Google search and AI citations), a 2 to 3 minute customer video, a 30 to 60 second homepage/email cut, social video clips, a LinkedIn carousel, a sales pull-quote &amp; email summary, and a "when to use what" guide. (If a customer isn't comfortable on camera, we also offer written-only stories for $2,500.) You can [see what a finished one looks like](/examples/saasydb-leadforce-solutions/) if you'd rather not take my word for it.
 
 There's a second difference people forget. Uplift is built around B2B SaaS. They'll look at the odd project outside it if you ask, but SaaS is their whole portfolio. We work with B2B SaaS and services businesses as standard, wherever a deal involves a buying committee.
 
@@ -76,7 +76,7 @@ You're a SaaS marketing team with a steady pipeline of stories to tell, you want
 
 ## Choose Best Case Studio if
 
-You want the ask, the interview, and 7 full-funnel written, video, and social assets handled from one conversation at a fixed price (`$4,500` single or `$12,000` 3-Story Pack) with no retainer, delivered within 28 days of the interview.
+You want the ask, the interview, and 7 full-funnel written, video, and social assets handled from one conversation at a fixed price ($4,500 single or $12,000 3-Story Pack) with no retainer, delivered within 28 days of the interview.
 
 ## See the work, then decide
 

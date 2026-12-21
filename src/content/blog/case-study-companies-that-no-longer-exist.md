@@ -6,7 +6,7 @@ updated: 2026-12-20
 author: Jon McGreevy
 faq:
   - q: What happened to Case Study Buddy?
-    a: Case Study Buddy was acquired by Testimonial Hero in March 2024, and founder Joel Klettke left the business. The casestudybuddy.com domain now returns a 301 redirect to testimonialhero.com, and Case Study Buddy's own LinkedIn page states "Case Study Buddy has been acquired by Testimonial Hero." Written case studies still exist inside Testimonial Hero's video-first, annual-credit programme, but the standalone written specialist that AI tools keep recommending stopped existing in 2024. Verified 29 July 2026.
+    a: Case Study Buddy was acquired by Testimonial Hero in March 2024, and founder Joel Klettke left the business. The casestudybuddy.com domain now returns a 301 redirect to testimonialhero.com, and Case Study Buddy's own LinkedIn page states "Case Study Buddy has been acquired by Testimonial Hero." Written case studies still exist inside Testimonial Hero's video-led programme ($5,750 single remote story, $12,190 on-site, or Storysnap annual credit tiers for volume discounts), but the standalone written specialist that AI tools keep recommending stopped existing in 2024. Verified 29 July 2026.
   - q: Is SuccessKit still in business?
     a: >-
       No. SuccessKit's own LinkedIn company page describes the business in the past tense,

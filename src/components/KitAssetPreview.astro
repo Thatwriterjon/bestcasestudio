@@ -174,7 +174,15 @@ const cardSections = example.sections.slice(0, 3);
         <div class="kap-social-label">LINKEDIN CAROUSEL · {k.carouselSlides.length} SLIDES</div>
         <div class="kap-real-slides">
           {k.carouselSlides.map((s) => (
-            <img class="kap-real-slide" src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+            <img
+              class="kap-real-slide"
+              src={s.src}
+              alt={s.alt}
+              width="720"
+              height="900"
+              loading="eager"
+              decoding="sync"
+            />
           ))}
         </div>
       </>
@@ -855,13 +863,15 @@ const cardSections = example.sections.slice(0, 3);
     scroll-snap-type: x mandatory;
   }
   .kap-real-slide {
-    flex: 0 0 auto;
+    flex: 0 0 112px;
     width: 112px;
+    height: 140px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: 8px;
     border: 1px solid var(--pk-line-strong);
     scroll-snap-align: start;
+    background: var(--pk-surface);
   }
   .kap-real-clips {
     display: flex;

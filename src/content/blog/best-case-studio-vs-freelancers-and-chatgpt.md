@@ -13,7 +13,7 @@ faq:
   - q: Should I use ChatGPT or Best Case Studio for a case study?
     a: Use ChatGPT for a rough draft or a template, but not for the finished thing. AI can't interview your customer, so it can't produce real quotes or verified numbers, and pure AI content ranks roughly 23% lower on average, further still on competitive queries (Digital Applied). Best Case Studio is built from a real recorded customer interview, so the proof is verifiable on camera and in print.
   - q: Is a freelancer cheaper than Best Case Studio?
-    a: Yes. A freelance case study writer typically costs $100–$1,500, versus $2,500 for our written-only fallback or $4,500 for our flagship video, written, and social case study ($12,000 for a 3-Story Pack). A good freelancer can write a great story if you've already run the interview. The difference is that we handle the customer ask, scheduling, recorded interview, video production, social cuts, and approvals end to end.
+    a: Yes. A freelance case study writer typically costs $100–$1,500, versus $2,500 for our written-only option or $4,500 for our flagship video, written, and social case study ($12,000 for a 3-Story Pack). A good freelancer can write a great story if you've already run the interview. The difference is that we handle the customer ask, scheduling, recorded interview, video production, social cuts, and approvals end to end.
   - q: Can AI write a good B2B case study?
     a: AI can write a clean, structured draft that looks like a case study. What it can't do is interview your customer, so it has no real quotes and no numbers the customer actually verified. It either invents metrics, which is a credibility and legal problem, or falls back on filler like "significant improvement in efficiency". Neither convinces a sceptical buying committee.
   - q: What does Best Case Studio include that a freelancer doesn't?
@@ -24,7 +24,7 @@ faq:
 
 The honest version: if you've already interviewed your customer and you just need a skilled writer, a good freelancer is a fine call and cheaper than us. If you want to type "write me a case study" into ChatGPT and ship whatever comes out, please don't. The thing that separates a case study that convinces from content that gets ignored is that it's **real**: a real customer, on the record. AI can't give you that, and a freelancer only gives you the writing half of it.
 
-I run [Best Case Studio](/), so here's my bias out in the open. We charge **$4,500** for a complete video, written, and social case study (`$12,000` for a 3-Story Pack valid 12 months, or `$2,500` written-only fallback), which is more than every option in this post. I've also *been* the cheap option. I spent over 9 years working with B2B tech and SaaS companies, starting as a freelance writer taking case study briefs off agencies and founders. So when I talk about freelancers, I'm not sneering from a great height. I know exactly how good that route can be and exactly where it falls over.
+I run [Best Case Studio](/), so here's my bias out in the open. We charge **$4,500** for a complete video, written, and social case study ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only option), which is more than every option in this post. I've also *been* the cheap option. I spent over 9 years working with B2B tech and SaaS companies, starting as a freelance writer taking case study briefs off agencies and founders. So when I talk about freelancers, I'm not sneering from a great height. I know exactly how good that route can be and exactly where it falls over.
 
 ## Best Case Studio vs freelancers and ChatGPT
 
@@ -35,8 +35,8 @@ I run [Best Case Studio](/), so here's my bias out in the open. We charge **$4,5
 | **What you get** | 7 assets: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; guide | A written document | A written draft |
 | **Who does the work** | Jessie owns the ask &amp; approvals; Jon runs the interview; we produce all 7 assets | You find the customer and arrange the interview; they write it | You, entirely |
 | **How much work for your team** | One warm intro, one review round — zero chasing | Finding the customer, booking the interview, briefing the writer | Finding the customer, running the interview yourself, prompting the AI |
-| **Format** | Video + written + social flagship (`$2,500` written-only fallback) | Written, occasionally video as a separate hire | Written only |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · `$2,500` written-only | ~$100–$1,500 | $0, or the cost of a chat subscription |
+| **Format** | Video + written + social flagship ($2,500 written-only option) | Written, occasionally video as a separate hire | Written only |
+| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | ~$100–$1,500 | $0, or the cost of a chat subscription |
 | **Turnaround** | Within 28 days of the interview | 1–4 weeks (after you line up the interview) | Days, if it ever ships |
 | **Best for** | A team that wants the whole job done reliably | Someone who's already got the interview and just needs the writing | A first draft or structure, never the finished thing |
 

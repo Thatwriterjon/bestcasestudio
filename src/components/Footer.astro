@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
   <footer class="minimal">
     <div class="wrap minimal-row">
       <Wordmark asLink={false} />
-      <span class="mono">© {year} Best Case Studio</span>
+      <span class="mono">© <span data-year>{year}</span> Best Case Studio</span>
       <a class="mono privacy-link" href="/privacy/">Privacy</a>
     </div>
   </footer>
@@ -69,12 +69,19 @@ const year = new Date().getFullYear();
       <strong>Referrals:</strong> $500 cash per referral, no cap, paid when the client makes their first payment. <a href="mailto:jon@bestcasestud.io">Email us →</a>
     </div>
     <div class="foot-row">
-      <span class="mono">© {year} Best Case Studio · All rights reserved.</span>
+      <span class="mono">© <span data-year>{year}</span> Best Case Studio · All rights reserved.</span>
       <a class="mono privacy-link" href="/privacy/">Privacy</a>
     </div>
   </div>
 </footer>
 )}
+
+<script>
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = currentYear;
+  });
+</script>
 
 <style>
   footer.minimal {

@@ -28,8 +28,10 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
               ))}
             </ul>
           </div>
-          <p class="terms-note">{video.paymentTerms}</p>
-          <Button href="/contact/" variant="primary">Book a call</Button>
+          <div class="card-foot">
+            <p class="terms-note">{video.paymentTerms}</p>
+            <Button href="/contact/" variant="primary">Book a call</Button>
+          </div>
         </div>
       </div>
 
@@ -50,8 +52,10 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
               ))}
             </ul>
           </div>
-          <p class="terms-note">{pack.paymentTerms}</p>
-          <Button href="/contact/" variant="primary">Book a call</Button>
+          <div class="card-foot">
+            <p class="terms-note">{pack.paymentTerms}</p>
+            <Button href="/contact/" variant="primary">Book a call</Button>
+          </div>
         </div>
       </div>
     </div>
@@ -90,6 +94,8 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
     background: var(--bg);
     color: var(--ink);
     width: 100%;
+    display: flex;
+    flex-direction: column;
   }
   .pricing-card.featured {
     border: 2px solid var(--pink);
@@ -99,7 +105,7 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    height: 100%;
+    flex: 1;
   }
   .eyebrow {
     font-family: var(--mono);
@@ -207,6 +213,14 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
     font-weight: 500;
   }
 
+  .card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
   .terms-note {
     margin: 0;
     font-family: var(--serif);
@@ -214,11 +228,6 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
     font-size: 14.5px;
     line-height: 1.5;
     color: var(--ink-soft);
-  }
-
-  .pricing-inner :global(.btn) {
-    align-self: flex-start;
-    margin-top: auto;
   }
 
   .guide-note {

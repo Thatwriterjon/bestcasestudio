@@ -35,8 +35,8 @@ I run [Best Case Studio](/), so you should know where my bias sits before you re
 | **What you get** | 7 assets: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | A written case study (video usually a separate line item) |
 | **Who does the work** | Jessie gets the customer's yes and handles approvals; Jon runs every interview personally | Whichever writer on the team has capacity that week |
 | **How much work for your team** | One warm intro, one review round — zero chasing | One intro, plus ongoing retainer management |
-| **Format** | Video + written + social flagship (`$2,500` written-only fallback) | Written-led; video and social usually separate |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · `$2,500` written-only | Bundled into a retainer; not published per case study |
+| **Format** | Video + written + social flagship ($2,500 written-only option) | Written-led; video and social usually separate |
+| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | Bundled into a retainer; not published per case study |
 | **Turnaround** | Within 28 days of the interview | Weeks, queued inside a monthly content calendar |
 | **Best for** | A team that wants proof handled, and nothing else | A company running a broad content operation |
 
@@ -62,7 +62,7 @@ This is our main job. The only one. That focus buys you three things an agency s
 
 First, **the ask is handled for you**. You tell us which customer. Jessie makes the ask, books the call, and handles approvals, so nobody on your team has to chase your own customer.
 
-Second, **a fixed price for the one job that matters**. No retainer. No "let's scope it." **$4,500** for a single complete video, written, and social case study (50% upfront, 50% on first draft), or **$12,000** for a 3-Story Pack valid for 12 months (`$2,500` written-only fallback if your customer prefers to stay off camera).
+Second, **a fixed price for the one job that matters**. No retainer. No "let's scope it." **$4,500** for a single complete video, written, and social case study (50% upfront, 50% on first draft), or **$12,000** for a 3-Story Pack valid for 12 months ($2,500 written-only option if your customer prefers to stay off camera).
 
 Third, **predictable delivery**. All 7 assets delivered **within 28 days of the interview**, because there's no content calendar your case study is queuing behind.
 

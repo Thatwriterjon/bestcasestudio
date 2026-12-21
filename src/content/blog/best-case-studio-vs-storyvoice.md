@@ -22,7 +22,7 @@ faq:
 
 **StoryVoice is best for cheap, fast volume you edit yourself. Best Case Studio is best for a founder who needs a real customer, on the record and on camera, that a buying committee can verify.**
 
-Here's the quick version. [**StoryVoice**](https://storyvoice.io/) is an AI tool that turns a five-minute voice interview into a written case study draft, cheap and fast, that you then edit and publish yourself. **Best Case Studio** sends a real human to run a real recorded interview and handles every asset for you — **$4,500** for 7 video, written, and social assets (`$12,000` for a 3-Story Pack valid 12 months, or `$2,500` written-only if your customer prefers not to be on camera), delivered within **28 days** of the interview. It comes down to one word: **real**. StoryVoice gives you a machine's version of your customer's story. We give you your customer, on the record, in their own words.
+Here's the quick version. [**StoryVoice**](https://storyvoice.io/) is an AI tool that turns a five-minute voice interview into a written case study draft, cheap and fast, that you then edit and publish yourself. **Best Case Studio** sends a real human to run a real recorded interview and handles every asset for you — **$4,500** for 7 video, written, and social assets ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only if your customer prefers not to be on camera), delivered within **28 days** of the interview. It comes down to one word: **real**. StoryVoice gives you a machine's version of your customer's story. We give you your customer, on the record, in their own words.
 
 I run [Best Case Studio](/), so you know which side I'm on before you read a word. Everything I say about StoryVoice below comes from their own site and links to it.
 
@@ -35,8 +35,8 @@ I run [Best Case Studio](/), so you know which side I'm on before you read a wor
 | **What you get** | 7 assets: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | An AI-drafted written case study |
 | **Who does the work** | Jessie gets the customer's yes and manages approvals; Jon runs a real recorded interview | You invite the customer; an AI runs a 5-minute voice interview |
 | **How much work for your team** | One warm intro, one review round — zero chasing | You send the invite, then edit and publish the draft yourself |
-| **Format** | Video + written + social (`$2,500` written-only fallback) | Written only |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · `$2,500` written-only | [From $39 a story; $249/mo for 50](https://storyvoice.io/pricing) |
+| **Format** | Video + written + social ($2,500 written-only option) | Written only |
+| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | [From $39 a story; $249/mo for 50](https://storyvoice.io/pricing) |
 | **Turnaround** | Within 28 days of the interview | Minutes / days (plus your editing time) |
 | **Best for** | Teams that need real, verifiable customer proof on camera and in print | DIY volume on a small budget |
 

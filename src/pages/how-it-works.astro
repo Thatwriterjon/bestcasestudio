@@ -7,12 +7,14 @@ import { pricingConfig } from '../data/pricing.config';
 const { video, pack, written } = pricingConfig;
 
 /**
- * Drop the YouTube embed URL here once Jon records the 60–90 sec founder explainer video
- * (e.g. 'https://www.youtube.com/embed/VIDEO_ID'). The lazy-loaded .cs-video-facade player
- * activates automatically when set.
+ * Set the YouTube video ID here once Jon records the 60–90 sec founder explainer video
+ * (e.g. 'EKD2cHGL5Us'). Leaving this empty hides the video slot cleanly and switches
+ * the hero to a single-column layout.
  */
-const founderVideoEmbedUrl = '';
-const founderVideoId = founderVideoEmbedUrl.match(/embed\/([\w-]+)/)?.[1];
+const founderVideoId = '';
+const founderVideoEmbedUrl = founderVideoId
+  ? `https://www.youtube.com/embed/${founderVideoId}`
+  : '';
 const founderVideoThumb = founderVideoId
   ? `https://img.youtube.com/vi/${founderVideoId}/hqdefault.jpg`
   : undefined;
@@ -69,6 +71,11 @@ const customerExperience = [
     kicker: 'Co-branded upside',
     title: 'Polished assets they can share too',
     body: 'They walk away looking like a smart operator who solved a real business problem — with crisp video clips and LinkedIn assets they can share on their own channels.',
+  },
+  {
+    kicker: 'Sensitive data',
+    title: 'Keep confidential numbers safe',
+    body: 'We only publish named-customer stories, but you never have to share raw revenue or proprietary metrics — we can frame outcomes as percentages or ranges.',
   },
 ];
 
@@ -204,7 +211,7 @@ const videoObjectSchema = founderVideoEmbedUrl
 >
   <section class="hiw-hero">
     <div class="wrap">
-      <div class="hero-grid">
+      <div class:list={['hero-grid', !founderVideoId && 'is-single']}>
         <div class="hero-copy">
           <p class="eyebrow mono">How it works</p>
           <h1>
@@ -220,9 +227,9 @@ const videoObjectSchema = founderVideoEmbedUrl
           <MobileCta />
         </div>
 
-        <figure class="founder-video">
-          <div class="cs-video-frame">
-            {founderVideoEmbedUrl ? (
+        {founderVideoId && (
+          <figure class="founder-video">
+            <div class="cs-video-frame">
               <button
                 type="button"
                 class="cs-video-facade"
@@ -241,16 +248,10 @@ const videoObjectSchema = founderVideoEmbedUrl
                 )}
                 <span class="cs-video-play" aria-hidden="true">▶</span>
               </button>
-            ) : (
-              <div class="video-placeholder">
-                <span class="vp-kicker mono">Founder walkthrough · 90 sec</span>
-                <p class="vp-title">How one 25-minute interview turns into seven proof assets.</p>
-                <span class="vp-note mono">Video walkthrough dropping shortly · Book a call or see a live example below</span>
-              </div>
-            )}
-          </div>
-          <figcaption class="mono video-caption">Jon McGreevy · How the 28-day process runs</figcaption>
-        </figure>
+            </div>
+            <figcaption class="mono video-caption">Jon McGreevy · How the 28-day process runs</figcaption>
+          </figure>
+        )}
       </div>
     </div>
   </section>
@@ -409,6 +410,16 @@ const videoObjectSchema = founderVideoEmbedUrl
     grid-template-columns: 1.15fr 1fr;
     gap: 64px;
     align-items: center;
+  }
+  .hero-grid.is-single {
+    grid-template-columns: 1fr;
+    max-width: 860px;
+  }
+  .hero-grid.is-single h1 {
+    max-width: 18ch;
+  }
+  .hero-grid.is-single .lede {
+    max-width: 60ch;
   }
   .hiw-hero h1 {
     font-family: var(--serif);
