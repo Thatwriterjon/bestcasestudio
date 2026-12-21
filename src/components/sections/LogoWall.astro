@@ -30,15 +30,15 @@ import { studioClientLogos } from '../../data/logos';
 
 <style>
   .logos {
-    padding: 56px 0 64px;
+    padding: 52px 0 56px;
     border-bottom: 1px solid var(--rule);
-    background: var(--bg);
+    background: var(--bg-2);
   }
   .head {
     display: flex;
     align-items: center;
     gap: 18px;
-    color: var(--ink-soft);
+    color: #1a1917;
     margin-bottom: 28px;
   }
   .head .rule {
@@ -69,8 +69,9 @@ import { studioClientLogos } from '../../data/logos';
     width: auto;
     height: auto;
     object-fit: contain;
-    opacity: 0.92;
-    transition: opacity 0.15s, transform 0.15s;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.62;
+    transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
   }
   .logo.is-wide img {
     max-width: 184px;
@@ -81,6 +82,7 @@ import { studioClientLogos } from '../../data/logos';
     max-height: 20px;
   }
   .logo:hover img {
+    filter: grayscale(0%);
     opacity: 1;
     transform: translateY(-1px);
   }

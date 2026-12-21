@@ -6,22 +6,28 @@ import MobileCta from '../components/MobileCta.astro';
 import jonPhoto from '../assets/team/jon-portrait-1.jpg';
 import jessiePhoto from '../assets/team/jessie.jpg';
 
+const amazonAuthorUrl = 'https://www.amazon.co.uk/stores/Jon-McGreevy/author/B0DQRB78FB';
+
 const books = [
   {
     title: 'Bad Positioning Kills Good SaaS',
     kicker: 'Published book · Positioning & Messaging',
+    coverSrc: '/books/bad-positioning.jpg',
+    coverAlt: 'Cover of Bad Positioning Kills Good SaaS by Jon McGreevy',
     summary:
       'Why strong B2B SaaS products stall when buyers cannot tell what makes them different — and how to sharpen positioning around real customer proof.',
-    href: 'https://amzn.eu/d/0aqOtrTw',
-    label: 'View on Amazon ↗',
+    href: amazonAuthorUrl,
+    label: 'View on Jon\'s Amazon Author page ↗',
   },
   {
     title: 'The First Domino',
     kicker: 'Published book · B2B Growth & Conversion',
+    coverSrc: '/books/first-domino.jpg',
+    coverAlt: 'Cover of The First Domino by Jon McGreevy',
     summary:
       'Finding the single highest-leverage piece of clarity that moves sceptical B2B buyers from polite interest to closed revenue.',
-    href: 'https://amzn.eu/d/0egyciKv',
-    label: 'View on Amazon ↗',
+    href: amazonAuthorUrl,
+    label: 'View on Jon\'s Amazon Author page ↗',
   },
 ];
 
@@ -198,12 +204,17 @@ const aboutSchema = [
         </p>
       </div>
       <div class="book-grid">
-        {books.map((book, idx) => (
+        {books.map((book) => (
           <a class="book-card" href={book.href} target="_blank" rel="noopener noreferrer">
-            <div class="book-cover" aria-hidden="true">
-              <span class="cover-num mono">0{idx + 1}</span>
-              <span class="cover-title">{book.title}</span>
-              <span class="cover-author mono">Jon McGreevy</span>
+            <div class="book-cover">
+              <img
+                src={book.coverSrc}
+                alt={book.coverAlt}
+                width="160"
+                height="240"
+                loading="eager"
+                decoding="sync"
+              />
             </div>
             <div class="book-info">
               <span class="book-kicker mono">{book.kicker}</span>
@@ -331,12 +342,12 @@ const aboutSchema = [
 
   /* ---- Founders ---- */
   .founders {
-    background: var(--yellow);
+    background: var(--bg);
     padding: 112px 0;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
   }
   .founders .eyebrow {
-    color: var(--ink);
+    color: #9e1c78;
   }
   .founders h2 {
     font-family: var(--serif);
@@ -355,7 +366,7 @@ const aboutSchema = [
     grid-template-columns: 240px 1fr;
     gap: 64px;
     padding: 56px 0;
-    border-bottom: 1px solid rgba(28, 27, 24, 0.25);
+    border-bottom: 1px solid var(--rule);
     align-items: start;
   }
   .founder-card:last-child {
@@ -364,8 +375,11 @@ const aboutSchema = [
   .portrait {
     width: 240px;
     height: 300px;
+    border-radius: 6px;
+    border: 1px solid rgba(28, 27, 24, 0.14);
     background: var(--bg-2);
     overflow: hidden;
+    box-shadow: 0 18px 38px -28px rgba(28, 27, 24, 0.4);
   }
   .founder-card.jess .portrait {
     background: var(--bg-2);
@@ -374,6 +388,7 @@ const aboutSchema = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     display: block;
   }
   .role-tag {
@@ -382,10 +397,11 @@ const aboutSchema = [
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: #1a1917;
+    background: var(--yellow);
     font-weight: 500;
     padding: 6px 10px;
-    border: 1px solid var(--ink);
+    border: 1px solid rgba(28, 27, 24, 0.2);
     margin-bottom: 18px;
   }
   .founder-meta h3 {
@@ -421,7 +437,7 @@ const aboutSchema = [
 
   /* ---- Books ---- */
   .books {
-    background: var(--bg);
+    background: var(--bg-2);
     padding: 112px 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -448,41 +464,35 @@ const aboutSchema = [
   }
   .book-card {
     display: grid;
-    grid-template-columns: 160px 1fr;
+    grid-template-columns: 150px 1fr;
     gap: 28px;
     padding: 32px;
-    border: 1px solid var(--ink);
-    background: var(--bg-2);
-    transition: transform 0.2s, background 0.2s;
-    align-items: stretch;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--pk-surface);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    align-items: center;
   }
   .book-card:hover {
     transform: translateY(-3px);
-    background: var(--yellow);
+    border-color: var(--ink);
+    box-shadow: 0 20px 38px -28px rgba(28, 27, 24, 0.35);
   }
   .book-cover {
+    width: 150px;
+    border-radius: 4px;
+    overflow: hidden;
     background: var(--ink);
-    color: var(--bg);
-    padding: 20px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 220px;
-    border-left: 5px solid var(--pink);
+    box-shadow:
+      -3px 4px 0 rgba(28, 27, 24, 0.12),
+      0 14px 26px -10px rgba(28, 27, 24, 0.38);
+    border: 1px solid rgba(28, 27, 24, 0.18);
   }
-  .cover-num {
-    font-size: 11px;
-    color: var(--pink);
-  }
-  .cover-title {
-    font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.15;
-    font-weight: 500;
-  }
-  .cover-author {
-    font-size: 10px;
-    color: #bdb7a8;
+  .book-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
   }
   .book-info {
     display: flex;
@@ -491,7 +501,7 @@ const aboutSchema = [
   }
   .book-kicker {
     font-size: 11px;
-    color: #a6197e;
+    color: #9e1c78;
   }
   .book-info h3 {
     font-family: var(--serif);
@@ -517,7 +527,7 @@ const aboutSchema = [
 
   /* ---- Why two-person ---- */
   .why-two {
-    background: var(--bg-2);
+    background: var(--bg);
     padding: 112px 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -567,18 +577,20 @@ const aboutSchema = [
 
   /* ---- Enterprise testimonial ---- */
   .enterprise-quote {
-    background: var(--pink);
+    background: var(--bg-2);
     padding: 112px 0;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
   }
   .enterprise-quote .eyebrow {
-    color: var(--ink);
+    color: #9e1c78;
   }
   .enterprise-quote blockquote {
     margin: 0;
     padding: 48px;
-    background: var(--bg);
-    border: 1px solid var(--ink);
+    background: var(--pk-surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--pink);
+    border-radius: 6px;
   }
   .enterprise-quote blockquote p {
     font-family: var(--serif);
@@ -668,7 +680,7 @@ const aboutSchema = [
       grid-template-columns: 1fr;
     }
     .book-cover {
-      min-height: 150px;
+      width: 150px;
     }
     .enterprise-quote blockquote {
       padding: 28px;

@@ -38,15 +38,15 @@ const items = (await getCollection('testimonials')).sort(
 <style>
   .testimonials {
     padding: 120px 0;
-    background: var(--pink);
-    border-bottom: 1px solid var(--ink);
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--rule);
   }
   .lede {
     font-size: 19px;
     line-height: 1.55;
     max-width: 64ch;
     margin: 0;
-    color: var(--ink);
+    color: var(--ink-soft);
   }
   .t-grid {
     display: grid;
@@ -56,17 +56,19 @@ const items = (await getCollection('testimonials')).sort(
   }
   .t-card {
     padding: 36px 32px;
-    border: 1px solid var(--ink);
-    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--pk-surface);
     display: flex;
     flex-direction: column;
     gap: 24px;
     position: relative;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
   }
   .t-card:hover {
-    transform: translateY(-3px);
-    background: var(--yellow);
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    box-shadow: 0 14px 32px -24px rgba(28, 27, 24, 0.35);
   }
   .quote {
     font-family: var(--serif);
@@ -87,14 +89,14 @@ const items = (await getCollection('testimonials')).sort(
     line-height: 0;
     vertical-align: -12px;
     margin-right: 4px;
-    color: var(--ink);
+    color: #9e1c78;
   }
   .author {
     display: flex;
     align-items: center;
     gap: 14px;
     padding-top: 20px;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
   .avatar {
     width: 44px;

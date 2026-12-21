@@ -2,96 +2,269 @@
 import SectionHead from '../SectionHead.astro';
 import { examples, exampleHref } from '../../data/examples';
 
-const featured = [...examples]
-  .filter((e) => !e.hidden)
-  .sort((a, b) => a.order - b.order);
+const featured = examples.find((e) => e.slug === 'saasydb-leadforce-solutions')!;
+const featuredHref = exampleHref(featured);
+const youtubeId = featured.video?.embedUrl.match(/embed\/([\w-]+)/)?.[1];
+const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg` : undefined;
 ---
 
 <section id="proof" class="proof-examples">
   <div class="wrap">
-    <SectionHead title="Real <em>case studies</em> we've produced" />
+    <SectionHead title="Real <em>case studies</em> we've produced." />
     <p class="lede">
-      Promises without proof? We'd never. Check out the real case studies below. Built from scratch, exactly like the one you'd get.
+      Promises without proof? We'd never. Watch and read a finished case study — built from one remote conversation, exactly like the one you'd get.
     </p>
-    <div class="ex-grid">
-      {featured.map((ex) => (
-        <a class="ex-card" href={exampleHref(ex)}>
-          <span class="ex-client">{ex.client} × {ex.customer}</span>
-          <h3>{ex.title}</h3>
-          <span class="ex-cta">See the full example <span class="arr" aria-hidden="true">→</span></span>
+
+    <article class="showcase-card">
+      <div class="showcase-media">
+        {featured.video && (
+          <div class="cs-video-frame">
+            <button
+              type="button"
+              class="cs-video-facade"
+              data-embed-url={featured.video.embedUrl}
+              aria-label="Play video case study: SaasyDB and LeadForce Solutions"
+            >
+              {videoThumb && (
+                <img
+                  src={videoThumb}
+                  width="480"
+                  height="360"
+                  alt="SaasyDB × LeadForce Solutions video case study thumbnail"
+                  loading="eager"
+                  decoding="async"
+                />
+              )}
+              <span class="cs-video-play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div class="showcase-copy">
+        <span class="showcase-kicker mono">Featured case study · SaasyDB × LeadForce Solutions</span>
+        <h3>How SaasyDB booked meetings with skeptical VP-level buyers</h3>
+
+        <div class="showcase-metrics">
+          <div class="metric">
+            <span class="metric-v">3%</span>
+            <span class="metric-l">cold-email reply rate</span>
+          </div>
+          <div class="metric">
+            <span class="metric-v">Majority</span>
+            <span class="metric-l">scored &ldquo;perfect fit&rdquo;</span>
+          </div>
+        </div>
+
+        <p class="showcase-blurb">
+          LeadForce Solutions founder Aaron Gusinov needed SaaS contacts untouched by competing outbound agencies. One 25-minute remote interview turned into a full written case study, customer video, 50-second testimonial cut, social clips, and LinkedIn carousel.
+        </p>
+
+        <a class="showcase-cta" href={featuredHref}>
+          Read full case study &amp; watch interview <span class="arr" aria-hidden="true">→</span>
         </a>
-      ))}
-    </div>
+      </div>
+    </article>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll('#proof .cs-video-facade:not([data-bound])').forEach((btn) => {
+    btn.setAttribute('data-bound', '');
+    btn.addEventListener('click', () => {
+      const url = btn.getAttribute('data-embed-url');
+      if (!url) return;
+      const iframe = document.createElement('iframe');
+      const separator = url.includes('?') ? '&' : '?';
+      iframe.src = `${url}${separator}autoplay=1`;
+      iframe.title = btn.getAttribute('aria-label') || 'Video case study';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+      btn.replaceWith(iframe);
+    });
+  });
+</script>
 
 <style>
   .proof-examples {
     padding: 120px 0;
-    background: var(--pink);
-    border-bottom: 1px solid var(--ink);
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
   }
   .lede {
     font-size: 19px;
     line-height: 1.55;
-    max-width: 68ch;
-    margin: 0 0 56px;
-    color: var(--ink);
+    max-width: 64ch;
+    margin: 0 0 48px;
+    color: var(--ink-soft);
   }
-  .ex-grid {
+  .showcase-card {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 560px));
-    gap: 32px;
-  }
-  .ex-card {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 40px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 44px;
+    background: var(--pk-surface);
     border: 1px solid var(--ink);
-    background: var(--bg);
-    color: var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 24px 48px -36px rgba(28, 27, 24, 0.35);
+  }
+  .cs-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(28, 27, 24, 0.16);
+  }
+  .cs-video-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cs-video-facade img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    transition: opacity 0.2s, transform 0.35s;
+  }
+  .cs-video-facade:hover img {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .cs-video-play {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: #1a1917;
+    font-size: 20px;
+    padding-left: 4px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     transition: transform 0.2s, background 0.2s;
   }
-  .ex-card:hover {
-    transform: translateY(-3px);
-    background: var(--yellow);
+  .cs-video-facade:hover .cs-video-play {
+    transform: scale(1.08);
+    background: var(--pink);
   }
-  .ex-client {
-    font-family: var(--mono);
+  .showcase-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .showcase-kicker {
+    display: inline-block;
     font-size: 11px;
     letter-spacing: 0.14em;
+    color: #1a1917;
+    background: var(--yellow);
+    padding: 5px 10px;
+  }
+  .showcase-copy h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .showcase-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .metric-v {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(26px, 2.6vw, 32px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .metric-l {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    font-weight: 500;
   }
-  .ex-card h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 26px;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+  .showcase-blurb {
+    font-size: 17px;
+    line-height: 1.58;
+    color: var(--ink-soft);
     margin: 0;
   }
-  .ex-cta {
-    margin-top: auto;
-    padding-top: 16px;
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 15px;
+  .showcase-cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    margin-top: 4px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 14px 24px;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
   }
-  .ex-card:hover .ex-cta .arr {
-    transform: translateX(4px);
+  .showcase-cta:hover {
+    background: #000;
   }
-  .ex-cta .arr {
+  .showcase-cta .arr {
     transition: transform 0.2s;
   }
-  @media (max-width: 900px) {
-    .ex-grid {
+  .showcase-cta:hover .arr {
+    transform: translateX(4px);
+  }
+  @media (max-width: 960px) {
+    .showcase-card {
       grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 28px;
+    }
+  }
+  @media (max-width: 520px) {
+    .showcase-metrics {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .showcase-cta {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
     }
   }
 </style>
