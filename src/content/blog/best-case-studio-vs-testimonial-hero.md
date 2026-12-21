@@ -2,7 +2,7 @@
 title: "Best Case Studio vs Testimonial Hero"
 description: Testimonial Hero charges $5,750 for a single remote story (3 assets, ~45 days) and $12,190 on-site, with Storysnap credit tiers from $8,520 to $120,400/yr. Best Case Studio is $4,500 (7 assets, 28 days) or $12,000 for 3 stories.
 date: 2026-07-08
-updated: 2026-12-20
+updated: 2026-12-21
 author: Jon McGreevy
 comparison:
   competitor: Testimonial Hero
@@ -40,7 +40,7 @@ I run Best Case Studio, so you already know where my bias sits. I'll be straight
 | **Single remote story price** | **$4,500** (50% upfront, 50% on first draft) | [**$5,750** ("Test Drive", no minimum)](https://www.testimonialhero.com/pricing) |
 | **3-story / volume pricing** | **$12,000** 3-Story Pack ($4,000/story, valid 12 months, no credit tiers) | **~$16,043** for 3 remote stories; 7%–25% discounts require Storysnap annual credits (**$8,520–$120,400/yr**) |
 | **On-site film crew** | Remote-first studio (no on-site crew) | **$12,190** single on-site ($11,289 at Start tier) |
-| **Written-only option** | **$2,500** fallback if customer is camera-shy | Bundled inside video-led programme |
+| **Written-only option** | **$2,500** option if customer is camera-shy | Bundled inside video-led programme |
 | **Turnaround** | **Within 28 days** of the interview | **~45 days** end-to-end |
 | **Best for** | B2B SaaS &amp; tech teams wanting 7 full-funnel assets from one remote interview at transparent pricing | Funded marketing teams needing on-site broadcast crews &amp; enterprise advocacy programmes |
 

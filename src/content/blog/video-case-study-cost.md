@@ -1,8 +1,8 @@
 ---
-title: How much does a video case study cost in 2026? (Real pricing breakdown)
+title: How much does a video case study cost in 2027? (Real pricing breakdown)
 description: Video case study pricing runs from $0 (DIY) to $12,190+ per video. Here's what each tier actually costs, what you get back, and the hidden fees nobody quotes you.
 date: 2026-07-29
-updated: 2026-12-20
+updated: 2026-12-21
 author: Jon McGreevy
 faq:
   - q: How much does a video case study cost?

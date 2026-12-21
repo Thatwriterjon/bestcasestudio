@@ -1,8 +1,8 @@
 ---
-title: How much does a B2B case study cost in 2026? (Real pricing breakdown)
+title: How much does a B2B case study cost in 2027? (Real pricing breakdown)
 description: B2B case study pricing ranges from $0 (DIY) to $15,000+ (full-service agency). Here's what you actually get at each price point, and where the value sits.
 date: 2026-07-01
-updated: 2026-12-20
+updated: 2026-12-21
 author: Jon McGreevy
 faq:
   - q: How much does a B2B case study cost on average?
