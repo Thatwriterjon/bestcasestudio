@@ -42,7 +42,7 @@ const itemListSchema = {
         {ordered.map((ex) => (
           <a class="ex-card" href={exampleHref(ex)}>
             <span class="ex-client">{ex.client} × {ex.customer}</span>
-            <h3>{ex.title}</h3>
+            <h2>{ex.title}</h2>
             <div class="ex-metric">
               <span class="ex-metric-v">{ex.hero.value}</span>
               <span class="ex-metric-l">{ex.hero.label}</span>
@@ -51,6 +51,24 @@ const itemListSchema = {
           </a>
         ))}
       </div>
+
+      <section class="ex-included" aria-labelledby="ex-included-heading">
+        <h2 id="ex-included-heading">What every finished example includes</h2>
+        <p class="ex-included-lede">
+          Every case study we produce features a real, named customer — never anonymous quotes or fabricated composite stories. Every project starts with one 20 to 30 minute remote customer interview, goes through full customer sign-off before publication, and ships within 28 days as seven ready-to-deploy proof assets:
+        </p>
+        <ul class="ex-included-list">
+          <li><strong>Written case study</strong> structured for Google search, AI citations, and enterprise buying committees.</li>
+          <li><strong>2 to 3 minute flagship customer video</strong> edited, captioned, and ready for sales follow-ups.</li>
+          <li><strong>30 to 60 second highlight cut</strong> built for homepages, landing pages, and outbound emails.</li>
+          <li><strong>Short social video clips &amp; LinkedIn carousel</strong> cut from the sharpest moments of the conversation.</li>
+          <li><strong>Sales pull-quote, email summary &amp; launch guide</strong> so reps deploy the story inside live deals.</li>
+        </ul>
+        <p class="ex-included-links mono">
+          <a href="/how-it-works/">See the 28-day process →</a>
+          <a href="/pricing/">See pricing ($4,500) →</a>
+        </p>
+      </section>
     </div>
   </section>
 </Base>
@@ -100,7 +118,7 @@ const itemListSchema = {
   .ex-card:hover .ex-client {
     color: var(--ink);
   }
-  .ex-card h3 {
+  .ex-card h2 {
     font-family: var(--serif);
     font-weight: 500;
     font-size: 27px;
@@ -149,6 +167,49 @@ const itemListSchema = {
   }
   .ex-card:hover .ex-cta .arr {
     transform: translateX(4px);
+  }
+  .ex-included {
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    max-width: 72ch;
+  }
+  .ex-included h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .ex-included-lede {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+  }
+  .ex-included-list {
+    margin: 0 0 28px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .ex-included-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ex-included-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   @media (max-width: 760px) {
     .ex-index {

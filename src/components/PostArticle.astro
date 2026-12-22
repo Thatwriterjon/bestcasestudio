@@ -25,6 +25,15 @@ const dateStr = post.data.date.toLocaleDateString('en-GB', {
   year: 'numeric',
 });
 const isoDate = post.data.date.toISOString();
+const updatedDate = post.data.updated && post.data.updated.getTime() !== post.data.date.getTime()
+  ? post.data.updated
+  : null;
+const updatedStr = updatedDate?.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const updatedIso = updatedDate?.toISOString();
 const cmp = post.data.comparison;
 
 const isCompare = basePath === '/compare';
@@ -42,6 +51,12 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
         <span>{post.data.author}</span>
         <span aria-hidden="true">·</span>
         <time datetime={isoDate}>{dateStr}</time>
+        {updatedStr && updatedIso && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>Updated <time datetime={updatedIso}>{updatedStr}</time></span>
+          </>
+        )}
       </div>
 
       {cmp && (
@@ -170,7 +185,8 @@ const backLabel = isCompare ? '← All comparisons' : '← Blog';
   .post-meta {
     color: var(--ink-soft);
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
   }
 
   /* ---- Prose (Markdown body) ---- */
