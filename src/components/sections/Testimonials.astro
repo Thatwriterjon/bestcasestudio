@@ -2,51 +2,19 @@
 import { getCollection } from 'astro:content';
 import SectionHead from '../SectionHead.astro';
 
-const items = (await getCollection('testimonials')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const featured = items.filter((item) => item.data.featured);
-const others = items.filter((item) => !item.data.featured);
+const items = (await getCollection('testimonials'))
+  .filter((item) => !item.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="testimonials" class="testimonials">
   <div class="wrap">
     <SectionHead title="These folks trust <em>me</em>." />
-
-    {featured.map(({ data: t }) => (
-      <article class="t-featured">
-        <p class="quote t-featured-quote" set:html={t.quote} />
-        <div class="t-featured-foot">
-          <div class="author t-featured-author">
-            {t.avatar ? (
-              <img class="avatar t-featured-avatar" src={t.avatar} alt={t.name} loading="lazy" width="48" height="48" />
-            ) : (
-              <span class="avatar t-featured-avatar" aria-hidden="true">{t.initials}</span>
-            )}
-            <div>
-              <div class="name">{t.name}</div>
-              <div class="role">{t.role}, {t.company}</div>
-            </div>
-          </div>
-          {t.verifiedBadge && (
-            <a
-              class="clutch-pill"
-              href={t.verifiedBadge.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.verifiedBadge.label}
-            </a>
-          )}
-        </div>
-      </article>
-    ))}
-
     <p class="lede">
       Before Best Case Studio, I spent over 9 years working with B2B tech and SaaS teams as a copywriter and positioning consultant. Here are a few things past clients have kindly said about working with me.
     </p>
     <div class="t-grid">
-      {others.map(({ data: t }) => (
+      {items.map(({ data: t }) => (
         <article class="t-card">
           <p class="quote" set:html={t.quote} />
           <div class="author">
@@ -73,75 +41,18 @@ const others = items.filter((item) => !item.data.featured);
     background: var(--bg-2);
     border-bottom: 1px solid var(--rule);
   }
-  .t-featured {
-    margin-top: 40px;
-    padding: 44px 48px;
-    background: var(--pk-surface);
-    border: 1px solid var(--ink);
-    border-left: 4px solid var(--pink);
-    border-radius: 8px;
-    box-shadow: 0 24px 48px -36px rgba(28, 27, 24, 0.35);
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .t-featured .t-featured-quote {
-    font-size: clamp(22px, 2.5vw, 30px);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    max-width: 58ch;
-  }
-  .t-featured-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-  }
-  .t-featured .t-featured-author {
-    padding-top: 0;
-    border-top: none;
-  }
-  .t-featured .t-featured-avatar {
-    width: 48px;
-    height: 48px;
-  }
-  .clutch-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
-    color: #1a1917;
-    background: var(--yellow);
-    border: 1px solid rgba(28, 27, 24, 0.22);
-    border-radius: 999px;
-    padding: 8px 16px;
-    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
-  }
-  .clutch-pill:hover {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-    transform: translateY(-1px);
-  }
   .lede {
     font-size: 19px;
     line-height: 1.55;
     max-width: 64ch;
-    margin: 56px 0 0;
+    margin: 0;
     color: var(--ink-soft);
   }
   .t-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 32px;
-    margin-top: 32px;
+    margin-top: 48px;
   }
   .t-card {
     grid-column: span 2;
@@ -240,9 +151,6 @@ const others = items.filter((item) => !item.data.featured);
     }
   }
   @media (max-width: 600px) {
-    .t-featured {
-      padding: 28px 24px;
-    }
     .t-grid {
       grid-template-columns: 1fr;
     }

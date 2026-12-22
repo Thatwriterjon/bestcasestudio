@@ -46,6 +46,14 @@ const testimonials = defineCollection({
       .object({
         label: z.string(),
         href: z.string().url(),
+        logo: z
+          .object({
+            src: z.string(),
+            alt: z.string(),
+            width: z.number(),
+            height: z.number(),
+          })
+          .optional(),
       })
       .optional(),
     order: z.number(),

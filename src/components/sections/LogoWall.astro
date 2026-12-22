@@ -1,5 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import { studioClientLogos } from '../../data/logos';
+
+const featuredReviews = (await getCollection('testimonials'))
+  .filter((item) => item.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section class="logos" aria-label="Best Case Studio clients">
@@ -25,6 +30,46 @@ import { studioClientLogos } from '../../data/logos';
         </li>
       ))}
     </ul>
+
+    {featuredReviews.map(({ data: t }) => (
+      <article class="clutch-featured" aria-label="Verified client review">
+        <p class="clutch-quote" set:html={t.quote} />
+        <div class="clutch-foot">
+          <div class="clutch-author">
+            {t.avatar ? (
+              <img class="clutch-avatar" src={t.avatar} alt={t.name} loading="eager" width="44" height="44" />
+            ) : (
+              <span class="clutch-avatar" aria-hidden="true">{t.initials}</span>
+            )}
+            <div>
+              <div class="clutch-name">{t.name}</div>
+              <div class="clutch-role">{t.role}, {t.company}</div>
+            </div>
+          </div>
+          {t.verifiedBadge && (
+            <a
+              class="clutch-pill"
+              href={t.verifiedBadge.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.verifiedBadge.logo ? `${t.verifiedBadge.label} ${t.verifiedBadge.logo.alt}` : t.verifiedBadge.label}
+            >
+              <span>{t.verifiedBadge.label}</span>
+              {t.verifiedBadge.logo && (
+                <img
+                  class="clutch-logo"
+                  src={t.verifiedBadge.logo.src}
+                  alt={t.verifiedBadge.logo.alt}
+                  width={t.verifiedBadge.logo.width}
+                  height={t.verifiedBadge.logo.height}
+                  loading="eager"
+                />
+              )}
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
   </div>
 </section>
 
@@ -117,6 +162,121 @@ import { studioClientLogos } from '../../data/logos';
     letter-spacing: -0.02em;
     color: var(--ink);
   }
+  .clutch-featured {
+    margin-top: 28px;
+    padding: 32px 36px;
+    background: var(--pk-surface);
+    border: 1px solid rgba(28, 27, 24, 0.18);
+    border-left: 4px solid var(--pink);
+    border-radius: 6px;
+    box-shadow: 0 14px 32px -24px rgba(28, 27, 24, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .clutch-quote {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+    max-width: 62ch;
+  }
+  .clutch-quote::before {
+    content: '\201C';
+    font-family: var(--serif);
+    font-size: 46px;
+    line-height: 0;
+    vertical-align: -12px;
+    margin-right: 4px;
+    color: #9e1c78;
+  }
+  .clutch-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .clutch-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .clutch-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    overflow: hidden;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    object-fit: cover;
+  }
+  .clutch-name {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .clutch-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .clutch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid rgba(28, 27, 24, 0.22);
+    border-radius: 999px;
+    padding: 9px 16px;
+    box-shadow: 0 2px 6px -2px rgba(28, 27, 24, 0.08);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .clutch-pill span {
+    transform: translateY(1px);
+  }
+  .clutch-pill:hover {
+    background: #fff;
+    border-color: var(--ink);
+    box-shadow: 0 8px 18px -12px rgba(28, 27, 24, 0.35);
+    transform: translateY(-1px);
+  }
+  .clutch-pill .clutch-logo {
+    width: 53px;
+    height: 15px;
+    max-width: 53px;
+    max-height: 15px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+    transform: translateY(-1px);
+  }
   @media (max-width: 900px) {
     .studio-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -125,6 +285,9 @@ import { studioClientLogos } from '../../data/logos';
     .logo {
       padding: 24px 20px;
       min-height: 82px;
+    }
+    .clutch-featured {
+      padding: 24px 22px;
     }
   }
   @media (max-width: 480px) {

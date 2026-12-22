@@ -7,5 +7,10 @@ initials: SB
 avatar: /testimonials/stuart-brent.webp
 quote: "Jon did a fantastic job of interviewing one of my startup's clients, then turning that into both writing and a video that I can use as a case study on my marketing site. They met all deadlines and were easy to coordinate and communicate with."
 verifiedBadge:
-  label: "★★★★★ Verified 5.0 on Clutch"
+  label: "Verified 5 star review on"
   href: "https://clutch.co/profile/best-case-studio#reviews"
+  logo:
+    src: /logos/clutch.webp
+    alt: Clutch
+    width: 53
+    height: 15
