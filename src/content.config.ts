@@ -41,6 +41,13 @@ const testimonials = defineCollection({
      * card adds it as a decorative pseudo-element. */
     quote: z.string(),
     avatar: z.string().optional(),
+    featured: z.boolean().optional(),
+    verifiedBadge: z
+      .object({
+        label: z.string(),
+        href: z.string().url(),
+      })
+      .optional(),
     order: z.number(),
   }),
 });

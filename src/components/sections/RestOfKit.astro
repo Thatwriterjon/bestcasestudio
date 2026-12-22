@@ -40,6 +40,27 @@ const rest = kitAssets.filter((a) => a.key !== 'written-case');
         </div>
       ))}
     </div>
+
+    {example.clientReview && (
+      <aside class="rok-review" aria-label="Verified client review">
+        <blockquote class="rok-review-quote">
+          <p>
+            <em>&ldquo;{example.clientReview.quote}&rdquo;</em>
+          </p>
+          <footer>
+            <span class="rok-review-author">&mdash; {example.clientReview.author}</span>
+            <span class="rok-review-link-wrap">
+              (<a
+                class="rok-review-link"
+                href={example.clientReview.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >{example.clientReview.linkLabel}</a>)
+            </span>
+          </footer>
+        </blockquote>
+      </aside>
+    )}
   </div>
 </section>
 
@@ -128,6 +149,53 @@ const rest = kitAssets.filter((a) => a.key !== 'written-case');
   }
   .rok-asset-preview {
     margin: 24px auto 0;
+  }
+
+  /* ---- Verified client review strip ---- */
+  .rok-review {
+    margin-top: 8px;
+    padding: 24px 28px;
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-line-strong);
+    border-left: 3px solid var(--pk-accent);
+    border-radius: 6px;
+  }
+  .rok-review-quote {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rok-review-quote p {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.45;
+    color: var(--pk-ink);
+  }
+  .rok-review-quote footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--pk-muted);
+  }
+  .rok-review-author {
+    font-weight: 500;
+    color: var(--pk-ink);
+  }
+  .rok-review-link {
+    color: var(--pk-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .rok-review-link:hover {
+    color: var(--pk-accent-hover);
   }
 
   /* ---- Closing CTA ---- */

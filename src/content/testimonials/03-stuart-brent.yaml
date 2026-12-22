@@ -1,7 +1,11 @@
 order: 3
+featured: true
 name: Stuart Brent
 role: Founder
 company: SaasyDB
 initials: SB
 avatar: /testimonials/stuart-brent.webp
-quote: "Jon's feedback on how to improve the positioning of my SaaS company was powerful, easy to digest, and easy to implement. I'd recommend Jon to anyone whose marketing website is important to their company's growth."
+quote: "Jon did a fantastic job of interviewing one of my startup's clients, then turning that into both writing and a video that I can use as a case study on my marketing site. They met all deadlines and were easy to coordinate and communicate with."
+verifiedBadge:
+  label: "★★★★★ Verified 5.0 on Clutch"
+  href: "https://clutch.co/profile/best-case-studio#reviews"

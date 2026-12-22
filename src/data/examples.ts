@@ -84,6 +84,14 @@ export interface CaseStudyExample {
   video?: { embedUrl: string; label: string };
   sections: Section[];
   cta: { heading: string; body: string; links: CtaLink[] };
+  /** Optional verified client review for this project (e.g. Clutch review), rendered as a
+   *  compact verification strip beneath the asset kit on the example page. */
+  clientReview?: {
+    quote: string;
+    author: string;
+    linkLabel: string;
+    href: string;
+  };
   /** ---- Case study preview fields (2A viewer + 2B "rest of the example") ----
    *  All optional. Where a field is omitted, `kitView()` derives a sensible value from the
    *  existing data (e.g. the interviewee from the first section quote) or falls back to a
@@ -706,6 +714,13 @@ export const examples: CaseStudyExample[] = [
       height: 170,
     },
     video: { embedUrl: 'https://www.youtube.com/embed/EKD2cHGL5Us', label: 'Watch the video case study' },
+    clientReview: {
+      quote:
+        "Jon did a fantastic job of interviewing one of my startup's clients, then turning that into both writing and a video that I can use as a case study on my marketing site.",
+      author: 'Stuart Brent, Founder, SaasyDB',
+      linkLabel: 'Read verified 5.0 review on Clutch ↗',
+      href: 'https://clutch.co/profile/best-case-studio#reviews',
+    },
     kit: {
       person: 'Aaron Gusinov',
       role: 'Founder · LeadForce Solutions',
