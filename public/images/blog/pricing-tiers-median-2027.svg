@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="pm-title pm-desc">
+  <title id="pm-title">2027 B2B case study pricing tiers and verified medians (USD)</title>
+  <desc id="pm-desc">Range and median chart of 2027 B2B case study costs in USD across five verified tiers: self-serve SaaS, written-only specialists, matched remote video-plus-written studios, on-site shoots, and content agency retainers.</desc>
+  <style>
+    .serif { font-family: 'Newsreader Variable', Newsreader, Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="640" rx="16" fill="#fbf9f3" stroke="#e3dccb" stroke-width="2" />
+
+  <text x="56" y="52" class="mono" font-size="13" font-weight="500" letter-spacing="2" fill="#b0492e">2027 VERIFIED MARKET MEDIANS · USD (GBP AT 1.28)</text>
+  <text x="56" y="94" class="serif" font-size="34" font-weight="500" fill="#1c1b18">What B2B case studies actually cost across five tiers</text>
+
+  <!-- Legend -->
+  <g transform="translate(56, 120)">
+    <rect x="0" y="4" width="28" height="10" rx="5" fill="#1c1b18" />
+    <text x="38" y="13" class="mono" font-size="12" fill="#1c1b18">Published spread (low to high)</text>
+    <polygon points="318,1 327,9 318,17 309,9" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="338" y="13" class="mono" font-size="12" fill="#1c1b18">Verified median</text>
+  </g>
+
+  <!-- Scale: x=350 ($0) to x=1130 ($20,000) -> 780px = $20,000 (0.039 px/$) -->
+  <!-- Gridlines -->
+  <g stroke="#e3dccb" stroke-width="1">
+    <line x1="350" y1="164" x2="350" y2="546" stroke="#1c1b18" stroke-width="1.5" />
+    <line x1="545" y1="164" x2="545" y2="546" stroke-dasharray="4 4" />
+    <line x1="740" y1="164" x2="740" y2="546" stroke-dasharray="4 4" />
+    <line x1="935" y1="164" x2="935" y2="546" stroke-dasharray="4 4" />
+    <line x1="1130" y1="164" x2="1130" y2="546" stroke-dasharray="4 4" />
+  </g>
+  <g class="mono" font-size="12" fill="#686153" text-anchor="middle">
+    <text x="350" y="570">$0</text>
+    <text x="545" y="570">$5,000</text>
+    <text x="740" y="570">$10,000</text>
+    <text x="935" y="570">$15,000</text>
+    <text x="1130" y="570">$20,000</text>
+  </g>
+
+  <!-- Row 1: Self-serve SaaS annualised entry ($300-$1,188/yr, median $474/yr) -->
+  <!-- x1=362, x2=396, med=368 -->
+  <g transform="translate(0, 198)">
+    <text x="56" y="4" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Self-serve video SaaS</text>
+    <text x="56" y="24" class="mono" font-size="11" fill="#5b574e">Annualised entry (4 tools)</text>
+    <rect x="362" y="-4" width="35" height="14" rx="7" fill="#5b574e" />
+    <polygon points="368,-8 378,3 368,14 358,3" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="412" y="7" class="mono" font-size="12.5" font-weight="500" fill="#1c1b18">Median $474/yr ($39.50/mo) · spread $300-$1,188/yr</text>
+  </g>
+
+  <!-- Row 2: Written-only specialists ($544-$3,500, median $2,500) -->
+  <!-- x1=371, x2=487, med=448 -->
+  <g transform="translate(0, 276)">
+    <text x="56" y="4" class="serif" font-size="19" font-weight="600" fill="#1c1b18">DFY written-only</text>
+    <text x="56" y="24" class="mono" font-size="11" fill="#5b574e">Human specialists (6 cards)</text>
+    <rect x="371" y="-4" width="116" height="14" rx="7" fill="#1c1b18" />
+    <polygon points="448,-8 458,3 448,14 438,3" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="502" y="7" class="mono" font-size="12.5" font-weight="500" fill="#1c1b18">Median $2,500 · spread $544-$3,500</text>
+  </g>
+
+  <!-- Row 3: Remote video+written matched ($3,450-$8,449, median $5,125) -->
+  <!-- x1=485, x2=680, med=550 -->
+  <g transform="translate(0, 354)">
+    <rect x="44" y="-26" width="1102" height="64" rx="10" fill="#ffe56e" fill-opacity="0.45" />
+    <text x="56" y="4" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Remote video + written</text>
+    <text x="56" y="24" class="mono" font-size="11" fill="#b0492e">Matched scope (4 studios)</text>
+    <rect x="485" y="-4" width="195" height="14" rx="7" fill="#b0492e" />
+    <polygon points="550,-8 560,3 550,14 540,3" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="696" y="7" class="mono" font-size="12.5" font-weight="600" fill="#1c1b18">Median $5,125 · spread $3,450-$8,449 (BCS: $4,500)</text>
+  </g>
+
+  <!-- Row 4: Content agency retainers ($5,000-$10,000/mo floor, median $7,500/mo) -->
+  <!-- x1=545, x2=740, med=643 -->
+  <g transform="translate(0, 432)">
+    <text x="56" y="4" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Content agency retainers</text>
+    <text x="56" y="24" class="mono" font-size="11" fill="#5b574e">Monthly floor (5 agencies)</text>
+    <rect x="545" y="-4" width="195" height="14" rx="7" fill="#1c1b18" />
+    <polygon points="643,-8 653,3 643,14 633,3" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="756" y="7" class="mono" font-size="12.5" font-weight="500" fill="#1c1b18">Median $7,500/mo · spread $5k-$10k/mo floor</text>
+  </g>
+
+  <!-- Row 5: On-site video shoot entry ($4,480-$20,000, median $8,500) -->
+  <!-- x1=525, x2=1130, med=682 -->
+  <g transform="translate(0, 510)">
+    <text x="56" y="4" class="serif" font-size="19" font-weight="600" fill="#1c1b18">On-site video shoot</text>
+    <text x="56" y="24" class="mono" font-size="11" fill="#5b574e">Entry package (5 studios)</text>
+    <rect x="525" y="-4" width="605" height="14" rx="7" fill="#1c1b18" />
+    <polygon points="682,-8 692,3 682,14 672,3" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="682" y="-16" class="mono" font-size="12.5" font-weight="500" fill="#1c1b18" text-anchor="middle">Median $8,500 (spread $4,480-$20,000+)</text>
+  </g>
+
+  <text x="56" y="612" class="mono" font-size="11.5" fill="#686153">Source: Best Case Studio December 2026 audit of 25 active vendors. UK GBP floors converted at 1.28 USD/GBP.</text>
+</svg>

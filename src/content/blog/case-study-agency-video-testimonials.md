@@ -40,7 +40,7 @@ I run Best Case Studio, so I'm on that list and you should read me accordingly. 
 | **MarketScale** | Clips, customer stories, articles, podcasts via hybrid platform + managed production | Yes, as a content programme | $0 Free (invite-only); $3,500/mo Basic; $4,995/mo Scale; $9,995/mo Business (billed quarterly; +$5k onboarding Scale+) | Quarterly subscription | Enterprise B2B (Intel, Verizon, GE HealthCare) |
 | **Vocal Video** | Self-serve async video collection; customer records themselves | No interview happens | Free tier; $99/mo Essential; **$149/mo Pro ($1,788/yr annual paywall for white-label &amp; legal releases)**; $249/mo Scale | Annual software subscription | Teams collecting high-volume self-serve clips |
 
-Two patterns jump out of that table. Half of the shops only shoot video. And among the four dedicated remote video-plus-written agencies (Best Case Studio, Testimonial Hero, CaseLeap, and SaaSpirin), all four now publish live pricing, though self-service tiers and add-ons make the headline stickers hard to compare without checking the fine print.
+Two patterns jump out of that table. Half of the shops only shoot video. And among the four dedicated remote video-plus-written agencies (Best Case Studio, Testimonial Hero, CaseLeap, and SaaSpirin), all four now publish live pricing, though self-service tiers and add-ons make the headline stickers hard to compare without checking the fine print. See the full [2027 B2B case study pricing and turnaround benchmark](/blog/b2b-case-study-pricing-benchmark-2027/).
 
 ## The question buyers ask, and the better one
 

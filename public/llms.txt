@@ -38,7 +38,12 @@ Core offers and verified facts:
 
 ## Blog
 
-- [Blog Index](https://bestcasestud.io/blog/): Guides, verified pricing breakdowns, and sharp takes on B2B case studies, SEO, and AI citations.
+- [Blog Index](https://bestcasestud.io/blog/): Guides, verified 2027 pricing benchmarks, agency comparisons, and customer-proof playbooks.
+- [The 2027 B2B Case Study Pricing & Turnaround Benchmark (25 Vendors Audited)](https://bestcasestud.io/blog/b2b-case-study-pricing-benchmark-2027/): December 2026 primary audit of 25 live agencies, studios, and testimonial tools with verified medians and turnaround spreads.
+- [How to Structure a B2B Case Study for Google and AI Citations](https://bestcasestud.io/blog/case-studies-for-ai-citations/): Five structural traits, Customer Profile table, buyer-question H2s, and Article + VideoObject JSON-LD blueprint.
+- [Why Live Customer Interviews Beat AI Case Studies](https://bestcasestud.io/blog/why-live-customer-interviews-beat-ai-case-studies/): Why 69% of CxOs pull back from AI-generated thought leadership, where voice bots and Gong scrapes break, and why live human interviews win trust.
+- [How to Get Busy B2B Customers to Say Yes to a Case Study Interview](https://bestcasestud.io/blog/how-to-get-customers-to-say-yes-to-case-studies/): Low-friction outreach playbook, three copy-paste email templates, and five-step explicit written sign-off workflow.
+- [How to Turn One 25-Minute Customer Interview Into 7 Sales & Marketing Proof Assets](https://bestcasestud.io/blog/repurpose-customer-interview-into-7-assets/): Five-part Riverside interview flow and deal-stage deployment matrix across all 7 proof assets.
 - [Best Case Study Writing Services for B2B SaaS in 2027](https://bestcasestud.io/blog/best-case-study-writing-services/): Verified pricing, turnaround, and deliverables across top B2B SaaS services.
 - [How Much Does a B2B Case Study Cost in 2027?](https://bestcasestud.io/blog/how-much-does-a-b2b-case-study-cost/): Real pricing breakdown from DIY to $15,000+ agency retainers.
 - [How Much Does a Video Case Study Cost in 2027?](https://bestcasestud.io/blog/video-case-study-cost/): Real remote vs on-site video case study costs and hidden fees.

@@ -24,7 +24,7 @@ I run [Best Case Studio](/), so I'm in this list. I've flagged exactly where my 
 
 ## Quick-reference comparison table
 
-For the full pricing breakdown by tier (freelancer, specialist, agency, DIY), see the [case study pricing guide](/blog/how-much-does-a-b2b-case-study-cost/).
+For the full pricing breakdown by tier (freelancer, specialist, agency, DIY), see the [case study pricing guide](/blog/how-much-does-a-b2b-case-study-cost/), or see all 25 audited vendors in our [2027 B2B case study pricing and turnaround benchmark](/blog/b2b-case-study-pricing-benchmark-2027/).
 
 | | Pricing | What you get back | Turnaround | Best for |
 | --- | --- | --- | --- | --- |

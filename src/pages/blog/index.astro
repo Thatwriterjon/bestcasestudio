@@ -6,14 +6,77 @@ const posts = (await getCollection('blog'))
   .filter((p) => !p.data.comparison)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
+const postById = new Map(posts.map((p) => [p.id, p]));
+
+const groups = [
+  {
+    id: 'pricing-benchmarks',
+    eyebrow: 'Pricing & Benchmarks',
+    heading: 'Pricing & benchmarks',
+    intro:
+      'Verified rate cards, market medians, and hidden cost traps across 25 live B2B case study agencies, remote studios, on-site film crews, and self-serve software tools.',
+    slugs: [
+      'b2b-case-study-pricing-benchmark-2027',
+      'how-much-does-a-b2b-case-study-cost',
+      'video-case-study-cost',
+    ],
+  },
+  {
+    id: 'comparisons',
+    eyebrow: 'Comparisons',
+    heading: 'Comparisons & market roundups',
+    intro:
+      'Honest vendor roundups, alternatives lists, and our live ledger of closed or acquired agencies that AI chatbots still recommend. Want side-by-side head-to-heads? Visit our eight vendor breakdowns on the Compare hub.',
+    compareLink: true,
+    slugs: [
+      'best-case-study-writing-services',
+      'testimonial-hero-alternatives',
+      'case-study-agency-video-testimonials',
+      'case-study-companies-that-no-longer-exist',
+    ],
+  },
+  {
+    id: 'playbooks',
+    eyebrow: 'Playbooks',
+    heading: 'Playbooks & AI discoverability',
+    intro:
+      'Step-by-step field guides you can lift straight into your own team: how to get busy customers to say yes, why live human interviews beat AI drafts, how to structure pages for Google and AI citations, and how to turn one 25-minute call into seven deal-closing assets.',
+    slugs: [
+      'case-studies-for-ai-citations',
+      'why-live-customer-interviews-beat-ai-case-studies',
+      'how-to-get-customers-to-say-yes-to-case-studies',
+      'repurpose-customer-interview-into-7-assets',
+    ],
+  },
+];
+
+const assigned = new Set(groups.flatMap((g) => g.slugs));
+const uncategorised = posts.filter((p) => !assigned.has(p.id));
+
+const groupedPosts = groups.map((g) => ({
+  ...g,
+  items: g.slugs.map((s) => postById.get(s)).filter((p): p is NonNullable<typeof p> => Boolean(p)),
+}));
+
 function formatDate(d: Date) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+const blogItemListSchema = {
+  '@type': 'ItemList',
+  itemListElement: posts.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.data.title,
+    url: `https://bestcasestud.io/blog/${p.id}/`,
+  })),
+};
 ---
 
 <Base
-  title="B2B Case Study Guides & Pricing | Best Case Studio"
-  description="B2B case study pricing breakdowns, agency comparisons, and practical guides to customer proof that ranks on Google and gets cited by AI."
+  title="B2B Case Study Guides, Benchmarks & Playbooks | Best Case Studio"
+  description="Verified 2027 B2B case study pricing benchmarks, agency comparisons, AI citation blueprints, and practical customer-proof playbooks."
+  schema={[blogItemListSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog/' },
@@ -22,29 +85,122 @@ function formatDate(d: Date) {
   <section class="blog-intro">
     <div class="wrap-article">
       <p class="eyebrow mono">Blog</p>
-      <h1>Guides &amp; sharp takes</h1>
-      <p class="lede">Verified pricing breakdowns, agency comparisons, and practical guides on B2B case studies, SEO, and getting cited by AI answer engines.</p>
+      <h1>Guides, benchmarks &amp; sharp takes</h1>
+      <p class="lede">
+        Verified 2027 pricing data, honest agency comparisons, and field-tested playbooks for B2B
+        customer proof that ranks on Google, gets cited by AI answer engines, and actually gets
+        sent by your sales team.
+      </p>
+
+      <div class="hub-copy">
+        <p>
+          Most articles about B2B case studies read like they were written by someone who has never
+          had to convince a busy VP of Operations to sit on camera for 25 minutes, or defend a
+          $4,500 invoice to a sceptical CFO. Worse, half the vendor roundups ranking on Google and
+          fed into ChatGPT still quote prices from 2022 and recommend agencies that shut down or
+          were acquired years ago.
+        </p>
+        <p>
+          Every guide on this page starts from primary checks. When we quote a price, a turnaround
+          SLA, a quarterly slot-expiry clause, or a compliance gap, we checked the live public page
+          or contract ourselves and stamped the verification date on the post. When an agency hides
+          its prices behind a discovery form, we say so plainly instead of guessing.
+        </p>
+        <p>
+          I run <a href="/">Best Case Studio</a> alongside my wife Jessie, so I have obvious skin in
+          the game. We produce done-for-you B2B video, written, and social case studies for fixed
+          transparent pricing (<a href="/pricing/">$4,500 single, $12,000 for a 3-Story Pack, or
+          $2,500 written-only</a>), delivered within 28 days of one recorded interview. You'll find
+          that bias stated openly on every commercial piece here, alongside candid credit where a
+          competitor, an on-site crew, or an in-house workflow beats us.
+        </p>
+        <p>
+          The library splits into three sections below so you can jump straight to the problem on
+          your desk today. Start with <a href="#pricing-benchmarks">Pricing &amp; benchmarks</a> if
+          you're setting a 2027 budget and want verified market medians across 25 live vendors. Jump
+          to <a href="#comparisons">Comparisons &amp; market roundups</a> (or our eight head-to-head
+          breakdowns on <a href="/compare/">/compare/</a>) if you're shortlisting suppliers and
+          checking which agencies are still trading. Or head straight to
+          <a href="#playbooks">Playbooks &amp; AI discoverability</a> to lift our exact customer ask
+          templates, live interview structure, and Google/AI-citation page blueprint for your own
+          team.
+        </p>
+        <p>
+          If you're short on time, start with the
+          <a href="/blog/b2b-case-study-pricing-benchmark-2027/">2027 pricing and turnaround benchmark</a>
+          for the real numbers across 25 live vendors, then jump into
+          <a href="/blog/case-studies-for-ai-citations/">structuring case studies for Google and AI citations</a>.
+          And if you'd rather judge finished client output before reading another word of advice,
+          inspect our live <a href="/examples/saasydb-leadforce-solutions/">SaasyDB and LeadForce Solutions example</a>.
+        </p>
+      </div>
+
+      <nav class="jump-nav mono" aria-label="Blog categories">
+        <a href="#pricing-benchmarks">Pricing &amp; Benchmarks</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#playbooks">Playbooks</a>
+        <a href="/compare/">8 Head-to-Heads →</a>
+      </nav>
     </div>
   </section>
 
-  <section class="blog-list">
-    <div class="wrap-article">
-      {posts.map((post) => (
-        <a href={`/blog/${post.id}/`} class="post-card">
-          <time class="mono" datetime={post.data.date.toISOString().slice(0, 10)}>
-            {formatDate(post.data.date)}
-          </time>
-          <h2>{post.data.title}</h2>
-          <p>{post.data.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+  {groupedPosts.map((group) => (
+    <section id={group.id} class="blog-group">
+      <div class="wrap-article">
+        <p class="group-eyebrow mono">{group.eyebrow}</p>
+        <h2 class="group-heading">{group.heading}</h2>
+        <p class="group-intro">
+          {group.intro}
+          {group.compareLink && (
+            <>
+              {' '}
+              <a href="/compare/" class="inline-link">Browse all 8 head-to-head comparisons →</a>
+            </>
+          )}
+        </p>
+
+        <div class="group-list">
+          {group.items.map((post) => (
+            <a href={`/blog/${post.id}/`} class="post-card">
+              <time class="mono" datetime={post.data.date.toISOString().slice(0, 10)}>
+                {formatDate(post.data.date)}
+                {post.data.updated && post.data.updated.getTime() !== post.data.date.getTime() && (
+                  <> · Updated {formatDate(post.data.updated)}</>
+                )}
+              </time>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {uncategorised.length > 0 && (
+    <section class="blog-group">
+      <div class="wrap-article">
+        <p class="group-eyebrow mono">More guides</p>
+        <h2 class="group-heading">Latest posts</h2>
+        <div class="group-list">
+          {uncategorised.map((post) => (
+            <a href={`/blog/${post.id}/`} class="post-card">
+              <time class="mono" datetime={post.data.date.toISOString().slice(0, 10)}>
+                {formatDate(post.data.date)}
+              </time>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
   .blog-intro {
-    padding: 160px 0 48px;
+    padding: 160px 0 56px;
   }
   .eyebrow {
     color: var(--ink-soft);
@@ -56,26 +212,94 @@ function formatDate(d: Date) {
     font-size: clamp(36px, 5vw, 56px);
     line-height: 1.04;
     letter-spacing: -0.02em;
-    margin: 0 0 16px;
+    margin: 0 0 18px;
   }
   .lede {
-    font-size: 20px;
-    line-height: 1.5;
+    font-size: 21px;
+    line-height: 1.48;
     color: var(--ink-soft);
     font-style: italic;
+    margin: 0 0 32px;
+  }
+  .hub-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .hub-copy p {
+    font-size: 18px;
+    line-height: 1.62;
+    color: var(--ink);
     margin: 0;
   }
+  .hub-copy a,
+  .inline-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--ink-faint);
+  }
+  .hub-copy a:hover,
+  .inline-link:hover {
+    text-decoration-color: var(--ink);
+  }
 
-  .blog-list {
-    padding: 0 0 120px;
+  .jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .jump-nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .jump-nav a:hover {
+    border-color: var(--ink);
+    background: var(--yellow);
+  }
+
+  .blog-group {
+    padding: 56px 0 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .blog-group:last-of-type {
+    padding-bottom: 120px;
+  }
+  .group-eyebrow {
+    color: var(--pk-accent, #b0492e);
+    margin: 0 0 10px;
+  }
+  .group-heading {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px;
+  }
+  .group-intro {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+    max-width: 64ch;
+  }
+  .group-list {
     border-top: 1px solid var(--rule);
   }
   .post-card {
     display: block;
-    padding: 32px 0;
+    padding: 28px 0;
     border-bottom: 1px solid var(--rule);
   }
-  .post-card:hover h2 {
+  .post-card:hover h3 {
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;
@@ -83,22 +307,22 @@ function formatDate(d: Date) {
   .post-card time {
     color: var(--ink-soft);
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .post-card h2 {
+  .post-card h3 {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: clamp(22px, 2.6vw, 28px);
-    line-height: 1.15;
+    font-size: clamp(21px, 2.4vw, 26px);
+    line-height: 1.18;
     letter-spacing: -0.01em;
     margin: 0 0 8px;
   }
   .post-card p {
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 16.5px;
+    line-height: 1.52;
     color: var(--ink-soft);
     margin: 0;
-    max-width: 60ch;
+    max-width: 62ch;
   }
 
   @media (max-width: 900px) {

@@ -72,7 +72,7 @@ Zealot was absorbed by [UserEvidence](https://userevidence.com/) in August 2025,
 
 ## Confirmed still trading on 23 December 2026
 
-I re-verified each of these directly in December 2026. Every domain resolves to the business it claims to be, with live service pages and verified commercial terms.
+I re-verified each of these directly in December 2026. Every domain resolves to the business it claims to be, with live service pages and verified commercial terms. For full pricing medians across 25 active vendors, see the [2027 B2B case study pricing and turnaround benchmark](/blog/b2b-case-study-pricing-benchmark-2027/).
 
 | Company | Status (Dec 2026) | What I checked |
 | --- | --- | --- |

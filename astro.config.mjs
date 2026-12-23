@@ -86,7 +86,7 @@ const staticLastmodByPath = {
   '/privacy/': '2026-12-21',
   '/examples/': '2026-12-22',
   '/examples/saasydb-leadforce-solutions/': '2026-12-22',
-  '/blog/': '2026-12-22',
+  '/blog/': '2026-12-23',
   '/compare/': '2026-12-23',
 };
 

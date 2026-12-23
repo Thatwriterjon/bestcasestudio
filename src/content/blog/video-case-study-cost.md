@@ -98,7 +98,7 @@ On on-site broadcast film crews and enterprise advocacy programmes, Testimonial 
 
 Two other remote-to-on-site benchmarks help anchor the spread. [CaseLeap](https://www.caseleap.com/) (Levitate Media) publishes $3,449 Core (self-service recording), $4,449 Create, and $5,949 Captivate for remote video, plus $8,500-$20,000 on-site on a 4-8 week average timeline. Adding a written case study (+$2,500) and extra cuts (+$750 each) brings a matched bundle to **$8,449** ([Best Case Studio vs CaseLeap](/compare/best-case-studio-vs-caseleap/)).
 
-At the lower end, [SaaSpirin](https://saaspirin.com/) quotes **$2,750 excl. VAT** at base ($3,450 matched with $700 in add-ons; billed-yearly packs $1,104-$2,646/mo) on a 3-5 week SLA. Keep in mind that single projects carry a 3-month expiry and their four Clutch reviews all date back to 2021-2022 blog writing ([Best Case Studio vs SaaSpirin](/compare/best-case-studio-vs-saaspirin/)).
+At the lower end, [SaaSpirin](https://saaspirin.com/) quotes **$2,750 excl. VAT** at base ($3,450 matched with $700 in add-ons; billed-yearly packs $1,104-$2,646/mo) on a 3-5 week SLA. Keep in mind that single projects carry a 3-month expiry and their four Clutch reviews all date back to 2021-2022 blog writing ([Best Case Studio vs SaaSpirin](/compare/best-case-studio-vs-saaspirin/)). See all 25 audited vendors in our [2027 B2B case study pricing and turnaround benchmark](/blog/b2b-case-study-pricing-benchmark-2027/).
 
 ## What does a full-service video production house charge?
 

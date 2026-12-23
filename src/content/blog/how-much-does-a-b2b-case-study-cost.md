@@ -67,7 +67,7 @@ Compare that with the rest of the remote multi-format shortlist: [Testimonial He
 
 **$6,000-$15,000+ effective cost per case study**, usually inside a monthly retainer.
 
-Agencies like [Ten Speed](https://www.tenspeed.io/) (starts at **$7,500/mo**, typical $10,000-$25,000/mo), [Siege Media](https://www.siegemedia.com/) ($8,000/mo minimum on a 12-month term with a 30-day out), [Grow &amp; Convert](https://www.growandconvert.com/) ($10,000/mo base), and [Omniscient Digital](https://beomniscient.com/) ($10,000/mo) sell ongoing content programmes where case studies sit as one item on a broad retainer menu.
+Agencies like [Ten Speed](https://www.tenspeed.io/) (starts at **$7,500/mo**, typical $10,000-$25,000/mo), [Siege Media](https://www.siegemedia.com/) ($8,000/mo minimum on a 12-month term with a 30-day out), [Grow &amp; Convert](https://www.growandconvert.com/) ($10,000/mo base), and [Omniscient Digital](https://beomniscient.com/) ($10,000/mo) sell ongoing content programmes where case studies sit as one item on a broad retainer menu. For the full 25-vendor breakdown, see our [2027 B2B case study pricing and turnaround benchmark](/blog/b2b-case-study-pricing-benchmark-2027/).
 
 Two watch-outs on agency retainers for case studies specifically: the writer assigned is rarely the senior strategist from your sales call, and case studies often queue behind the monthly blog and SEO calendar. If you already have an agency retainer running smoothly, folding case studies in is convenient; if proof is the sole job, a retainer adds overhead you don't need. [More on agencies vs specialists →](/compare/best-case-studio-vs-content-agencies/)
 

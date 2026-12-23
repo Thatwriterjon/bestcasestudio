@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Five-step low-friction customer case study workflow</title>
+  <desc id="wf-desc">Five-step low-friction customer case study workflow showing warm intro email from your team through to concierge booking, 25-minute interview, early outline, two edit rounds, and explicit written sign-off within 28 days.</desc>
+  <style>
+    .serif { font-family: 'Newsreader Variable', Newsreader, Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="580" rx="16" fill="#fbf9f3" stroke="#e3dccb" stroke-width="2" />
+
+  <text x="48" y="48" class="mono" font-size="12.5" font-weight="500" letter-spacing="2" fill="#b0492e">THE APPROVAL SAFETY NET · ZERO CHASING ON YOUR DESK</text>
+  <text x="48" y="88" class="serif" font-size="33" font-weight="500" fill="#1c1b18">Five-step low-friction customer sign-off workflow</text>
+
+  <!-- Band 1: Your team -->
+  <rect x="48" y="118" width="1104" height="140" rx="12" fill="#f4f1e8" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="72" y="148" class="mono" font-size="12" font-weight="500" letter-spacing="1.5" fill="#b0492e">BAND 1 · YOUR TEAM (15 MINUTES TOTAL)</text>
+
+  <rect x="72" y="164" width="440" height="76" rx="10" fill="#fbf9f3" stroke="#1c1b18" stroke-width="1.5" />
+  <circle cx="104" cy="202" r="16" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.2" />
+  <text x="104" y="207" class="mono" font-size="14" font-weight="600" fill="#1c1b18" text-anchor="middle">1</text>
+  <text x="134" y="196" class="serif" font-size="20" font-weight="600" fill="#1c1b18">Warm intro + alignment chat</text>
+  <text x="134" y="220" class="mono" font-size="11.5" fill="#5b574e">Send one 4-sentence email. Lock buyer angle &amp; no-go topics.</text>
+
+  <text x="546" y="207" class="serif" font-size="17" font-style="italic" fill="#5b574e">After this email, your founder and account manager stop chasing completely.</text>
+
+  <!-- Down connector arrow -->
+  <line x1="292" y1="258" x2="292" y2="292" stroke="#1c1b18" stroke-width="2" />
+  <polygon points="285,286 299,286 292,298" fill="#1c1b18" />
+
+  <!-- Band 2: Concierge & Studio -->
+  <rect x="48" y="300" width="1104" height="222" rx="12" fill="#efebe1" stroke="#1c1b18" stroke-width="1.5" />
+  <text x="72" y="330" class="mono" font-size="12" font-weight="500" letter-spacing="1.5" fill="#1c1b18">BAND 2 · CONCIERGE &amp; STUDIO (ZERO CHASING FOR YOUR TEAM)</text>
+
+  <!-- Node 2 -->
+  <rect x="72" y="348" width="242" height="150" rx="10" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <circle cx="98" cy="376" r="14" fill="#1c1b18" />
+  <text x="98" y="381" class="mono" font-size="13" fill="#fbf9f3" text-anchor="middle">2</text>
+  <text x="122" y="381" class="serif" font-size="19" font-weight="600" fill="#1c1b18">25-min chat</text>
+  <text x="86" y="414" class="serif" font-size="15" fill="#4a4436">Jessie books Riverside &amp;</text>
+  <text x="86" y="436" class="serif" font-size="15" fill="#4a4436">handles reminders. Jon runs</text>
+  <text x="86" y="458" class="serif" font-size="15" fill="#4a4436">an informal chat, zero prep.</text>
+
+  <text x="328" y="428" class="mono" font-size="18" fill="#b0492e" text-anchor="middle">→</text>
+
+  <!-- Node 3 -->
+  <rect x="342" y="348" width="242" height="150" rx="10" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <circle cx="368" cy="376" r="14" fill="#1c1b18" />
+  <text x="368" y="381" class="mono" font-size="13" fill="#fbf9f3" text-anchor="middle">3</text>
+  <text x="392" y="381" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Early outline</text>
+  <text x="356" y="414" class="serif" font-size="15" fill="#4a4436">Share angle &amp; metric ranges</text>
+  <text x="356" y="436" class="serif" font-size="15" fill="#4a4436">before production starts so</text>
+  <text x="356" y="458" class="serif" font-size="15" fill="#4a4436">legal tweaks take 2 mins.</text>
+
+  <text x="598" y="428" class="mono" font-size="18" fill="#b0492e" text-anchor="middle">→</text>
+
+  <!-- Node 4 -->
+  <rect x="612" y="348" width="242" height="150" rx="10" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <circle cx="638" cy="376" r="14" fill="#1c1b18" />
+  <text x="638" y="381" class="mono" font-size="13" fill="#fbf9f3" text-anchor="middle">4</text>
+  <text x="662" y="381" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Two edit rounds</text>
+  <text x="626" y="414" class="serif" font-size="15" fill="#4a4436">Your team reviews first,</text>
+  <text x="626" y="436" class="serif" font-size="15" fill="#4a4436">then Jessie sends clean</text>
+  <text x="626" y="458" class="serif" font-size="15" fill="#4a4436">drafts to your customer.</text>
+
+  <text x="868" y="428" class="mono" font-size="18" fill="#b0492e" text-anchor="middle">→</text>
+
+  <!-- Node 5 -->
+  <rect x="882" y="348" width="246" height="150" rx="10" fill="#ffe56e" stroke="#1c1b18" stroke-width="1.8" />
+  <circle cx="908" cy="376" r="14" fill="#1c1b18" />
+  <text x="908" y="381" class="mono" font-size="13" fill="#ffe56e" text-anchor="middle">5</text>
+  <text x="932" y="381" class="serif" font-size="19" font-weight="600" fill="#1c1b18">Written sign-off</text>
+  <text x="896" y="414" class="serif" font-size="15" font-weight="500" fill="#1c1b18">Nothing publishes without</text>
+  <text x="896" y="436" class="serif" font-size="15" font-weight="500" fill="#1c1b18">explicit written approval.</text>
+  <rect x="896" y="456" width="216" height="28" rx="6" fill="#1c1b18" />
+  <text x="1004" y="474" class="mono" font-size="11" fill="#fbf9f3" text-anchor="middle">7 ASSETS IN 28 DAYS</text>
+
+  <text x="48" y="556" class="mono" font-size="11.5" fill="#686153">Best Case Studio client concierge workflow · Named customers only · Confidential figures framed as % or ranges.</text>
+</svg>

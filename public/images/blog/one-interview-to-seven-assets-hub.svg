@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="hub-title hub-desc">
+  <title id="hub-title">One 25-minute customer interview into 7 B2B sales and marketing proof assets</title>
+  <desc id="hub-desc">Hub diagram showing one 25-minute Riverside customer interview branching into 7 distinct B2B sales and marketing proof assets across sales acceleration and search/AI demand generation.</desc>
+  <style>
+    .serif { font-family: 'Newsreader Variable', Newsreader, Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="680" rx="16" fill="#fbf9f3" stroke="#e3dccb" stroke-width="2" />
+
+  <text x="48" y="48" class="mono" font-size="12.5" font-weight="500" letter-spacing="2" fill="#b0492e">THE 1-TO-7 PROOF ENGINE · BEST CASE STUDIO</text>
+  <text x="48" y="88" class="serif" font-size="33" font-weight="500" fill="#1c1b18">One 25-minute interview → 7 sales &amp; marketing assets</text>
+
+  <!-- Central Hub (Left) -->
+  <circle cx="206" cy="360" r="134" fill="#1c1b18" />
+  <circle cx="206" cy="360" r="122" fill="none" stroke="#ff7ae7" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="206" y="324" class="mono" font-size="12" font-weight="500" fill="#ff7ae7" text-anchor="middle">SINGLE RECORDING</text>
+  <text x="206" y="356" class="serif" font-size="25" font-weight="500" fill="#fbf9f3" text-anchor="middle">One 25-min</text>
+  <text x="206" y="384" class="serif" font-size="25" font-weight="500" fill="#fbf9f3" text-anchor="middle">Riverside call</text>
+  <text x="206" y="418" class="mono" font-size="11" fill="#ffe56e" text-anchor="middle">1 warm intro · Zero prep</text>
+
+  <!-- Connecting lines from hub to branches -->
+  <path d="M 340 326 C 390 326, 390 230, 442 230" fill="none" stroke="#1c1b18" stroke-width="2" />
+  <path d="M 340 394 C 390 394, 390 488, 442 488" fill="none" stroke="#1c1b18" stroke-width="2" />
+
+  <!-- Top Branch: Sales & deal acceleration (Assets 2, 3, 6, 7) -->
+  <rect x="442" y="122" width="710" height="236" rx="12" fill="#f4f1e8" stroke="#1c1b18" stroke-width="1.5" />
+  <text x="466" y="152" class="mono" font-size="12" font-weight="600" letter-spacing="1.4" fill="#b0492e">SALES &amp; DEAL ACCELERATION (4 ASSETS)</text>
+
+  <!-- Asset 2 -->
+  <rect x="466" y="168" width="322" height="78" rx="8" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="482" y="194" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 2 · Full video (2-3 min)</text>
+  <text x="482" y="216" class="mono" font-size="11" fill="#5b574e">Champion ammo &amp; discovery follow-up</text>
+  <text x="482" y="234" class="mono" font-size="10.5" fill="#b0492e">16:9 widescreen · AE &amp; Marketing</text>
+
+  <!-- Asset 3 -->
+  <rect x="806" y="168" width="322" height="78" rx="8" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="822" y="194" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 3 · Short cut (30-60 sec)</text>
+  <text x="822" y="216" class="mono" font-size="11" fill="#5b574e">Cold outbound &amp; homepage hero</text>
+  <text x="822" y="234" class="mono" font-size="10.5" fill="#b0492e">45s proof clip · AE &amp; Marketing</text>
+
+  <!-- Asset 6 -->
+  <rect x="466" y="262" width="322" height="78" rx="8" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="482" y="288" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 6 · Pull-quote &amp; email snippet</text>
+  <text x="482" y="310" class="mono" font-size="11" fill="#5b574e">CRM sequences &amp; CFO defence</text>
+  <text x="482" y="328" class="mono" font-size="10.5" fill="#b0492e">Paste-ready copy · AE &amp; Sales Enablement</text>
+
+  <!-- Asset 7 -->
+  <rect x="806" y="262" width="322" height="78" rx="8" fill="#ffe56e" stroke="#1c1b18" stroke-width="1.2" />
+  <text x="822" y="288" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 7 · "When to use what" guide</text>
+  <text x="822" y="310" class="mono" font-size="11" fill="#1c1b18">AE deal triggers, SEO &amp; launch plan</text>
+  <text x="822" y="328" class="mono" font-size="10.5" fill="#1c1b18">Stops files dying in Google Drive</text>
+
+  <!-- Bottom Branch: Search, AI & demand gen (Assets 1, 4, 5) -->
+  <rect x="442" y="378" width="710" height="214" rx="12" fill="#f4f1e8" stroke="#1c1b18" stroke-width="1.5" />
+  <text x="466" y="408" class="mono" font-size="12" font-weight="600" letter-spacing="1.4" fill="#2d6a4f">SEARCH, AI CITATIONS &amp; DEMAND GEN (3 ASSETS)</text>
+
+  <!-- Asset 1 (full width inside branch) -->
+  <rect x="466" y="424" width="662" height="68" rx="8" fill="#ff7ae7" fill-opacity="0.28" stroke="#1c1b18" stroke-width="1.2" />
+  <text x="482" y="452" class="serif" font-size="18" font-weight="600" fill="#1c1b18">Asset 1 · Written case study (question-led H2s + Article &amp; VideoObject JSON-LD)</text>
+  <text x="482" y="476" class="mono" font-size="11" fill="#1c1b18">Indexable HTML on your domain · Google rankings, ChatGPT/Perplexity citations &amp; CFO review</text>
+
+  <!-- Asset 4 -->
+  <rect x="466" y="506" width="322" height="68" rx="8" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="482" y="534" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 4 · Vertical social clips</text>
+  <text x="482" y="556" class="mono" font-size="11" fill="#2d6a4f">Subtitled 9:16 LinkedIn feed clips</text>
+
+  <!-- Asset 5 -->
+  <rect x="806" y="506" width="322" height="68" rx="8" fill="#fbf9f3" stroke="#ddd5c2" stroke-width="1.5" />
+  <text x="822" y="534" class="serif" font-size="17" font-weight="600" fill="#1c1b18">Asset 5 · LinkedIn PDF carousel</text>
+  <text x="822" y="556" class="mono" font-size="11" fill="#2d6a4f">Swipeable story for feeds &amp; rep shares</text>
+
+  <!-- Footer Strip -->
+  <rect x="48" y="616" width="1104" height="42" rx="8" fill="#1c1b18" />
+  <text x="600" y="642" class="mono" font-size="12" font-weight="500" fill="#fbf9f3" text-anchor="middle">Delivered within 28 days of the interview  ·  Explicit written customer sign-off before publication</text>
+</svg>
