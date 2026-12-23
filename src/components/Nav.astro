@@ -40,7 +40,7 @@ const {
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/" class="cta">Book a call →</a></li>
         </ul>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span class="burger-line"></span>
           <span class="burger-line"></span>
         </button>
@@ -67,18 +67,25 @@ const {
   const menu = document.getElementById('mobile-menu');
   const nav = document.getElementById('nav');
   if (burger && menu && nav) {
-    burger.addEventListener('click', () => {
-      const open = nav.classList.toggle('menu-open');
+    const setMenuOpen = (open: boolean) => {
+      nav.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.setAttribute('aria-hidden', String(!open));
+    };
+    burger.addEventListener('click', () => {
+      setMenuOpen(!nav.classList.contains('menu-open'));
     });
     // Close menu when a link is tapped
     menu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        nav.classList.remove('menu-open');
-        burger.setAttribute('aria-expanded', 'false');
-        menu.setAttribute('aria-hidden', 'true');
-      });
+      a.addEventListener('click', () => setMenuOpen(false));
+    });
+    // Close menu on Escape and return focus to toggle button
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
+        setMenuOpen(false);
+        burger.focus();
+      }
     });
   }
 </script>

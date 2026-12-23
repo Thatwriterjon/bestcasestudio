@@ -9,11 +9,11 @@ const { written, video, pack } = pricingConfig;
 
 const comparison = [
   { option: 'DIY / AI tools', cost: '$0–$500', get: 'Written only, no interview', highlight: false },
-  { option: 'Freelance writer', cost: '$1,000–$2,500', get: 'Written only', highlight: false },
+  { option: 'Freelance writer', cost: '$1,200-$4,000+', get: 'Written only', highlight: false },
   { option: 'Written specialist', cost: '$1,500–$3,000', get: 'Written, video as paid add-on', highlight: false },
   { option: 'Best Case Studio (video + written + social)', cost: video.price, get: '7 assets from one interview, delivered within 28 days', highlight: true },
   { option: 'Best Case Studio (3-Story Pack)', cost: `${pack.price} (${pack.perStoryPrice}/story)`, get: '3 complete video + written + social stories, valid 12 months', highlight: true },
-  { option: 'Remote video specialist (e.g. Testimonial Hero)', cost: '$5,750+', get: '3 assets (hero video, cutdown, written), ~45 days', highlight: false },
+  { option: 'Remote video specialist (e.g. Testimonial Hero)', cost: '$5,750+', get: '3 assets (hero video, cutdown, written), ~30-45 days', highlight: false },
   { option: 'Full-service / on-site video agency', cost: '$8,000–$15,000+', get: 'On-site video crew, longer engagement', highlight: false },
 ];
 
@@ -55,7 +55,7 @@ const offerSchema = {
   provider: { '@id': 'https://bestcasestud.io/#org' },
   areaServed: 'Worldwide',
   url: 'https://bestcasestud.io/pricing/',
-  description: 'We find the customer, run the interview and write the story, so your team has an answer when a prospect asks "why them?".',
+  description: 'Done-for-you B2B case studies. Make one warm intro and we turn a 25-minute interview into a video and written case study, plus social clips, in 28 days.',
   offers: [
     {
       '@type': 'Offer',

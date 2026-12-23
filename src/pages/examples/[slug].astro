@@ -39,7 +39,7 @@ const articleSchema: Record<string, unknown> = {
   '@type': 'Article',
   headline: ex.title,
   description: ex.pageDescription,
-  image: 'https://bestcasestud.io/og.jpg',
+  image: 'https://bestcasestud.io/og.jpg?v=2',
   author: { '@id': 'https://bestcasestud.io/#jon' },
   publisher: { '@id': 'https://bestcasestud.io/#org' },
   datePublished: new Date(datePublished).toISOString(),
@@ -54,8 +54,10 @@ const videoSchema: Record<string, unknown> | null = ex.video
       name: `${ex.client} & ${ex.customer} — B2B Video Case Study`,
       description: ex.pageDescription,
       embedUrl: ex.video.embedUrl,
+      ...(youtubeId ? { contentUrl: `https://www.youtube.com/watch?v=${youtubeId}` } : {}),
       uploadDate: new Date(datePublished).toISOString(),
       publisher: { '@id': 'https://bestcasestud.io/#org' },
+      creator: { '@id': 'https://bestcasestud.io/#jon' },
       ...(youtubeId ? { thumbnailUrl: [`https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`] } : {}),
     }
   : null;
@@ -74,6 +76,7 @@ const schemas = [articleSchema, ...(videoSchema ? [videoSchema] : [])];
     { name: ex.customer, url: `/examples/${ex.slug}/` },
   ]}
 >
+  {ex.video && <link slot="head" rel="preconnect" href="https://img.youtube.com" />}
   <section class="ex-switch">
     <div class="wrap-tight">
       <ExampleSwitcher items={ordered} active={ex.slug} />

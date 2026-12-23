@@ -30,7 +30,7 @@ const homepageSchema = [
     serviceType: 'B2B case study production',
     provider: { '@id': 'https://bestcasestud.io/#org' },
     areaServed: 'Worldwide',
-    url: 'https://bestcasestud.io/',
+    url: 'https://bestcasestud.io/pricing/',
     description:
       'Make one warm intro. We run a 25-minute interview and turn it into a video and written case study, plus social clips, in 28 days. Your customer approves everything before it goes live.',
     offers: [
@@ -71,6 +71,7 @@ const homepageSchema = [
   description="Done-for-you B2B case studies. Make one warm intro and we turn a 25-minute interview into a video and written case study, plus social clips, in 28 days."
   schema={homepageSchema}
 >
+  <link slot="head" rel="preconnect" href="https://img.youtube.com" />
   <Hero />
   <LogoWall />
   <WhyCaseStudies />

@@ -72,7 +72,7 @@
   --bg-2: #efebe1;
   --ink: #1c1b18;
   --ink-soft: #5b574e;
-  --ink-faint: #a8a297;
+  --ink-faint: #6b6558;
   --rule: rgba(28, 27, 24, 0.125);
   --pink: #ff7ae7;
   --yellow: #ffe56e;
@@ -89,7 +89,7 @@
   --pk-ink: #201d16;          /* primary text, dark CTA */
   --pk-ink-body: #4a4436;     /* article body copy */
   --pk-muted: #6f6857;        /* secondary text */
-  --pk-faint: #938b78;        /* mono labels, captions */
+  --pk-faint: #686153;        /* mono labels, captions (WCAG AA >= 5.3:1 on #fbf9f3) */
   --pk-line: #e3dccb;         /* hairline borders */
   --pk-line-2: #ede7d8;       /* lighter dividers */
   --pk-line-strong: #ddd5c2;  /* card / frame borders */

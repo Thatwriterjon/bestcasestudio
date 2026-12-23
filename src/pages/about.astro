@@ -12,7 +12,7 @@ const books = [
   {
     title: 'Bad Positioning Kills Good SaaS',
     kicker: 'Published book · Positioning & Messaging',
-    coverSrc: '/books/bad-positioning.jpg',
+    coverSrc: '/books/bad-positioning.webp',
     coverAlt: 'Cover of Bad Positioning Kills Good SaaS by Jon McGreevy',
     summary:
       'Why strong B2B SaaS products stall when buyers cannot tell what makes them different — and how to sharpen positioning around real customer proof.',
@@ -22,7 +22,7 @@ const books = [
   {
     title: 'The First Domino',
     kicker: 'Published book · B2B Growth & Conversion',
-    coverSrc: '/books/first-domino.jpg',
+    coverSrc: '/books/first-domino.webp',
     coverAlt: 'Cover of The First Domino by Jon McGreevy',
     summary:
       'Finding the single highest-leverage piece of clarity that moves sceptical B2B buyers from polite interest to closed revenue.',
@@ -83,7 +83,6 @@ const aboutSchema = [
     ],
     sameAs: [
       'https://jonmcgreevy.com',
-      'https://jonmcgreevy.com/#jon',
       'https://dailyteardown.com',
       'https://www.linkedin.com/in/thatwriterjon/',
       'https://jonmcgreevy.substack.com',
@@ -157,7 +156,7 @@ const aboutSchema = [
       <div class="founder-list">
         <article class="founder-card">
           <div class="portrait">
-            <Image src={jonPhoto} alt="Jon McGreevy" loading="eager" decoding="sync" width={240} height={300} format="webp" />
+            <Image src={jonPhoto} alt="Jon McGreevy" loading="lazy" decoding="async" width={240} height={300} format="webp" />
           </div>
           <div class="founder-meta">
             <span class="role-tag">Founder · Strategy, Interviews &amp; Content</span>
@@ -179,7 +178,7 @@ const aboutSchema = [
 
         <article class="founder-card jess">
           <div class="portrait">
-            <Image src={jessiePhoto} alt="Jessie McGreevy" loading="eager" decoding="sync" width={240} height={300} format="webp" />
+            <Image src={jessiePhoto} alt="Jessie McGreevy" loading="lazy" decoding="async" width={240} height={300} format="webp" />
           </div>
           <div class="founder-meta">
             <span class="role-tag">Founder · Client Concierge</span>
@@ -214,8 +213,8 @@ const aboutSchema = [
                 alt={book.coverAlt}
                 width="160"
                 height="240"
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div class="book-info">

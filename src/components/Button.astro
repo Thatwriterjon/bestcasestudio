@@ -8,13 +8,15 @@ interface Props {
   /** Optional inline JS handler, e.g. to trigger a third-party popup widget. `href` still
    *  serves as the no-JS fallback destination. */
   onclick?: string;
+  id?: string;
+  [key: `data-${string}`]: string | undefined;
 }
 
-const { href, variant = 'secondary', external = false, class: className, onclick } = Astro.props;
+const { href, variant = 'secondary', external = false, class: className, onclick, ...rest } = Astro.props;
 const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<a href={href} class:list={['btn', variant, className]} {...externalAttrs} onclick={onclick}>
+<a href={href} class:list={['btn', variant, className]} {...externalAttrs} onclick={onclick} {...rest}>
   <slot /> <span class="arr" aria-hidden="true">→</span>
 </a>
 

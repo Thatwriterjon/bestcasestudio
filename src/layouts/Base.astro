@@ -83,11 +83,11 @@ const organization = {
       '@type': 'Person',
       '@id': 'https://bestcasestud.io/#jon',
       name: 'Jon McGreevy',
-      jobTitle: 'Founder, Lead',
+      jobTitle: 'Founder · Strategy, Interviews & Content',
+      url: 'https://jonmcgreevy.com',
       worksFor: { '@id': 'https://bestcasestud.io/#org' },
       sameAs: [
         'https://jonmcgreevy.com',
-        'https://jonmcgreevy.com/#jon',
         'https://dailyteardown.com',
         'https://www.linkedin.com/in/thatwriterjon/',
         'https://jonmcgreevy.substack.com',
@@ -98,7 +98,7 @@ const organization = {
       '@type': 'Person',
       '@id': 'https://bestcasestud.io/#jessie',
       name: 'Jessie McGreevy',
-      jobTitle: 'Founder, Client Concierge',
+      jobTitle: 'Founder · Client Concierge',
       worksFor: { '@id': 'https://bestcasestud.io/#org' },
     },
   ],
@@ -156,7 +156,6 @@ const twDescription = twitterDescription ?? description;
     )}
     <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" crossorigin />
-    <link rel="preconnect" href="https://img.youtube.com" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}

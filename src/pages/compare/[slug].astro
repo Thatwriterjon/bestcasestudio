@@ -21,7 +21,7 @@ const articleSchema: Record<string, unknown> = {
   '@type': 'Article',
   headline: post.data.title,
   description: post.data.description,
-  image: new URL(post.data.image ?? '/og.jpg', 'https://bestcasestud.io').toString(),
+  image: new URL(post.data.image ?? '/og.jpg?v=2', 'https://bestcasestud.io').toString(),
   author: { '@id': 'https://bestcasestud.io/#jon' },
   publisher: { '@id': 'https://bestcasestud.io/#org' },
   datePublished: isoDate,
@@ -42,10 +42,14 @@ const faqSchema: Record<string, unknown> | null = post.data.faq?.length
   : null;
 
 const schemas = [articleSchema, ...(faqSchema ? [faqSchema] : [])];
+const baseTitle = post.data.seoTitle ?? post.data.title;
+const pageTitle = /best case studio/i.test(baseTitle)
+  ? `${baseTitle} (2027)`
+  : `${baseTitle} | Best Case Studio`;
 ---
 
 <Base
-  title={`${post.data.seoTitle ?? post.data.title} | Best Case Studio`}
+  title={pageTitle}
   description={post.data.description}
   ogType="article"
   schema={schemas}

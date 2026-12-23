@@ -21,7 +21,7 @@ const articleSchema: Record<string, unknown> = {
   '@type': 'Article',
   headline: post.data.title,
   description: post.data.description,
-  image: new URL(post.data.image ?? '/og.jpg', 'https://bestcasestud.io').toString(),
+  image: new URL(post.data.image ?? '/og.jpg?v=2', 'https://bestcasestud.io').toString(),
   author: { '@id': 'https://bestcasestud.io/#jon' },
   publisher: { '@id': 'https://bestcasestud.io/#org' },
   datePublished: isoDate,

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeExternalLinks from 'rehype-external-links';
@@ -52,33 +54,45 @@ function rehypeComparisonTables() {
   return (tree) => walk(tree);
 }
 
-// Stable per-URL <lastmod>. A fixed date per page (instead of new Date()) keeps the signal
-// honest: unchanged pages keep the same lastmod across rebuilds, so Google doesn't learn to
-// discount it. Bump a page's date here when its content materially changes.
-// NOTE: '/examples/' is the featured example (lowest `order` in src/data/examples.ts); keep
-// its date in sync with that example.
-const lastmodByPath = {
-  '/': '2026-12-21',
-  '/about/': '2026-12-21',
+// Stable per-URL <lastmod>. Blog and comparison dates are derived automatically from each
+// Markdown file's frontmatter (`updated` ?? `date`) so editorial edits never drift out of sync
+// with sitemap-0.xml. Static routes stay pinned to their last material change date.
+function loadContentLastmod() {
+  const map = {};
+  const blogDir = path.resolve('src/content/blog');
+  if (!fs.existsSync(blogDir)) return map;
+  for (const file of fs.readdirSync(blogDir)) {
+    if (!file.endsWith('.md')) continue;
+    const raw = fs.readFileSync(path.join(blogDir, file), 'utf8');
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) continue;
+    const fm = fmMatch[1];
+    const updated = fm.match(/^updated:\s*["']?(\d{4}-\d{2}-\d{2})["']?/m)?.[1];
+    const date = fm.match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})["']?/m)?.[1];
+    const isCompare = /^comparison:\s*$/m.test(fm);
+    const slug = file.replace(/\.md$/, '');
+    const route = isCompare ? `/compare/${slug}/` : `/blog/${slug}/`;
+    if (updated || date) map[route] = updated || date;
+  }
+  return map;
+}
+
+const staticLastmodByPath = {
+  '/': '2026-12-22',
+  '/about/': '2026-12-22',
   '/how-it-works/': '2026-12-21',
-  '/pricing/': '2026-12-21',
-  '/contact/': '2026-12-21',
+  '/pricing/': '2026-12-23',
+  '/contact/': '2026-12-22',
   '/privacy/': '2026-12-21',
-  '/examples/': '2026-12-21',
-  '/examples/saasydb-leadforce-solutions/': '2026-12-21',
-  '/blog/': '2026-12-21',
-  '/blog/best-case-study-writing-services/': '2026-12-21',
-  '/blog/case-study-agency-video-testimonials/': '2026-12-21',
-  '/blog/case-study-companies-that-no-longer-exist/': '2026-12-21',
-  '/blog/how-much-does-a-b2b-case-study-cost/': '2026-12-21',
-  '/blog/testimonial-hero-alternatives/': '2026-12-21',
-  '/blog/video-case-study-cost/': '2026-12-21',
-  '/compare/': '2026-12-21',
-  '/compare/best-case-studio-vs-testimonial-hero/': '2026-12-21',
-  '/compare/best-case-studio-vs-uplift-content/': '2026-12-21',
-  '/compare/best-case-studio-vs-storyvoice/': '2026-12-21',
-  '/compare/best-case-studio-vs-content-agencies/': '2026-12-21',
-  '/compare/best-case-studio-vs-freelancers-and-chatgpt/': '2026-12-21',
+  '/examples/': '2026-12-22',
+  '/examples/saasydb-leadforce-solutions/': '2026-12-22',
+  '/blog/': '2026-12-22',
+  '/compare/': '2026-12-23',
+};
+
+const lastmodByPath = {
+  ...loadContentLastmod(),
+  ...staticLastmodByPath,
 };
 
 // <video:video> sitemap entries for the example pages that embed a real customer-story YouTube

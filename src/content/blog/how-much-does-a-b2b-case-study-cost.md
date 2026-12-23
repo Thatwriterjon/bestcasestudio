@@ -1,9 +1,9 @@
 ---
-title: How much does a B2B case study cost in 2027? (Real pricing breakdown)
+title: How much does a written B2B case study cost in 2027? (Pricing breakdown)
 seoTitle: "B2B Case Study Cost in 2027 (Pricing)"
-description: "Written B2B case study pricing ranges from $0 (DIY) to $15,000+ (retainer agencies). Real 2027 cost breakdown by tier and what you get back."
+description: "B2B case study pricing ranges from $0 (DIY) to $15,000+ (agency retainers). Real 2027 cost breakdown across written, video, and studio tiers."
 date: 2026-07-01
-updated: 2026-12-21
+updated: 2026-12-22
 author: Jon McGreevy
 faq:
   - q: How much does a B2B case study cost on average?

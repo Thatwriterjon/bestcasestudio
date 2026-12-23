@@ -55,7 +55,7 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
             decoding="async"
           />
         )}
-        <h3 class="cs-kicker">Customer profile</h3>
+        <h2 class="cs-kicker">Customer profile</h2>
         <dl>
           {ex.profile.map((p) => (
             <div>
@@ -97,7 +97,7 @@ const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefaul
               width="480"
               height="360"
               alt=""
-              loading={eager ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
             />
           )}

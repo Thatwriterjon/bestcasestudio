@@ -3,7 +3,7 @@ title: Best case study writing services for B2B SaaS in 2027
 seoTitle: "Best B2B SaaS Case Study Services (2027)"
 description: "Top B2B SaaS case study writing and video services compared for 2027: verified pricing, turnaround times, deliverables, and who each fits."
 date: 2026-07-02
-updated: 2026-12-21
+updated: 2026-12-22
 author: Jon McGreevy
 faq:
   - q: What is the best case study writing service for B2B SaaS?
@@ -148,7 +148,7 @@ But the thing about agencies and case studies is that the person who writes your
 
 Covered in detail in the [pricing guide](/blog/how-much-does-a-b2b-case-study-cost/), so I'll keep it short.
 
-Freelancers charge $100–$1,500. Quality varies *massively*. No video, no SEO, no structured data, no social, no CMS guidance. You're betting on the individual.
+Specialist B2B freelance writers typically charge $1,000–$2,500 per written case study (generalist marketplace rates can dip lower, but rarely include customer interviewing or B2B technical fluency). Quality varies *massively*. No video, no SEO, no structured data, no social, no CMS guidance. You're betting on the individual.
 
 DIY costs $0–$500 and almost never ships. The case study goes on the to-do list, Q2 gets busy, the willing customer goes on holiday, and six months later it still hasn't happened. I hear this from nearly every company that reaches out to us.
 

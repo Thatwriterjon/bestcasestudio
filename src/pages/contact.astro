@@ -23,9 +23,7 @@ const contactSchema = {
     { name: 'Contact', url: '/contact/' },
   ]}
 >
-  <link slot="head" rel="preconnect" href="https://assets.calendly.com" />
   <link slot="head" rel="dns-prefetch" href="https://assets.calendly.com" />
-  <link slot="head" rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
   <section class="contact">
     <div class="wrap">
       <div class="head">
@@ -57,10 +55,14 @@ const contactSchema = {
             variant="primary"
             class="booking-launch-btn"
             external
-            onclick={`Calendly.initPopupWidget({url:'${calendlyUrl}'});return false;`}
+            id="calendly-launch-btn"
+            data-calendly-url={calendlyUrl}
           >
             Open the booking calendar
           </Button>
+          <p class="booking-direct">
+            Prefer a separate tab? <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">Open Calendly directly ↗</a>
+          </p>
         </div>
         <noscript>
           <p class="noscript-fallback">
@@ -96,7 +98,48 @@ const contactSchema = {
     </div>
   </section>
 
-  <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script is:inline>
+    (function () {
+      const btn = document.getElementById('calendly-launch-btn');
+      if (!btn) return;
+      const url = btn.getAttribute('data-calendly-url');
+      if (!url) return;
+      let loaderPromise = null;
+
+      function loadCalendly() {
+        if (window.Calendly) return Promise.resolve(window.Calendly);
+        if (loaderPromise) return loaderPromise;
+        loaderPromise = new Promise((resolve, reject) => {
+          if (!document.querySelector('link[href*="assets.calendly.com/assets/external/widget.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://assets.calendly.com/assets/external/widget.css';
+            document.head.appendChild(link);
+          }
+          const script = document.createElement('script');
+          script.src = 'https://assets.calendly.com/assets/external/widget.js';
+          script.async = true;
+          script.onload = () => (window.Calendly ? resolve(window.Calendly) : reject(new Error('Calendly unavailable')));
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+        return loaderPromise;
+      }
+
+      btn.addEventListener('pointerenter', () => { loadCalendly().catch(() => {}); }, { once: true });
+      btn.addEventListener('focus', () => { loadCalendly().catch(() => {}); }, { once: true });
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        loadCalendly()
+          .then((calendly) => {
+            calendly.initPopupWidget({ url });
+          })
+          .catch(() => {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          });
+      });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -217,6 +260,16 @@ const contactSchema = {
     line-height: 1.5;
     max-width: 40ch;
     margin: 0;
+  }
+  .booking-direct {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .booking-direct a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .noscript-fallback {
     padding: 24px;

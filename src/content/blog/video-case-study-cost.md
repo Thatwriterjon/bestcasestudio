@@ -1,9 +1,9 @@
 ---
-title: How much does a video case study cost in 2027? (Real pricing breakdown)
+title: Remote vs. on-site B2B video case study cost in 2027
 seoTitle: "Video Case Study Cost in 2027 (Pricing)"
 description: "B2B video case study pricing runs from $0 (DIY) to $12,190+ on-site. Verified 2027 cost tiers, remote vs crew tradeoffs, and hidden fees."
 date: 2026-07-29
-updated: 2026-12-21
+updated: 2026-12-22
 author: Jon McGreevy
 faq:
   - q: How much does a video case study cost?
