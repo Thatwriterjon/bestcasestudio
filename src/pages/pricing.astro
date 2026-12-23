@@ -8,44 +8,77 @@ import { pricingConfig } from '../data/pricing.config';
 const { written, video, pack } = pricingConfig;
 
 const comparison = [
-  { option: 'DIY / AI tools', cost: '$0–$500', get: 'Written only, no interview', highlight: false },
+  { option: 'DIY / AI tools', cost: '$0-$500', get: 'Written only, no interview', highlight: false },
   { option: 'Freelance writer', cost: '$1,200-$4,000+', get: 'Written only', highlight: false },
-  { option: 'Written specialist', cost: '$1,500–$3,000', get: 'Written, video as paid add-on', highlight: false },
+  { option: 'Written specialist', cost: '$1,500-$3,000', get: 'Written, video as paid add-on', highlight: false },
   { option: 'Best Case Studio (video + written + social)', cost: video.price, get: '7 assets from one interview, delivered within 28 days', highlight: true },
   { option: 'Best Case Studio (3-Story Pack)', cost: `${pack.price} (${pack.perStoryPrice}/story)`, get: '3 complete video + written + social stories, valid 12 months', highlight: true },
   { option: 'Remote video specialist (e.g. Testimonial Hero)', cost: '$5,750+', get: '3 assets (hero video, cutdown, written), ~30-45 days', highlight: false },
-  { option: 'Full-service / on-site video agency', cost: '$8,000–$15,000+', get: 'On-site video crew, longer engagement', highlight: false },
+  { option: 'Full-service / on-site video agency', cost: '$8,000-$15,000+', get: 'On-site video crew, longer engagement', highlight: false },
 ];
 
-/* Commercial-mechanics FAQ — distinct from the homepage's objection-handling set. Single source
- * of truth: the visible <details> and the FAQPage JSON-LD below are both built from this array,
+/* Commercial-mechanics FAQ, distinct from the homepage's objection-handling set. Single source
+ * of truth: the visible <details> and the FAQPage JSON-LD below are both built from these arrays,
  * so they always match verbatim. */
 const faq = [
   {
     q: 'What do I get with the video case study?',
-    a: `For ${video.price}, you get seven assets from one interview: ${video.whatYouGet}.`,
+    a: `For ${video.price}, you get seven assets from one 25-minute remote interview: ${video.whatYouGet}.`,
   },
   {
     q: 'Can I buy several at once?',
-    a: `Yes — our ${pack.name} is ${pack.price} (${pack.perStoryPrice} per story, saving ${pack.savings} compared to buying individually). It's valid for 12 months so you can deploy all three for a launch or spread them one per quarter, with no monthly retainer and no wasted slots.`,
+    a: `Yes. Our ${pack.name} is ${pack.price} (${pack.perStoryPrice} per story, saving ${pack.savings} compared to buying individually). It's valid for 12 months so you can deploy all three for a launch or spread them one per quarter, with no monthly retainer and no wasted slots.`,
   },
   {
     q: 'Can I buy just a written case study?',
-    a: `Yes. If your customer isn't comfortable on camera, we offer written-only case studies for ${written.price} — delivered ${written.deliveryTime}, with 50% upfront and 50% when first drafts land.`,
+    a: `Yes. If your customer isn't comfortable on camera, we offer written-only case studies for ${written.price}, delivered ${written.deliveryTime}, with 50% upfront and 50% when first drafts land.`,
   },
   {
     q: 'How long does it take?',
-    a: `Delivered ${video.deliveryTime}. The clock starts when your customer is in the chair, so the only variable is how fast you make the intro.`,
+    a: `Delivered ${video.deliveryTime}. The clock starts when your customer is in the chair, so the only variable beforehand is how fast you make the warm intro.`,
   },
   {
     q: 'How many rounds of revisions?',
-    a: 'One consolidated round from you, and if your customer wants changes after they review it, we make those too. Your customer\'s comfort matters more than our process. Nobody ends up published saying something they\'d rather they hadn\'t.',
+    a: "One consolidated round from you, and if your customer wants changes after they review it, we make those too. Your customer's comfort matters more than our process. Nobody ends up published saying something they'd rather they hadn't.",
   },
   {
     q: 'What are the payment terms?',
-    a: 'On a single story, 50% upfront ($2,250 on a video case study, or $1,250 written-only) to book the slot, and 50% when your first drafts land. The second payment is triggered by our delivery, not your sign-off, so you\'re never paying for work you haven\'t seen, and we\'re never chasing you for feedback before we can invoice. On the $12,000 3-Story Pack, payment is 100% upfront — which unlocks the $1,500 savings.',
+    a: "On a single story, 50% upfront ($2,250 on a video case study, or $1,250 written-only) to book the slot, and 50% when your first drafts land. The second payment is triggered by our delivery, not your sign-off, so you're never paying for work you haven't seen, and we're never chasing you for feedback before we can invoice. On the $12,000 3-Story Pack, payment is 100% upfront, which gives you the $1,500 saving.",
   },
 ];
+
+const procurementFaq = [
+  {
+    q: "You're based in the UK. Can you invoice our US (or international) company in USD?",
+    a: "Yes. Best Case Studio is a UK-registered studio based in Sheffield, England, and most of our clients are in the US and international B2B markets. We invoice cleanly in USD ($) at the exact fixed prices shown on this page ($4,500 single video case study, $12,000 3-Story Pack, or $2,500 written-only). Your finance team won't have to deal with shifting exchange rates or currency conversion fees.",
+  },
+  {
+    q: 'Do we have to pay UK VAT on top of the $4,500 price?',
+    a: "If your business is based outside the UK, no. Under standard UK B2B export and reverse-charge rules for services supplied to overseas businesses, we don't add UK VAT to your invoice. Your accountant or finance team should confirm any local reverse-charge reporting rules in your own country, as is normal when hiring an overseas B2B supplier. (UK-registered clients are invoiced under standard UK rules.)",
+  },
+  {
+    q: 'Can you provide a W-8BEN-E for US Accounts Payable and vendor onboarding?',
+    a: 'Yes. We send a completed W-8BEN-E on request, along with our standard business and banking details, so US Accounts Payable and procurement teams can get us set up cleanly without withholding delays.',
+  },
+  {
+    q: 'Is there an auto-renewing retainer, credit pool, or travel expense?',
+    a: 'Never. Every project runs on a simple fixed-price invoice with zero auto-renewing retainer. Because we run every interview remotely on Riverside, there are never flights, hotels, or location bills tacked onto the end. Single stories are billed 50% upfront to book the slot and 50% when first drafts land ($2,250 / $2,250 on the flagship video case study; $1,250 / $1,250 written-only). The $12,000 3-Story Pack is billed 100% upfront and stays valid for 12 months with no monthly slots to lose.',
+  },
+  {
+    q: 'Who owns the IP and usage rights to the finished case study and video?',
+    a: 'You do. Once final payment clears, your company receives full perpetual usage rights to every finished deliverable: the written case study, the 2 to 3 minute hero video, the 30 to 60 second cut, the social clips, the LinkedIn carousel, and the sales pull-quote summary. Put them on your website, drop them into outbound emails, add them to pitch decks, or run them as paid social ads with zero ongoing licensing fees.',
+  },
+  {
+    q: "What's your delivery SLA and customer approval policy?",
+    a: "All 7 deliverables land within 28 days of the recorded customer interview. The 28-day clock starts the day your customer sits in the chair on Riverside, so the only variable beforehand is how quickly you make the warm intro. Nothing goes live without written sign-off from both you and your customer. If your customer wants tweaks after reviewing the drafts, we make them so nobody ends up published saying something they'd rather they hadn't.",
+  },
+  {
+    q: 'Do you do anonymous or NDA-redacted case studies?',
+    a: "No. We only produce named-customer case studies, because anonymous \"Fortune 500 Tech Company\" stories rarely survive a sceptical B2B buying committee. If your customer has sensitive internal numbers they can't share publicly, we leave those numbers out or frame them as percentages or ranges while keeping the customer's name and role on the record.",
+  },
+];
+
+const allFaq = [...faq, ...procurementFaq];
 
 const offerSchema = {
   '@type': 'Service',
@@ -97,7 +130,7 @@ const offerSchema = {
 
 const faqSchema = {
   '@type': 'FAQPage',
-  mainEntity: faq.map((item) => ({
+  mainEntity: allFaq.map((item) => ({
     '@type': 'Question',
     name: item.q,
     acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -125,6 +158,24 @@ const faqSchema = {
   </section>
 
   <Pricing />
+
+  <section class="finance-strip" aria-labelledby="finance-strip-head">
+    <div class="wrap-tight">
+      <div class="finance-card">
+        <p class="finance-eyebrow mono">For US &amp; Global Finance Teams</p>
+        <h2 id="finance-strip-head">Built for smooth US and global procurement</h2>
+        <p class="finance-lede">
+          Best Case Studio is a UK-registered studio based in Sheffield, England, and we invoice
+          international clients cleanly in USD ($) on a single fixed-price invoice.
+        </p>
+        <ul class="finance-points">
+          <li>Qualifying B2B clients outside the UK pay zero UK VAT under standard cross-border export invoicing.</li>
+          <li>A completed W-8BEN-E is ready on request for US Accounts Payable and vendor onboarding.</li>
+          <li>You get full perpetual usage rights to every finished deliverable once final payment clears, with zero retainers or travel bills.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="cost-compare">
     <div class="wrap">
@@ -175,6 +226,21 @@ const faqSchema = {
           </details>
         ))}
       </div>
+
+      <h3 class="faq-subhead">Procurement, billing, IP, and SLA</h3>
+      <div class="faq-list">
+        {procurementFaq.map((item) => (
+          <details class="q">
+            <summary>
+              <span>{item.q}</span>
+              <span class="marker" aria-hidden="true">+</span>
+            </summary>
+            <div class="a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -203,6 +269,53 @@ const faqSchema = {
   }
   h1 em {
     font-style: italic;
+  }
+
+  /* Finance strip */
+  .finance-strip {
+    background: var(--bg);
+    padding: 72px 0 0;
+  }
+  .finance-card {
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--pink);
+    border-radius: 12px;
+    padding: 36px 40px;
+  }
+  .finance-eyebrow {
+    color: var(--pk-accent, #b0492e);
+    margin: 0 0 12px;
+  }
+  .finance-card h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px;
+  }
+  .finance-lede {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    max-width: 68ch;
+  }
+  .finance-points {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 72ch;
+  }
+  @media (max-width: 700px) {
+    .finance-card {
+      padding: 28px 24px;
+    }
   }
 
   /* Cost comparison */
@@ -335,6 +448,14 @@ const faqSchema = {
   }
   .faq-list {
     border-top: 1px solid var(--ink);
+  }
+  .faq-subhead {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 64px 0 24px;
   }
   details.q {
     border-bottom: 1px solid var(--rule);

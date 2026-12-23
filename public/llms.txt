@@ -1,6 +1,6 @@
 # Best Case Studio
 
-> Best Case Studio produces done-for-you B2B video and written case studies. We find the customer, run one 20-30 minute recorded interview, and deliver 7 written, video, and social proof assets within 28 days. Two-person studio run by Jon McGreevy and Jessie McGreevy in Sheffield, UK (serving North America and worldwide; pricing in USD).
+> Done-for-you B2B case studies. Make one warm intro and we turn a 25-minute interview into a video and written case study, plus social clips, in 28 days (7 written, video, and social proof assets total). Two-person studio run by Jon McGreevy and Jessie McGreevy in Sheffield, UK (serving North America and worldwide; pricing in USD).
 
 Core offers and verified facts:
 - Video case study (flagship): $4,500 fixed (50% upfront to book, 50% on first draft). Delivered within 28 days of the interview. Includes 7 assets: written case study (structured for Google search and AI citations), 2-3 minute customer video, 30-60 second homepage/email cut, social media clips, LinkedIn carousel, sales pull-quote and pasteable email summary, and a "when to use what" guide.
@@ -14,7 +14,7 @@ Core offers and verified facts:
 
 - [Home](https://bestcasestud.io/): Done-for-you B2B case studies overview, 4-step process, offers, client proof, and FAQ.
 - [How It Works](https://bestcasestud.io/how-it-works/): Step-by-step workflow from one warm intro to 7 proof assets in 28 days.
-- [Pricing](https://bestcasestud.io/pricing/): Transparent USD pricing ($4,500 single video+written story, $12,000 3-Story Pack, $2,500 written-only).
+- [Pricing](https://bestcasestud.io/pricing/): Transparent USD pricing ($4,500 single video+written story, $12,000 3-Story Pack, $2,500 written-only) plus UK-to-US procurement, USD invoicing, zero UK VAT for overseas B2B, W-8BEN-E, and perpetual IP FAQ.
 - [About](https://bestcasestud.io/about/): Founders Jon McGreevy and Jessie McGreevy, published books, and why a two-person studio outperforms traditional agencies.
 - [Examples](https://bestcasestud.io/examples/): Published B2B client case study portfolio.
 - [Contact](https://bestcasestud.io/contact/): Book a free 30-minute discovery call or request a free written case study audit.
@@ -27,11 +27,14 @@ Core offers and verified facts:
 ## Comparisons
 
 - [How Best Case Studio Compares](https://bestcasestud.io/compare/): Side-by-side comparison hub across agencies, written specialists, and AI tools.
-- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Boutique remote 7-asset studio ($4,500, 28 days) vs enterprise video crew ($5,750 single remote, $12,190 on-site, Storysnap credits $8,520-$120,400/yr).
-- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): 7 written, video, and social assets ($4,500) vs written-only SaaS case study specialist (from $750, quoted after a call).
-- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): Real recorded human interview on camera and in print ($4,500) vs automated AI voice drafts ($39+).
-- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Fixed-price specialist ($4,500) vs broad monthly content retainers.
-- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): When DIY works vs when a done-for-you recorded story closes buying committees.
+- [Best Case Studio vs Testimonial Hero](https://bestcasestud.io/compare/best-case-studio-vs-testimonial-hero/): Boutique remote 7-asset studio ($4,500, 28 days) vs enterprise video crew ($5,750 single remote, $12,190 on-site, $2,530-$3,450 written-only, Storysnap credits $8,520-$120,400/yr).
+- [Best Case Studio vs CaseLeap](https://bestcasestud.io/compare/best-case-studio-vs-caseleap/): Boutique remote 7-asset studio ($4,500 all-in, 28 days) vs Levitate Media's CaseLeap ($3,449 self-service Core, $4,449 producer-led Create, $8,449+ matched with written study and cuts).
+- [Best Case Studio vs SaaSpirin](https://bestcasestud.io/compare/best-case-studio-vs-saaspirin/): Founder-led 7-asset kit ($4,500, 28 days, 12-month 3-Story Pack) vs SaaSpirin ($2,750 base / $3,450 matched excl. VAT, 3-5 week SLA, billed-yearly packs, anonymous option).
+- [Best Case Studio vs Vocal Video & async tools](https://bestcasestud.io/compare/best-case-studio-vs-vocal-video/): Done-for-you 7-asset studio ($4,500, 28 days) vs self-serve async video software (Vocal Video $1,788/yr Pro, Testimonial.to, Senja, Boast).
+- [Best Case Studio vs Uplift Content](https://bestcasestud.io/compare/best-case-studio-vs-uplift-content/): 7 written, video, and social assets ($4,500) vs written-led SaaS case study specialist (from $750, quoted after a call; video add-ons $2,500-$3,500).
+- [Best Case Studio vs StoryVoice](https://bestcasestud.io/compare/best-case-studio-vs-storyvoice/): Real recorded human interview on camera and in print ($4,500) vs automated AI voice drafts ($39+, no video, noindex hosted pages).
+- [Best Case Studio vs Content Agencies](https://bestcasestud.io/compare/best-case-studio-vs-content-agencies/): Fixed-price specialist ($4,500) vs broad monthly content retainers ($7,500-$15,000+/mo).
+- [Best Case Studio vs Freelancers & ChatGPT](https://bestcasestud.io/compare/best-case-studio-vs-freelancers-and-chatgpt/): When DIY or senior freelancers ($1,200-$4,000+) work vs when a done-for-you recorded story closes buying committees.
 
 ## Blog
 

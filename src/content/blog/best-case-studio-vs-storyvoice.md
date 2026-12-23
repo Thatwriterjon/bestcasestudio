@@ -1,84 +1,82 @@
 ---
 title: "Best Case Studio vs StoryVoice"
-description: "StoryVoice auto-drafts from a 5-min AI voice call ($39+). Best Case Studio runs a real recorded interview for $4,500 (7 assets, 28 days)."
+description: "StoryVoice drafts 4 text assets from a 5-min AI voice call ($39+), deletes audio, and includes zero video. Best Case Studio ships 7 video, written & social assets for $4,500 in 28 days."
 date: 2026-07-15
-updated: 2026-12-20
+updated: 2026-12-23
 author: Jon McGreevy
 comparison:
   competitor: StoryVoice
   us: "$4,500 video + written + social (7 assets) · $12,000 3-Story Pack · within 28 days"
-  them: "From $39/story · AI voice draft · written only"
+  them: "$39/story · 4 AI text assets · zero video, deletes audio, noindex pages"
   wedge: Real
 faq:
   - q: Is StoryVoice or Best Case Studio better for B2B case studies?
-    a: It depends on what you're optimising for. StoryVoice is better if you want volume on a tight budget and don't mind editing an AI draft yourself — your customer talks to a voice AI for about five minutes and you get a written draft, from $39 a story up to $249/mo for 50. Best Case Studio is better if you want a real, verifiable answer to "why them?" from one recorded human interview — $4,500 for 7 video, written, and social assets ($12,000 for a 3-Story Pack, or $2,500 written-only), delivered within 28 days of the interview.
+    a: "StoryVoice is better if you want low-cost written volume (4 AI-drafted text assets plus 1-link customer approval from $39/story) and you're happy to edit and manually export drafts into your CMS. Best Case Studio is better if you want verifiable proof on camera and in print from one live human interview: $4,500 for 7 video, written, and social assets ($12,000 for a 3-Story Pack, or $2,500 written-only), delivered within 28 days."
   - q: How much does StoryVoice cost?
-    a: StoryVoice publishes its numbers openly. The free trial is a self-interview; paid stories are $39 for one, $99 for a 3-pack, $149 for a 5-pack, or $249 a month for 50 on the Agency plan. That buys you AI-drafted written case studies you edit and publish yourself. Best Case Studio is $4,500 for a complete done-for-you video, written, and social case study ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only) delivered within 28 days of the interview.
-  - q: Does StoryVoice include video?
-    a: No. StoryVoice produces a written case study only, generated from a short AI voice interview. Best Case Studio's $4,500 flagship video case study includes a 2–3 minute customer video, a 30–60 second homepage/email cut, social video clips, a LinkedIn carousel, sales pull-quote/email summary, launch guide, and the written case study — all cut from one recorded conversation.
+    a: "StoryVoice offers a free self-interview trial, then $39 for one story, $99 for a 3-pack, $149 for a 5-pack, or $249/month for 50 stories on the Agency plan. Best Case Studio is $4,500 for a complete done-for-you video, written, and social case study ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only) delivered within 28 days of the interview."
+  - q: Does StoryVoice include video or keep the customer audio recording?
+    a: "No. StoryVoice is text-only with zero video, and its FAQ confirms customer audio is transcribed in real time and deleted straight away (never stored). Hosted StoryVoice links are also noindexed for search engines, so paid users must manually export and publish text onto their own CMS. Best Case Studio delivers a full 2-3 minute hero video, 30-60 second cut, social clips, LinkedIn carousel, sales summary, launch guide, and SEO/AI-structured written case study."
   - q: Are AI-generated case studies worth it?
-    a: "For internal drafts and volume, they can be useful. For proof aimed at a sceptical buying committee, they carry a real risk. Digital Applied's ranking study found pure AI content sits roughly 23% behind human content in Google on average, a gap that widens on competitive queries, and B2B buyers aren't fooled either: 6sense puts LLM usage at 94% of B2B buyers somewhere in their process, and that same group trusts obviously-AI output least. A case study's whole job is to survive scrutiny, and a machine-spun draft invites it."
+    a: "For internal drafts and low-budget volume, they can save time. For proof aimed at a sceptical buying committee, they carry real risk: 69% of 1,000 CxOs say AI negatively affects engagement with thought leadership (APQC, Feb 2026), 81% of B2B buyers use LLMs during evaluation (6sense, Nov 2026; Forrester Jan 2026 reports 94% across the wider journey), and pure AI content ranks roughly 23% lower in Google (Digital Applied)."
 ---
 
 **StoryVoice is best for cheap, fast volume you edit yourself. Best Case Studio is best for a founder who needs a real customer, on the record and on camera, that a buying committee can verify.**
 
-Here's the quick version. [**StoryVoice**](https://storyvoice.io/) is an AI tool that turns a five-minute voice interview into a written case study draft, cheap and fast, that you then edit and publish yourself. **Best Case Studio** sends a real human to run a real recorded interview and handles every asset for you — **$4,500** for 7 video, written, and social assets ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only if your customer prefers not to be on camera), delivered within **28 days** of the interview. It comes down to one word: **real**. StoryVoice gives you a machine's version of your customer's story. We give you your customer, on the record, in their own words.
+Here's the quick version. [**StoryVoice**](https://storyvoice.io/) is an AI tool that turns a five-minute voice interview into four written assets, cheap and fast, that you then edit and export into your CMS yourself. **Best Case Studio** sends a real human to run a real recorded interview and handles every asset for you: **$4,500** for 7 video, written, and social assets ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only if your customer prefers not to be on camera), delivered within **28 days** of the interview. It comes down to one word: **real**. StoryVoice gives you a machine's version of your customer's story and deletes the audio. We give you your customer, on the record and on camera, in their own words.
 
 I run [Best Case Studio](/), so you know which side I'm on before you read a word. Everything I say about StoryVoice below comes from their own site and links to it.
 
 ## Best Case Studio vs StoryVoice
 
-*Last checked: 20 December 2026.*
+*Last checked: December 2026.*
 
-| | Best Case Studio | StoryVoice |
+|  | Best Case Studio | StoryVoice |
 | --- | --- | --- |
-| **What you get** | 7 assets: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | An AI-drafted written case study |
-| **Who does the work** | Jessie gets the customer's yes and manages approvals; Jon runs a real recorded interview | You invite the customer; an AI runs a 5-minute voice interview |
-| **How much work for your team** | One warm intro, one review round — zero chasing | You send the invite, then edit and publish the draft yourself |
-| **Format** | Video + written + social ($2,500 written-only option) | Written only |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | [From $39 a story; $249/mo for 50](https://storyvoice.io/pricing) |
-| **Turnaround** | Within 28 days of the interview | Minutes / days (plus your editing time) |
-| **Best for** | Teams that need real, verifiable customer proof on camera and in print | DIY volume on a small budget |
+| **What you get** | 7 assets: written case study (SEO + AI-citation structured), 2-3 min video, 30-60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | 4 AI-drafted text assets: written case study, LinkedIn/X post, pull quote &amp; sales email, plus 1-link customer approval |
+| **Who does the work** | You make one warm intro; Jessie handles outreach, booking &amp; approvals; Jon runs a live 25-min Riverside interview | You send the link &amp; chase non-responders; a voice AI runs a ~5-minute interview |
+| **Video &amp; audio recordings** | Full edited 2-3 min hero video, 30-60s cut &amp; social clips (perpetual rights) | Zero video; FAQ confirms customer audio is transcribed in real time and deleted (never stored) |
+| **SEO &amp; AI search (GEO)** | Native SEO/AI-citation structure + JSON-LD on your own domain | Hosted links are noindexed (tell search engines to skip them); paid plans require manual CMS export to rank |
+| **Price** | $4,500 single (50/50 split) · $12,000 3-Story Pack (12 mos) · $2,500 written-only | [$0 self-trial; $39 single; $99 (3-pack); $149 (5-pack); $249/mo Agency (50/mo)](https://storyvoice.io/pricing) |
+| **Turnaround** | Within 28 days of the interview | Minutes to 1-3 days (plus your editing &amp; CMS publishing time) |
+| **Best for** | Teams that need real, verifiable customer proof on camera and in print | Low-budget DIY text volume you edit and publish yourself |
 
 Two different products, really. One is software you operate yourself. One is a studio that hands you seven finished, verifiable assets.
 
 ## What StoryVoice is genuinely good at
 
-I'm not going to pretend this is a bad tool. It isn't.
+I'm not going to pretend this is a bad tool. It isn't, and they've shipped genuinely smart workflow touches.
 
-The scheduling problem is real, and StoryVoice solves it cleanly. Getting a busy customer to commit to a booked call is often the hardest part of the whole job. StoryVoice sidesteps it: you send a link, your customer talks to a voice AI whenever they've got five minutes, no calendar tetris.
+It solves the scheduling problem cleanly. You send a link, your customer talks to a voice AI whenever they've got five spare minutes, and nobody plays calendar tennis.
 
-It's fast and it's cheap. A free trial where you interview yourself, then $39 a story (less in packs) or $249 a month for 50 on their own [pricing page](https://storyvoice.io/pricing), so you land under $3,000 a year even on their highest tier. If you're building volume from a standing start, that maths works.
+It also produces more than a single bare draft now. Paid plans give you 4 text assets from that voice call (a written case study draft, a LinkedIn/X post, a pull quote, and a sales email), alongside metric tracing, one-link customer approval, and manual CMS export so you can paste the finished copy onto your own site.
 
-And the drafts aren't garbage. It pulls quotes, grabs the metrics your customer mentions, and structures the thing. As a first draft to edit, it saves you the blank page.
+And the price is tiny: a free self-interview trial, then $39 for one story ($99 for 3, $149 for 5) or $249/month for 50 on the Agency plan, with a 14-day refund. If you need cheap written volume fast and you're happy to polish and publish drafts yourself, the maths works. Go and use it.
 
-So if you're that buyer — cheap volume you'll finish yourself — honestly, go and use it. The rest of this post is for the team that needs something StoryVoice structurally can't give them: a real, verifiable customer on camera and in print.
+The rest of this page is for teams that need what StoryVoice structurally can't offer: verifiable human proof on camera, reusable recordings, and pages built to rank on day one.
 
-## Where we win: the interview is real, and it's done for you
+## Where we win: real audio and video, human curiosity, and proof that actually ranks
 
-Here's the thing an AI voice interview can't do, and it's the whole ballgame.
+Put a StoryVoice output in front of a serious B2B buying committee and three cracks show straight away.
 
-It can't be there. It can't read that your customer just lit up talking about the thing that actually changed for them, and lean in, and say "wait, go back to that, tell me more." It can't hear the offhand line at minute nineteen that turns out to be the best quote in the whole piece. A five-minute scripted exchange with a bot gets you the surface. The good stuff lives underneath, and you get it by being a human who's genuinely curious in the room.
+First, there's zero video, and the audio disappears. StoryVoice's own FAQ confirms that customer audio is transcribed in real time and deleted straight away (never stored). You get no video clip, no audio bite, and no raw recording proving a human actually said those words. When buyers assume clean text might be AI-generated, a named customer looking into a camera in their own voice is the hardest proof asset to fake. StoryVoice can't give you one.
 
-That's the difference between a draft and a story a buying committee can check.
+Second, a five-minute bot can't read the room. A voice prompt won't notice that your customer just lit up on a throwaway remark at minute nineteen, interrupt gently, and dig until the CFO-grade ROI number comes out. Five minutes with a bot gets you the polite surface layer. Twenty-five minutes with a human interviewer who has spent 9+ years in B2B SaaS gets you the story that actually closes deals.
 
-And then there's the format gap. StoryVoice gives you words. That's it. No video. Video is the one proof asset that's hardest to fake. For **$4,500**, one 20 to 30 minute recorded conversation with your happiest customer becomes 7 finished assets — written case study, 2–3 minute video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; email summary, and launch guide — delivered within **28 days** of the interview. You make one warm intro. Jessie handles the ask and approvals, Jon runs the interview, and the relationship stays yours the whole way through.
+Third, StoryVoice's hosted links are noindexed. Their hosted pages explicitly tell search engines to skip them. Unless someone on your team manually exports the text, formats it, adds schema, and publishes it inside your CMS, those pages earn zero Google traffic and zero AI-search citations.
 
-With StoryVoice, you send a link and then you're the editor. With us, you make an intro and then you're done.
+With Best Case Studio, you make one warm intro. Jessie handles outreach, scheduling, and written customer sign-off. I run the recorded Riverside interview personally. Within 28 days, you receive 7 finished assets for **$4,500** ($12,000 for a 3-Story Pack valid 12 months; $2,500 written-only): a human-written case study structured for Google and AI citations, a 2 to 3 minute hero video, a 30 to 60 second homepage/email cut, social video clips, a LinkedIn carousel, a sales pull-quote and email summary, and a launch guide.
 
 ## "But we're a fraction of the price and you get it in a day"
 
-That's the pitch, and I'll concede it without a fight. StoryVoice is cheaper than us. StoryVoice is faster than us. If price and speed are the only two axes you care about, they win. Genuinely.
+That's the pitch, and I'll concede it without a fight. StoryVoice is cheaper than us and faster than us. If price and speed are the only two axes you care about, they win.
 
-But price and speed aren't why you're reading a page about case studies. You're reading it because you need proof that works when someone on a buying committee asks "why them?" And if you've been burned before, the thing that burned you was probably cheap-and-fast in the first place.
+Price and speed aren't why a buying committee asks *"why them?"* Buyers are flooded with AI-assisted marketing right now, and their trust bar has moved. In 6sense's November 2026 Buyer Experience Report (n=4,611), 81% of B2B buyers used LLMs during evaluation (down from 94% in 2025; Forrester's January 2026 Buyers' Journey Survey is the current 94% figure across the wider buying journey). Meanwhile, APQC and GTLI's February 2026 survey of 1,000 CxOs found 69% say AI negatively affects their willingness to engage with thought leadership, and [Digital Applied's Google ranking study](https://www.digitalapplied.com/blog/ai-generated-vs-human-content-16-month-google-ranking-study) found pure AI content ranks roughly 23% lower on average, wider still on competitive queries.
 
-The buyer has changed, too. 94% of B2B buyers now use LLMs somewhere in their buying process ([6sense's number](https://6sense.com/science-of-b2b/buyer-experience-report-2025/)), and the same buyers who use AI constantly are the quickest to spot it and trust it least when it's supposed to be a real human vouching for you. There's a [study from Digital Applied](https://www.digitalapplied.com/blog/ai-generated-vs-human-content-16-month-google-ranking-study) showing pure AI content ranks around 23% lower on average in Google, wider still on competitive queries.
-
-A case study has one job: survive scrutiny. AI output invites scrutiny. A real recorded human ends it.
+A case study has one job: survive scrutiny. Deleted audio and AI-spun text invite doubt. A real named customer on camera ends it.
 
 ## Choose StoryVoice if
 
-Your goal is volume and your budget is small. If you need ten-plus written studies this year, you're fine editing drafts yourself, and written-only covers your need, it's a smart, efficient way to build a library from nothing. That's a real use case and it's not ours.
+Your goal is volume and your budget is small. If you need ten-plus written studies this year, you're fine editing drafts and exporting them into your CMS yourself, and written-only covers your need, it's a smart, efficient way to build a library from nothing. That's a real use case and it's not ours.
 
 ## Choose Best Case Studio if
 
@@ -86,6 +84,6 @@ You want fewer, better, and real. You want the ask handled, not just the writing
 
 ## See the difference for yourself
 
-The fastest way to settle this is to see the difference rather than take my word for it. Watch [a finished example](/examples/saasydb-leadforce-solutions/) — the real customer, the video, the written piece, and social assets, all from one interview.
+The fastest way to settle this is to see the difference instead of taking my word for it. Watch [a finished example](/examples/saasydb-leadforce-solutions/): the real customer, the video, the written piece, and social assets, all from one interview.
 
 If it's the produced one, [see what it costs](/pricing/) or [book a call](/contact/). If you're honestly better off building cheap volume for now, I'll tell you that too.

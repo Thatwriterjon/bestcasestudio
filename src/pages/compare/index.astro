@@ -6,42 +6,63 @@ import { pricingConfig } from '../../data/pricing.config';
 const { written, video, pack } = pricingConfig;
 
 /* Deep-dive cards + matrix rows. Facts here mirror the fact-checked figures used on the
-   individual comparison pages — keep them in sync if a competitor's pricing changes. */
+   individual comparison pages; keep them in sync if a competitor's pricing changes. */
 const comparisons = [
   {
     slug: 'best-case-studio-vs-testimonial-hero',
     name: 'Testimonial Hero',
     wedge: 'Accessible',
     blurb:
-      'The category leader for on-site film crews and enterprise advocacy. We win on single-story price ($4,500 vs $5,750 remote), 7 assets instead of 3, faster delivery (28 days vs ~45), and no credit tiers.',
+      'The category leader for on-site film crews and enterprise advocacy. We win on single-story remote price ($4,500 vs $5,750), written-only ($2,500 vs $2,530-$3,450), 7 assets instead of 3, faster delivery (28 days vs ~30-45), and no auto-renewing credit tiers.',
+  },
+  {
+    slug: 'best-case-studio-vs-caseleap',
+    name: 'CaseLeap',
+    wedge: 'Accessible',
+    blurb:
+      'Backed by Levitate Media for on-site shoots ($8.5k-$20k) and animation. On remote multi-format B2B case studies, their matched scope hits $8,449 ($4,449 Create + $2,500 written + $1,500 cuts) vs our $4,500 all-in.',
+  },
+  {
+    slug: 'best-case-studio-vs-saaspirin',
+    name: 'SaaSpirin',
+    wedge: 'Complete',
+    blurb:
+      'Lower starting sticker price ($2,750 base / $3,450 matched excl. VAT) and an anonymous/NDA option. We win on founder-led SaaS interview depth, explicit SEO/AI-citation structure, 28-day turnaround, and 12-month pack flexibility with zero 3-month expiry or quarterly rollover caps.',
+  },
+  {
+    slug: 'best-case-studio-vs-vocal-video',
+    name: 'Vocal Video & async tools',
+    wedge: 'Human depth',
+    blurb:
+      'Self-serve async capture tools (Vocal Video $1,788/yr Pro, Testimonial.to, Senja, Boast) suit Walls of Love, though senior VPs rarely film themselves alone. We run a live 25-minute founder-led interview and deliver 7 native assets in 28 days.',
   },
   {
     slug: 'best-case-studio-vs-uplift-content',
     name: 'Uplift Content',
     wedge: 'Complete',
     blurb:
-      'Excellent SaaS case-study writers. We add video, short cuts, social clips, and a LinkedIn carousel from the same conversation, for SaaS or services.',
+      'Strong SaaS case-study writers (acquired by Klimt & Design in March 2025). Add their published video ($2,500-$3,500) and onboarding ($250-$500) and a matched kit reaches ~$5,500+ vs our $4,500 all-in with $0 onboarding and 50/50 split.',
   },
   {
     slug: 'best-case-studio-vs-storyvoice',
     name: 'StoryVoice',
     wedge: 'Real',
     blurb:
-      'An AI voice interview that drafts a written case study you finish yourself. We send a real human and produce video and social assets too.',
+      'A $39/story AI voice interview with 1-link approval and 4 text assets, but zero video, no stored audio, and noindex hosted pages. We run a real 25-minute human interview and deliver 7 finished assets.',
   },
   {
     slug: 'best-case-studio-vs-content-agencies',
     name: 'Content & SEO agencies',
     wedge: 'Focused',
     blurb:
-      'Case studies as one line on a broad retainer. Proof is the only thing we do, productised and fixed-price.',
+      'Case studies as one line inside $7,500-$15,000+/mo retainers (Ten Speed, Siege Media, Grow & Convert, Animalz). Proof is the only thing we do, productised and fixed-price.',
   },
   {
     slug: 'best-case-studio-vs-freelancers-and-chatgpt',
     name: 'Freelancers & ChatGPT',
     wedge: 'Real',
     blurb:
-      'The cheap DIY floor. We are the real, produced, done-for-you version, built to survive a sceptical buyer.',
+      'Senior B2B freelancers run $1,200-$4,000+ written-only with chasing still on your desk; AI drafts invite buyer scrutiny. We handle the warm intro to 7 finished assets in 28 days.',
   },
 ];
 
@@ -49,7 +70,7 @@ const matrix = [
   {
     name: 'Best Case Studio',
     us: true,
-    get: '7 assets from one interview: written, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote, launch guide',
+    get: '7 assets from one 25-min interview: written SEO/AI-citation story, 2-3 min video, 30-60s cut, social clips, LinkedIn carousel, sales pull-quote/email summary, launch guide',
     price: `${video.price} single · ${pack.price} 3-Story Pack (12 mos) · ${written.price} written-only`,
     time: 'Within 28 days',
     who: 'B2B, mostly software, deals with a buying committee',
@@ -57,65 +78,89 @@ const matrix = [
   {
     name: 'Testimonial Hero',
     href: '/compare/best-case-studio-vs-testimonial-hero/',
-    get: 'Remote "Test Drive" (3 assets: hero video, cutdown, AEO case study) or on-site film crew',
-    price: '$5,750 single remote · $12,190 on-site ($11,289 at Start); Storysnap credits $8,520–$120,400/yr',
-    time: '~45 days end-to-end',
-    who: 'Funded marketing teams & enterprise advocacy programs',
+    get: 'Remote "Test Drive" (3 assets: hero video, cutdown, AEO case study), on-site film crew, or standalone written',
+    price: '$5,750 remote · $12,190 on-site · written $2,530-$3,450 · Storysnap $8,520-$120,400/yr',
+    time: '~30-45 days (~45 days end-to-end)',
+    who: 'Funded marketing teams & enterprise advocacy programmes',
+  },
+  {
+    name: 'CaseLeap',
+    href: '/compare/best-case-studio-vs-caseleap/',
+    get: 'Remote, on-site, or animated video; written study (+$2,500) and cuts (+$750 each) as add-ons',
+    price: '$3,449 Core (self-service) · $4,449 Create · $5,949 Captivate · $8,449+ matched · $8.5k-$20k on-site',
+    time: '4-8 weeks avg (3-4 wks remote)',
+    who: 'Teams wanting animated stories or on-site film shoots',
+  },
+  {
+    name: 'SaaSpirin',
+    href: '/compare/best-case-studio-vs-saaspirin/',
+    get: 'Remote video + written kit (shorts, PDF, quote cards, slide as add-ons); offers anonymous/NDA option',
+    price: '$2,750 base / $3,450 matched excl. VAT · yearly packs $1,104-$2,646/mo',
+    time: '3-5 week SLA (May 2026 Client SLA)',
+    who: 'SaaS teams needing anonymous stories or lower single-kit cost',
+  },
+  {
+    name: 'Vocal Video & async tools',
+    href: '/compare/best-case-studio-vs-vocal-video/',
+    get: 'Self-serve webcam clips & Wall of Love widgets (Vocal Video, Testimonial.to, Senja, Boast); video-only or basic AI summaries',
+    price: '$25-$249/mo ($600-$1,788/yr usable B2B tiers)',
+    time: 'Days, if customers record (you chase & edit)',
+    who: 'PLG / SMB teams wanting high-volume Wall of Love clips',
   },
   {
     name: 'Uplift Content',
     href: '/compare/best-case-studio-vs-uplift-content/',
-    get: 'Written case studies (video as an add-on)',
-    price: 'From $750/study; quote after a call',
+    get: 'Written case studies base; video ($2,500-$3,500), PDF design ($450-$1,000), audio ($1,450) as add-ons',
+    price: 'From $750 written + often $250-$500 onboarding (~$5,500+ matched with video)',
     time: 'Weeks; prefers ongoing',
-    who: 'SaaS marketing teams',
+    who: 'SaaS marketing teams wanting an ongoing writing partner',
   },
   {
     name: 'StoryVoice',
     href: '/compare/best-case-studio-vs-storyvoice/',
-    get: 'AI-drafted written case study only',
-    price: 'From $39 a story; $249/mo for 50',
-    time: 'Minutes',
-    who: 'DIY / volume',
+    get: '5-min AI voice draft + 4 text assets, 1-link approval, metric tracing (zero video, noindex pages)',
+    price: '$39/story · $99 3-pack · $149 5-pack · $249/mo Agency',
+    time: 'Minutes / days (plus your edit & CMS work)',
+    who: 'DIY / low-budget written volume',
   },
   {
     name: 'Content & SEO agencies',
     href: '/compare/best-case-studio-vs-content-agencies/',
-    get: 'Case study = one line on a broad content menu',
-    price: 'Bundled into a retainer; not published per case study',
-    time: 'Weeks, retainer-paced',
-    who: 'CMOs / content teams',
+    get: 'Case study as one line on a broad content menu',
+    price: '$7,500-$15,000+/mo retainers ($6k-$15k+ effective per study)',
+    time: '4-8 weeks, retainer-paced',
+    who: 'CMOs / teams already running a broad content programme',
   },
   {
     name: 'Freelancer / ChatGPT',
     href: '/compare/best-case-studio-vs-freelancers-and-chatgpt/',
-    get: 'One written case study, variable quality',
-    price: '$0–$1,500',
-    time: 'Days',
-    who: 'Bootstrapped / DIY',
+    get: 'One written case study, variable quality; you handle outreach & approvals',
+    price: '$0 (DIY/AI) · $1,200-$4,000+ (senior B2B freelancer)',
+    time: '1-4 weeks (after you line up the call)',
+    who: 'Teams with the interview already done, or DIY drafting',
   },
 ];
 
 const wedges = [
   {
     word: 'Real',
-    against: 'vs AI tools & DIY',
-    line: 'StoryVoice, ChatGPT, Fiverr. A real recorded human interview, fully produced, beats a machine-spun draft you finish yourself.',
+    against: 'vs AI tools, async widgets & DIY',
+    line: 'StoryVoice, Vocal Video, ChatGPT, freelancers. A live 25-minute human interview, fully produced, beats a bot draft with deleted audio or an unguided webcam clip.',
   },
   {
     word: 'Complete',
-    against: 'vs written specialists',
-    line: 'Uplift, Concurate, Ace. Seven multi-format assets from one interview, not a single written asset or a subscription.',
+    against: 'vs written specialists & leaner kits',
+    line: 'Uplift, SaaSpirin, Ace, Concurate. Seven multi-format assets (including explicit SEO/AI-citation structure) from one interview, with $0 onboarding and flexible 12-month pack terms.',
   },
   {
     word: 'Accessible',
-    against: 'vs premium video',
-    line: 'Testimonial Hero. $1,250 cheaper per single remote story ($4,500 vs $5,750), 7 assets instead of 3, delivered in 28 days instead of ~45, with no credit tiers.',
+    against: 'vs premium video houses',
+    line: 'Testimonial Hero, CaseLeap. $1,250 cheaper than Testimonial Hero remote ($4,500 vs $5,750) and $3,949 cheaper than CaseLeap matched ($4,500 vs $8,449), delivered within 28 days.',
   },
   {
     word: 'Focused',
     against: 'vs content & SEO agencies',
-    line: 'Animalz, Brafton, Siege and co. Proof is the only thing we do, not line seven on a retainer.',
+    line: 'Ten Speed, Siege Media, Grow & Convert, Animalz. Proof is the only thing we do, at a fixed price instead of a $7,500-$15,000+/mo retainer.',
   },
 ];
 
@@ -132,7 +177,7 @@ const itemListSchema = {
 
 <Base
   title="Compare B2B Case Study Agencies | Best Case Studio"
-  description="Head-to-head B2B case study comparisons: Testimonial Hero, Uplift Content, StoryVoice, content agencies, and DIY — with verified 2027 pricing."
+  description="Eight head-to-head B2B case study comparisons: Testimonial Hero, CaseLeap, SaaSpirin, Vocal Video & async tools, Uplift Content, StoryVoice, content agencies, and DIY with verified 2027 pricing."
   schema={[itemListSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -144,7 +189,7 @@ const itemListSchema = {
       <p class="eyebrow mono">Compare</p>
       <h1>How Best Case Studio compares</h1>
       <p class="lede">
-        Five honest head-to-heads. Where each alternative is genuinely good, where it makes you
+        Eight honest head-to-heads. Where each alternative is genuinely good, where it makes you
         trade something, and which job Best Case Studio is actually built for.
       </p>
       <MobileCta />
@@ -161,11 +206,11 @@ const itemListSchema = {
         actually sat down with your customer.
       </p>
       <p>
-        We do done-for-you B2B case studies: when a prospect asks "why them?", you get an answer.
-        You tell us which customer, <a href="/pricing/">we handle the rest</a> — {video.price} for a
-        complete video, written, and social case study (7 assets from one interview), or {pack.price}
-        for a 3-Story Pack valid for 12 months, delivered within 28 days of the interview. Written-only
-        option available for {written.price}.
+        Make one warm intro and we turn a 25-minute interview into a video and written case study,
+        plus social clips, in 28 days. <a href="/pricing/">Transparent fixed pricing</a>: {video.price}
+        for a complete video, written, and social case study (7 assets, 50% upfront and 50% on first
+        draft), {pack.price} for a 3-Story Pack valid for 12 months (no monthly retainer), or
+        {written.price} for a written-only option.
       </p>
       <p class="hub-note">
         Want the neutral rundown of the whole market, us included as one option among many? That
@@ -212,7 +257,7 @@ const itemListSchema = {
       </div>
       <p class="matrix-hint mono" aria-hidden="true">Swipe to see all columns →</p>
       <p class="matrix-foot mono">
-        Competitor pricing links to their own public pricing pages. Last checked: 20 December 2026.
+        Competitor pricing verified against each vendor's public site. Last checked: 23 December 2026.
         Tap any name for the full breakdown.
       </p>
     </div>

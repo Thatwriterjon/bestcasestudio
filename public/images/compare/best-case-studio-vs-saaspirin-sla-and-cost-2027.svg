@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">Price vs. contract flexibility (verified Dec 2026)</title>
+  <desc id="sp-desc">Two-panel comparison showing SaaSpirin single-story pricing ($2,750 to $3,450 excl. VAT) and May 2026 SLA expiry rules versus Best Case Studio ($4,500 all-in with 12-month pack validity).</desc>
+  <style>
+    .serif { font-family: 'Newsreader Variable', Newsreader, Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Frame -->
+  <rect x="0" y="0" width="1200" height="620" rx="16" fill="#fbf9f3" stroke="#e3dccb" stroke-width="2" />
+
+  <!-- Header -->
+  <text x="56" y="54" class="mono" font-size="13" font-weight="500" letter-spacing="2" fill="#b0492e">BEST CASE STUDIO VS SAASPIRIN · VERIFIED DEC 2026</text>
+  <text x="56" y="96" class="serif" font-size="34" font-weight="500" fill="#1c1b18">Price vs. contract flexibility</text>
+
+  <!-- Left Panel: Single-story pricing -->
+  <rect x="56" y="130" width="526" height="414" rx="12" fill="#f4f1e8" stroke="#e3dccb" stroke-width="1.5" />
+  <text x="84" y="168" class="mono" font-size="12" font-weight="500" letter-spacing="1.5" fill="#686153">1. SINGLE-STORY PRICING (USD)</text>
+
+  <!-- Bar 1: SaaSpirin Base ($2,750) -> scale 4500 = 400px -> 2750 = 244px -->
+  <g transform="translate(84, 200)">
+    <text x="0" y="16" class="serif" font-size="18" font-weight="600" fill="#1c1b18">SaaSpirin Base</text>
+    <text x="468" y="16" class="mono" font-size="14" font-weight="500" fill="#1c1b18" text-anchor="end">$2,750 excl. VAT</text>
+    <rect x="0" y="28" width="468" height="36" rx="6" fill="#e9e3d5" />
+    <rect x="0" y="28" width="286" height="36" rx="6" fill="#5b574e" />
+    <text x="0" y="84" class="mono" font-size="11" fill="#5b574e">Written + edited remote video only</text>
+  </g>
+
+  <!-- Bar 2: SaaSpirin + 4 add-ons ($3,450) -> 359px -->
+  <g transform="translate(84, 314)">
+    <text x="0" y="16" class="serif" font-size="18" font-weight="600" fill="#1c1b18">SaaSpirin + 4 add-ons</text>
+    <text x="468" y="16" class="mono" font-size="14" font-weight="500" fill="#1c1b18" text-anchor="end">$3,450 excl. VAT</text>
+    <rect x="0" y="28" width="468" height="36" rx="6" fill="#e9e3d5" />
+    <rect x="0" y="28" width="286" height="36" rx="6" fill="#1c1b18" />
+    <rect x="280" y="28" width="79" height="36" rx="6" fill="#b0492e" />
+    <text x="0" y="84" class="mono" font-size="11" fill="#5b574e">+$700 (3 clips, PDF, quote cards, slide); no carousel/JSON-LD</text>
+  </g>
+
+  <!-- Bar 3: Best Case Studio All-In ($4,500) -> 468px -->
+  <g transform="translate(84, 428)">
+    <text x="0" y="16" class="serif" font-size="18" font-weight="600" fill="#1c1b18">Best Case Studio All-In</text>
+    <text x="468" y="16" class="mono" font-size="14" font-weight="600" fill="#1c1b18" text-anchor="end">$4,500 all-in</text>
+    <rect x="0" y="28" width="468" height="36" rx="6" fill="#ff7ae7" stroke="#1c1b18" stroke-width="1.5" />
+    <text x="14" y="51" class="mono" font-size="11.5" font-weight="500" fill="#1c1b18">7 ASSETS · FOUNDER INTERVIEW · 50/50 SPLIT</text>
+    <text x="0" y="84" class="mono" font-size="11" fill="#5b574e">Includes LinkedIn carousel, sales copy &amp; AI-citation structure</text>
+  </g>
+
+  <!-- Right Panel: SLA & Contract Terms -->
+  <rect x="614" y="130" width="530" height="414" rx="12" fill="#f4f1e8" stroke="#e3dccb" stroke-width="1.5" />
+  <text x="642" y="168" class="mono" font-size="12" font-weight="500" letter-spacing="1.5" fill="#686153">2. SLA &amp; EXPIRY TERMS (MAY 2026 CLIENT SLA)</text>
+
+  <!-- SaaSpirin SLA Box -->
+  <rect x="642" y="188" width="474" height="162" rx="10" fill="#fbf9f3" stroke="#d8cfc0" stroke-width="1.5" />
+  <text x="664" y="218" class="serif" font-size="20" font-weight="600" fill="#1c1b18">SaaSpirin</text>
+  <rect x="938" y="200" width="158" height="24" rx="12" fill="#efe5d8" />
+  <text x="1017" y="216" class="mono" font-size="10.5" fill="#b0492e" text-anchor="middle">STRICT EXPIRY CLIFFS</text>
+  <g class="serif" font-size="16" fill="#4a4436">
+    <text x="664" y="250">• Single kits expire if unscheduled within 3 months</text>
+    <text x="664" y="278">• Annual packs cap rollover at max 1 slot/quarter</text>
+    <text x="664" y="306">• 60 days' written cancellation notice on annual packs</text>
+    <text x="664" y="334">• Client SLA §6 turnaround: 3-5 weeks from interview</text>
+  </g>
+
+  <!-- Best Case Studio Terms Box -->
+  <rect x="642" y="366" width="474" height="156" rx="10" fill="#ffe56e" stroke="#1c1b18" stroke-width="1.5" />
+  <text x="664" y="396" class="serif" font-size="20" font-weight="600" fill="#1c1b18">Best Case Studio</text>
+  <rect x="938" y="378" width="158" height="24" rx="12" fill="#1c1b18" />
+  <text x="1017" y="394" class="mono" font-size="10.5" fill="#fbf9f3" text-anchor="middle">ZERO EXPIRY CLIFFS</text>
+  <g class="serif" font-size="16" fill="#1c1b18">
+    <text x="664" y="428">• Full 12-month validity on $12,000 3-Story Pack</text>
+    <text x="664" y="456">• No monthly retainer &amp; no quarterly rollover caps</text>
+    <text x="664" y="484">• 50/50 payment milestones on single stories</text>
+    <text x="664" y="510">• Delivery within 28 days of the recorded interview</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="56" y="588" class="mono" font-size="11.5" fill="#686153">Source: SaaSpirin public pricing widget &amp; May 2026 Client SLA; Best Case Studio published 2027 terms. Verified 23 Dec 2026.</text>
+</svg>

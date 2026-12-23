@@ -63,8 +63,8 @@ export const pricingConfig = {
     paymentTerms: '100% upfront ($12,000), which unlocks the $1,500 savings.',
     features: [
       'Three complete video case studies (all 7 deliverables per story)',
-      '$4,000 per story — save $1,500 vs. buying individually',
-      'Valid for 12 months — deploy at your own pace',
+      '$4,000 per story (save $1,500 vs. buying individually)',
+      'Valid for 12 months: deploy at your own pace',
       'Use all three for a launch, or spread them one per quarter',
       'No monthly retainer, no wasted slots',
     ],
@@ -76,7 +76,7 @@ export const pricingConfig = {
     price: '$2,500',
     priceNumeric: 2500,
     whatYouGet:
-      'One done-for-you written story (structured for Google search and AI citations), from the ask to your approval',
+      'One done-for-you written story (structured for Google search and AI citations), handled from your warm intro to written customer sign-off',
     features: [
       'One done-for-you written case study (structured for Google search and AI citations)',
       'From the ask to your approval',

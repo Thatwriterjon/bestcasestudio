@@ -1,50 +1,50 @@
 ---
 title: "Best Case Studio vs Content Agencies"
-description: "Compare agency retainers against Best Case Studio's fixed $4,500 done-for-you video + written case studies delivered in 28 days."
+description: "Compare $7,500-$15,000+/month content agency retainers against Best Case Studio's fixed $4,500 done-for-you video, written & social case studies in 28 days."
 date: 2026-07-17
-updated: 2026-12-20
+updated: 2026-12-23
 author: Jon McGreevy
 comparison:
   competitor: Content & SEO agencies
   us: "$4,500 video + written + social · $12,000 3-Story Pack · within 28 days"
-  them: "Inside a retainer · one line on the menu"
+  them: "$7,500-$15,000+/mo retainers · one line on the menu"
   wedge: Focused
 faq:
   - q: Is a content agency or Best Case Studio better for case studies?
-    a: Pick a full-service content agency (Animalz, Brafton, Siege Media, The Blogsmith) if you already run an ongoing content and SEO programme and want case studies folded into it. Pick Best Case Studio if you want one thing done brilliantly — 7 video, written, and social proof assets from one interview for $4,500 ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only), delivered within 28 days of the interview, with no retainer.
+    a: "Pick a full-service content agency (Animalz, Brafton, Grow & Convert, Siege Media, Ten Speed, The Blogsmith) if you already run an ongoing content and SEO programme and want case studies folded into it. Pick Best Case Studio if you want proof done brilliantly without a retainer: 7 video, written, and social assets from one interview for $4,500 ($12,000 for a 3-Story Pack valid 12 months, or $2,500 written-only), delivered within 28 days."
   - q: How much does a case study cost at a content agency?
-    a: Most broad content and SEO agencies don't publish a flat rate for a single case study. It's bundled into a bespoke monthly retainer, so the effective cost per case study often lands between $6,000 and $15,000+ depending on what else shares the budget.
+    a: "Most broad content and SEO agencies don't sell single case studies a la carte. Instead, case studies sit inside monthly retainers starting at $7,500+/month at Ten Speed (typically $10,000 to $25,000/month), $8,000+/month at Siege Media, $10,000/month at Grow & Convert, and $15,000/month for campaigns at Animalz, so the effective cost per case study often comes to $6,000 to $15,000+ depending on what else shares the budget."
   - q: Do content agencies include video with a case study?
-    a: Some do, some don't, and it's almost always scoped and priced as a separate line item on top of the written piece. Best Case Studio's $4,500 flagship offer includes a 2–3 minute customer video, 30–60s homepage/email cut, social clips, LinkedIn carousel, sales pull-quote/email summary, launch guide, and the written case study — all from one interview.
+    a: "Usually not as standard, and when offered it's almost always scoped and priced as a separate line item on top of the written piece. Best Case Studio's $4,500 flagship offer includes a 2 to 3 minute customer video, 30 to 60 second homepage/email cut, social clips, LinkedIn carousel, sales pull-quote/email summary, launch guide, and the written case study, all from one interview."
   - q: Are content agencies worth it for case studies?
-    a: They're worth it if case studies are one part of a wider content strategy you're already paying for, and you value having a single partner for blogs, SEO, white papers, and proof. If proof is the only job you need done, you're paying retainer prices for a service that sits well down the agency's menu.
+    a: "They're worth it if case studies are one small piece of a wider content and SEO strategy you're already funding and you prefer one vendor. If customer proof is the main job you need done, paying $7,500 to $15,000+ a month for a retainer where case studies sit below blog posts rarely makes commercial sense."
 ---
 
 **Content agencies are best for a company that wants case studies folded into a wider content and SEO programme. Best Case Studio is best for a founder who wants one thing, proof, done brilliantly and nothing else.**
 
-If you already run an ongoing content and SEO programme and you want case studies quietly folded into it, a broad agency is a sensible call. [Animalz](https://www.animalz.co/), [Brafton](https://www.brafton.com/), [Siege Media](https://www.siegemedia.com/) and [The Blogsmith](https://www.theblogsmith.com/) are genuinely good at content. But if the one job you actually need done is an answer to "why them?", and you want it done brilliantly rather than adequately, that's a different shopping trip. What sets Best Case Studio apart here is **focus**. Case studies are all we do. At an agency, your case study is one line on a very long menu.
+If you already run an ongoing content and SEO programme and you want case studies quietly folded into it, a broad agency is a sensible call. [Animalz](https://www.animalz.co/), [Brafton](https://www.brafton.com/), [Grow &amp; Convert](https://www.growandconvert.com/), [Siege Media](https://www.siegemedia.com/), [Ten Speed](https://www.tenspeed.io/), and [The Blogsmith](https://www.theblogsmith.com/) are genuinely good at content. If the one job you actually need done is an answer to "why them?", and you want it done brilliantly instead of adequately, that's a different shopping trip. What sets Best Case Studio apart here is **focus**. Case studies are all we do. At an agency, your case study is one line on a very long menu.
 
-I run [Best Case Studio](/), so you should know where my bias sits before you read another word. Everything I say about the agencies below comes from their own websites. Agency pricing for a single case study isn't published anywhere I could verify, so I've flagged that honestly rather than guess.
+I run [Best Case Studio](/), so you should know where my bias sits before you read another word. Everything I say about the agencies below comes from their own sites and verified December 2026 disclosures. Broad content agencies rarely publish a standalone price for a single case study because they sell monthly retainers: verified monthly floors are $7,500+/month at Ten Speed (typically $10,000 to $25,000/month), $8,000+/month at Siege Media, $10,000/month at Grow &amp; Convert, and $15,000/month for campaigns at Animalz (with Brafton pricing around $1/word inside broader retainers).
 
 ## Best Case Studio vs a content agency
 
-*Last checked: 20 December 2026.*
+*Last checked: December 2026.*
 
-| | Best Case Studio | Broad content / SEO agency |
+|  | Best Case Studio | Broad content / SEO agency |
 | --- | --- | --- |
-| **What you get** | 7 assets: written case study, 2–3 min video, 30–60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | A written case study (video usually a separate line item) |
-| **Who does the work** | Jessie gets the customer's yes and handles approvals; Jon runs every interview personally | Whichever writer on the team has capacity that week |
-| **How much work for your team** | One warm intro, one review round — zero chasing | One intro, plus ongoing retainer management |
-| **Format** | Video + written + social flagship ($2,500 written-only option) | Written-led; video and social usually separate |
-| **Price** | **$4,500** single · **$12,000** 3-Story Pack (12 mos) · $2,500 written-only | Bundled into a retainer; not published per case study |
-| **Turnaround** | Within 28 days of the interview | Weeks, queued inside a monthly content calendar |
-| **Best for** | A team that wants proof handled, and nothing else | A company running a broad content operation |
+| **What you get** | 7 assets: written case study (SEO + AI-citation), 2-3 min video, 30-60s cut, social clips, LinkedIn carousel, sales pull-quote &amp; launch guide | A written case study bundled into a monthly blog/SEO calendar (video usually scoped separately) |
+| **Who does the work** | Jessie handles outreach, scheduling &amp; approvals; Jon runs every interview personally | Whichever writer on the team has capacity that week |
+| **How much work for your team** | One warm intro, one review round, zero chasing | One intro, plus ongoing retainer management &amp; SME access |
+| **Format** | Video + written + social flagship ($2,500 written-only option) | Written-led; video &amp; social usually separate line items |
+| **Price** | $4,500 single (50/50 split) · $12,000 3-Story Pack (12 mos) · $2,500 written-only | Monthly retainers: Ten Speed $7.5k+/mo (typ. $10k-$25k), Siege $8k+/mo, G&amp;C $10k/mo, Animalz $15k/mo campaigns |
+| **Turnaround** | Within 28 days of the interview | 4-8 weeks, queued inside a monthly content calendar |
+| **Best for** | A team that wants proof handled properly, and nothing else | A company already running a large monthly SEO &amp; content engine |
 
 ## What a content agency is actually good at
 
 Let me concede the real stuff, because it matters.
 
-These agencies can write. Animalz built its name on premium B2B SaaS content and has worked with the likes of SupportLogic and Frontify. The Blogsmith does SEO-driven content with proper interviews and design, and has names like Klaviyo and Clearscope on its roster. Brafton and Siege Media run serious content operations with real distribution muscle behind them. This is not a "freelancer who googled a template" situation. The bench is deep and the craft is there.
+These agencies can write. Animalz built its name on premium B2B SaaS content and has worked with the likes of SupportLogic and Frontify. The Blogsmith does SEO-driven content with proper interviews and design, and has names like Klaviyo and Clearscope on its roster. Brafton, Siege Media, Ten Speed, and Grow &amp; Convert run serious content operations with real distribution muscle behind them. This is not a "freelancer who googled a template" situation. The bench is deep and the craft is there.
 
 The bigger point in their favour: if you're already running a content programme, folding case studies into it is properly convenient. One partner. One invoice. One team who already knows your product, your voice, and your buyer.
 
