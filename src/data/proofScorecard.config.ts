@@ -437,8 +437,9 @@ export const QUESTIONS: QuestionDef[] = [
     number: 12,
     pillar: 'craft',
     prompt:
-      "Quick Cmd+F test on your newest case study: does the customer's company name appear at least as many times as your own brand name?",
-    helper: 'We call this the Vendor Ego Ratio. Half of named SaaS stories talk about the vendor more than the customer.',
+      "In your newest case study, does the customer's company name appear at least as often as your own brand name?",
+    helper:
+      "We call this the Vendor Ego Ratio. Half of named SaaS stories talk about the vendor more than the customer. Don't have a story open? Click 'Not sure' and we'll check it for you.",
     maxPoints: 6,
     skipWhenZeroCaseStudies: true,
     options: [

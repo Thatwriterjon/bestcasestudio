@@ -146,6 +146,42 @@ const auditSchema = {
             <p id="res-tier-verdict" class="tier-verdict"></p>
           </section>
 
+          <!-- Lane 1: Low-commitment share / benchmark PDF capture -->
+          <section class="res-block lane-1-card no-print" aria-labelledby="lane1-heading">
+            <h3 id="lane1-heading" class="lane1-title">Sharing this with your CEO or team?</h3>
+            <p class="lane1-body">
+              Pop your work email in and I'll send you a clean copy of your scorecard plus the full 300-company stage benchmark PDF.
+            </p>
+            <form id="lane1-form" class="lane1-form" method="post" action="/api/audit-lead">
+              <div class="lane1-row">
+                <div class="form-field lane1-email-field">
+                  <label for="lane1-email">Work email</label>
+                  <input
+                    id="lane1-email"
+                    name="work_email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+                <button type="submit" id="lane1-submit-btn" class="lane1-submit-btn">
+                  <span id="lane1-submit-label">Email my scorecard + PDF</span>
+                </button>
+              </div>
+              <label class="lane1-checkbox">
+                <input id="lane1-optin" type="checkbox" />
+                <span>Also send me occasional updates from the 300-company study (roughly once a month, zero spam).</span>
+              </label>
+              <div id="lane1-hidden-fields"></div>
+              <p id="lane1-form-error" class="form-error" role="alert" hidden></p>
+              <p class="form-microcopy">One email with the PDF. No automated drip sequence, no cold calls.</p>
+            </form>
+            <div id="lane1-form-success" class="lane1-success" hidden>
+              <p id="lane1-form-success-msg"></p>
+            </div>
+          </section>
+
           <!-- Block B: Stage + All-300 Benchmark Comparison -->
           <section class="res-block block-b" aria-labelledby="res-bench-heading">
             <p class="mono block-kicker">Benchmark comparison</p>
@@ -226,6 +262,7 @@ const auditSchema = {
                 </button>
                 <a id="audit-secondary-link" class="secondary-link" href="/how-it-works/" hidden></a>
               </div>
+              <p class="form-microcopy">Checked by me (Jon), not an AI bot. No sales pitch attached.</p>
             </form>
 
             <div id="audit-form-success" class="form-success" hidden>
@@ -307,6 +344,15 @@ const auditSchema = {
   const btnEditAnswers = document.getElementById('btn-edit-answers') as HTMLButtonElement;
   const btnRestart = document.getElementById('btn-restart') as HTMLButtonElement;
   const copyStatus = document.getElementById('copy-status')!;
+
+  const lane1Form = document.getElementById('lane1-form') as HTMLFormElement;
+  const lane1HiddenWrap = document.getElementById('lane1-hidden-fields')!;
+  const lane1Optin = document.getElementById('lane1-optin') as HTMLInputElement;
+  const lane1Error = document.getElementById('lane1-form-error')!;
+  const lane1SubmitBtn = document.getElementById('lane1-submit-btn') as HTMLButtonElement;
+  const lane1SubmitLabel = document.getElementById('lane1-submit-label')!;
+  const lane1Success = document.getElementById('lane1-form-success')!;
+  const lane1SuccessMsg = document.getElementById('lane1-form-success-msg')!;
 
   const leadForm = document.getElementById('audit-lead-form') as HTMLFormElement;
   const hiddenFieldsWrap = document.getElementById('audit-hidden-fields')!;
@@ -647,8 +693,33 @@ const auditSchema = {
     legendEl.hidden = true;
   }
 
+  function populateLane1HiddenFields(result: ScorecardResult) {
+    const fields: Array<[string, string]> = [
+      ['capture_lane', 'benchmark_pdf_copy'],
+      ['stage', result.stage.id],
+      ['stage_label', result.stage.label],
+      ['team_size', result.teamSizeLabel ?? 'skipped'],
+      ['confirmed_score', String(result.confirmedScore)],
+      ['pending_points', String(result.pendingPoints)],
+      ['max_score', String(result.maxScore)],
+      ['confirmed_tier', result.confirmedTier.label],
+      ['library_score', String(result.pillarScores.library)],
+      ['conversion_score', String(result.pillarScores.conversion)],
+      ['craft_score', String(result.pillarScores.craft)],
+      ['aid_score', String(result.pillarScores.aid)],
+      ['video_score', String(result.pillarScores.video)],
+      ['results_url', window.location.href],
+      ['newsletter_opt_in', String(lane1Optin.checked)],
+    ];
+
+    lane1HiddenWrap.innerHTML = fields
+      .map(([k, v]) => `<input type="hidden" name="${escapeHtml(k)}" value="${escapeHtml(v)}" />`)
+      .join('');
+  }
+
   function populateHiddenFormFields(result: ScorecardResult) {
     const fields: Array<[string, string]> = [
+      ['capture_lane', 'manual_proof_audit'],
       ['stage', result.stage.id],
       ['stage_label', result.stage.label],
       ['team_size', result.teamSizeLabel ?? 'skipped'],
@@ -827,7 +898,15 @@ const auditSchema = {
       secondaryLink.hidden = true;
     }
 
-    // Reset form state for fresh results view
+    // Reset Lane 1 and Lane 2 forms independently for fresh results view
+    lane1Form.hidden = false;
+    lane1Success.hidden = true;
+    lane1Error.hidden = true;
+    lane1SubmitBtn.disabled = false;
+    lane1SubmitLabel.textContent = 'Email my scorecard + PDF';
+    lane1Optin.checked = false;
+    populateLane1HiddenFields(result);
+
     leadForm.hidden = false;
     formSuccess.hidden = true;
     formError.hidden = true;
@@ -890,7 +969,52 @@ const auditSchema = {
     scrollToScorecardTop();
   });
 
-  // Optional manual audit form submission
+  // Lane 1: Low-commitment scorecard copy + benchmark PDF submission
+  lane1Form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    lane1Error.hidden = true;
+
+    if (!lane1Form.reportValidity()) return;
+
+    const formData = new FormData(lane1Form);
+    const payload: Record<string, string> = {};
+    for (const [k, v] of formData.entries()) {
+      payload[k] = String(v);
+    }
+    payload.newsletter_opt_in = String(lane1Optin.checked);
+    payload.results_url = window.location.href;
+
+    const originalLabel = lane1SubmitLabel.textContent;
+    lane1SubmitBtn.disabled = true;
+    lane1SubmitLabel.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(lane1Form.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      lane1Form.hidden = true;
+      lane1Success.hidden = false;
+      lane1SuccessMsg.textContent = `Got it. I'll send your scorecard summary and the 300-company benchmark PDF to ${payload.work_email} shortly.`;
+    } catch {
+      lane1SubmitBtn.disabled = false;
+      lane1SubmitLabel.textContent = originalLabel;
+      lane1Error.hidden = false;
+      lane1Error.innerHTML =
+        'Something went wrong sending the form. You can email <a href="mailto:jon@bestcasestud.io?subject=B2B%20SaaS%20Proof%20Scorecard%20PDF">jon@bestcasestud.io</a> and I\'ll send your scorecard copy and benchmark PDF over.';
+    }
+  });
+
+  // Lane 2: Optional manual audit form submission
   leadForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     formError.hidden = true;
@@ -907,6 +1031,7 @@ const auditSchema = {
     for (const [k, v] of formData.entries()) {
       payload[k] = String(v);
     }
+    payload.results_url = window.location.href;
 
     const originalLabel = submitLabel.textContent;
     submitBtn.disabled = true;
@@ -1371,6 +1496,91 @@ const auditSchema = {
     line-height: 1.55;
     max-width: 64ch;
     color: var(--ink);
+  }
+
+  /* Lane 1: Understated scorecard copy + benchmark PDF capture */
+  .lane-1-card {
+    background: #ffffff;
+    border: 1px solid rgba(28, 27, 24, 0.16);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .lane1-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .lane1-body {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    max-width: 62ch;
+  }
+  .lane1-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .lane1-email-field {
+    flex: 1 1 auto;
+  }
+  .lane1-submit-btn {
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+    min-height: 48px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lane1-submit-btn:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .lane1-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .lane1-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .lane1-checkbox input[type='checkbox'] {
+    margin-top: 3px;
+    accent-color: var(--ink);
+    flex-shrink: 0;
+  }
+  .form-microcopy {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .lane1-success {
+    padding: 14px 18px;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .lane1-success p {
+    margin: 0;
   }
 
   /* Block B: Rebuilt 4-Tier Spectrum + Horizontal Comparison Bars */
@@ -1861,6 +2071,17 @@ const auditSchema = {
     .res-block {
       padding: 24px 20px;
     }
+    .lane-1-card {
+      padding: 20px;
+    }
+    .lane1-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .lane1-submit-btn {
+      width: 100%;
+      justify-content: center;
+    }
     .step-card :global(.options-grid.two-col),
     .step-card :global(.options-grid.pills-grid),
     .form-grid {
@@ -1887,7 +2108,9 @@ const auditSchema = {
     :global(footer),
     :global(.skip-link),
     .audit-hero,
-    .no-print {
+    .no-print,
+    .lane-1-card,
+    .block-e {
       display: none !important;
     }
 
