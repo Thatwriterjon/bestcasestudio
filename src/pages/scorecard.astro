@@ -1,0 +1,1991 @@
+---
+import Base from '../layouts/Base.astro';
+import { INTRO_COPY } from '../data/proofScorecard.config';
+
+const auditSchema = {
+  '@type': 'WebApplication',
+  '@id': 'https://bestcasestud.io/scorecard/#app',
+  name: 'B2B SaaS Proof Scorecard',
+  description:
+    'Interactive 100-point B2B SaaS customer proof scorecard benchmarked against 300 verified B2B SaaS companies and 472 customer case studies.',
+  url: 'https://bestcasestud.io/scorecard/',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  publisher: { '@id': 'https://bestcasestud.io/#org' },
+};
+---
+
+<Base
+  title="B2B SaaS Proof Scorecard | Best Case Studio"
+  description="Score your B2B SaaS customer proof out of 100 in 3 minutes. Benchmarked against 300 verified B2B SaaS websites and 472 customer case studies. No email gate."
+  schema={[auditSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Proof Scorecard', url: '/scorecard/' },
+  ]}
+>
+  <section class="audit-hero" id="audit-intro">
+    <div class="wrap-tight">
+      <div class="intro-inner">
+        <p class="eyebrow mono"><span class="pip" aria-hidden="true"></span>{INTRO_COPY.eyebrow}</p>
+        <h1>Score your B2B SaaS customer proof in <span class="yel">3 minutes</span></h1>
+        <div class="intro-copy">
+          {INTRO_COPY.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scorecard-shell" aria-label="Interactive Proof Scorecard">
+    <div class="wrap-tight">
+      <noscript>
+        <div class="noscript-box">
+          <h2>JavaScript is required to run the interactive scorecard.</h2>
+          <p>
+            Enable JavaScript to score your site in 3 minutes, or email your website URL to
+            <a href="mailto:jon@bestcasestud.io?subject=B2B%20SaaS%20Proof%20Audit">jon@bestcasestud.io</a>
+            for a free manual Proof Audit.
+          </p>
+        </div>
+      </noscript>
+
+      <div id="scorecard-app" class="scorecard-app">
+        <!-- Quiz Flow -->
+        <div id="quiz-view" class="quiz-view">
+          <div class="quiz-topbar">
+            <div class="progress-meta">
+              <span id="progress-label" class="mono">Step 0 · Company stage</span>
+              <span id="progress-count" class="mono">0%</span>
+            </div>
+            <div
+              id="progress-bar"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Scorecard progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="pillar-banner" class="pillar-banner" hidden>
+            <div class="pillar-banner-head">
+              <span id="pillar-kicker" class="mono"></span>
+              <span id="pillar-points" class="mono"></span>
+            </div>
+            <p id="pillar-intro" class="pillar-intro"></p>
+          </div>
+
+          <div id="step-card" class="step-card" tabindex="-1">
+            <!-- Dynamically rendered step content -->
+          </div>
+
+          <div class="quiz-nav">
+            <button type="button" id="btn-back" class="nav-btn secondary" hidden>
+              ← Back
+            </button>
+            <button type="button" id="btn-skip-team" class="nav-btn ghost" hidden>
+              Skip
+            </button>
+            <button type="button" id="btn-next" class="nav-btn primary" hidden>
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-view" class="results-view" hidden>
+          <div class="print-header" aria-hidden="true">
+            <span class="mono">Best Case Studio · B2B SaaS Proof Scorecard</span>
+            <span class="mono">bestcasestud.io/scorecard/</span>
+          </div>
+
+          <div class="results-actions no-print">
+            <div class="results-actions-left">
+              <button type="button" id="btn-copy-link" class="action-pill">
+                Copy link to my results
+              </button>
+              <button type="button" id="btn-print" class="action-pill">
+                Print / Save as PDF
+              </button>
+            </div>
+            <div class="results-actions-right">
+              <button type="button" id="btn-edit-answers" class="action-link">
+                Edit answers
+              </button>
+              <button type="button" id="btn-restart" class="action-link">
+                Start over
+              </button>
+            </div>
+          </div>
+          <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+
+          <!-- Block A: Score Header & Tier Verdict -->
+          <section class="res-block block-a" aria-labelledby="res-score-heading">
+            <div class="block-a-top">
+              <div class="score-column">
+                <p id="res-score-kicker" class="mono score-kicker">Your Proof Score</p>
+                <h2 id="res-score-heading" class="score-display">
+                  <span id="res-confirmed-score">0</span><span class="score-denom"> / 100</span>
+                </h2>
+                <p id="res-pending-sub" class="pending-sub" hidden></p>
+              </div>
+              <div class="tier-column">
+                <span id="res-tier-badge" class="tier-badge"></span>
+                <p id="res-tier-share" class="mono tier-share"></p>
+              </div>
+            </div>
+            <div id="res-tier-upgrade" class="tier-upgrade-note" hidden></div>
+            <p id="res-tier-verdict" class="tier-verdict"></p>
+          </section>
+
+          <!-- Block B: Stage + All-300 Benchmark Comparison -->
+          <section class="res-block block-b" aria-labelledby="res-bench-heading">
+            <p class="mono block-kicker">Benchmark comparison</p>
+            <h3 id="res-bench-heading" class="block-title">How you stack up against peers</h3>
+
+            <div class="bench-chart" id="res-bench-chart" aria-label="Score benchmark bar">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="bench-legend" id="res-bench-legend"></div>
+
+            <p id="res-bench-narrative" class="bench-narrative"></p>
+            <p id="res-headcount-note" class="headcount-note" hidden></p>
+          </section>
+
+          <!-- Block C: Five-Pillar Breakdown -->
+          <section class="res-block block-c" aria-labelledby="res-pillars-heading">
+            <div class="block-c-head">
+              <div>
+                <p class="mono block-kicker">Five-pillar breakdown</p>
+                <h3 id="res-pillars-heading" class="block-title">Where you win and where trust leaks</h3>
+              </div>
+              <p id="res-pillar-peer-caption" class="mono peer-caption"></p>
+            </div>
+            <div id="res-pillars-list" class="pillars-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </section>
+
+          <!-- Block D: Top 3 Priority Fixes -->
+          <section class="res-block block-d" aria-labelledby="res-fixes-heading">
+            <p class="mono block-kicker">Top 3 priority fixes</p>
+            <h3 id="res-fixes-heading" class="block-title">What to fix first</h3>
+            <div id="res-fixes-list" class="fixes-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </section>
+
+          <!-- Block E: Dynamic Next-Step CTA + Optional Form -->
+          <section class="res-block block-e no-print" aria-labelledby="res-cta-heading">
+            <p class="mono block-kicker">Next step</p>
+            <h3 id="res-cta-heading" class="block-title"></h3>
+            <p id="res-cta-body" class="cta-body"></p>
+
+            <form id="audit-lead-form" class="audit-form" method="post" action="/api/audit-lead">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="audit-url">Website URL</label>
+                  <input
+                    id="audit-url"
+                    name="website_url"
+                    type="url"
+                    autocomplete="url"
+                    placeholder="https://yourcompany.com"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="audit-email">Work email</label>
+                  <input
+                    id="audit-email"
+                    name="work_email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div id="audit-hidden-fields"></div>
+
+              <p id="audit-form-error" class="form-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" id="audit-submit-btn" class="submit-btn">
+                  <span id="audit-submit-label">Verify my score</span>
+                  <span class="arr" aria-hidden="true">→</span>
+                </button>
+                <a id="audit-secondary-link" class="secondary-link" href="/how-it-works/" hidden></a>
+              </div>
+            </form>
+
+            <div id="audit-form-success" class="form-success" hidden>
+              <h4>Request received.</h4>
+              <p id="audit-form-success-msg"></p>
+            </div>
+          </section>
+
+          <div class="print-footer" aria-hidden="true">
+            <p>Generated on bestcasestud.io/scorecard/ · Questions or manual Proof Audit requests: jon@bestcasestud.io</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import {
+    PILLARS,
+    QUESTIONS,
+    STAGE_QUESTION,
+    STAGES,
+    TEAM_SIZE_QUESTION,
+    TEAM_SIZES,
+    type QuestionId,
+    type StageId,
+    type TeamSizeId,
+  } from '../data/proofScorecard.config';
+  import {
+    computeScorecardResult,
+    decodeShareParams,
+    encodeShareParams,
+    getActiveQuestions,
+    type AnswerMap,
+    type ScorecardResult,
+  } from '../lib/proofScorecard';
+
+  type StepId = 'stage' | 'team' | QuestionId;
+
+  const PILLAR_MAP = new Map(PILLARS.map((p) => [p.id, p]));
+  const QUESTION_MAP = new Map(QUESTIONS.map((q) => [q.id, q]));
+
+  interface State {
+    stageId: StageId | null;
+    teamSizeId: TeamSizeId | null;
+    answers: AnswerMap;
+    currentStep: StepId;
+    showingResults: boolean;
+  }
+
+  const state: State = {
+    stageId: null,
+    teamSizeId: null,
+    answers: {},
+    currentStep: 'stage',
+    showingResults: false,
+  };
+
+  // DOM references
+  const introEl = document.getElementById('audit-intro');
+  const quizView = document.getElementById('quiz-view')!;
+  const resultsView = document.getElementById('results-view')!;
+  const progressLabel = document.getElementById('progress-label')!;
+  const progressCount = document.getElementById('progress-count')!;
+  const progressBar = document.getElementById('progress-bar')!;
+  const progressFill = document.getElementById('progress-fill')!;
+  const pillarBanner = document.getElementById('pillar-banner')!;
+  const pillarKicker = document.getElementById('pillar-kicker')!;
+  const pillarPoints = document.getElementById('pillar-points')!;
+  const pillarIntro = document.getElementById('pillar-intro')!;
+  const stepCard = document.getElementById('step-card')!;
+  const btnBack = document.getElementById('btn-back') as HTMLButtonElement;
+  const btnSkipTeam = document.getElementById('btn-skip-team') as HTMLButtonElement;
+  const btnNext = document.getElementById('btn-next') as HTMLButtonElement;
+
+  const btnCopyLink = document.getElementById('btn-copy-link') as HTMLButtonElement;
+  const btnPrint = document.getElementById('btn-print') as HTMLButtonElement;
+  const btnEditAnswers = document.getElementById('btn-edit-answers') as HTMLButtonElement;
+  const btnRestart = document.getElementById('btn-restart') as HTMLButtonElement;
+  const copyStatus = document.getElementById('copy-status')!;
+
+  const leadForm = document.getElementById('audit-lead-form') as HTMLFormElement;
+  const hiddenFieldsWrap = document.getElementById('audit-hidden-fields')!;
+  const formError = document.getElementById('audit-form-error')!;
+  const submitBtn = document.getElementById('audit-submit-btn') as HTMLButtonElement;
+  const submitLabel = document.getElementById('audit-submit-label')!;
+  const secondaryLink = document.getElementById('audit-secondary-link') as HTMLAnchorElement;
+  const formSuccess = document.getElementById('audit-form-success')!;
+  const formSuccessMsg = document.getElementById('audit-form-success-msg')!;
+
+  function getStepSequence(): StepId[] {
+    const activeQs = getActiveQuestions(state.answers).map((q) => q.id);
+    return ['stage', 'team', ...activeQs];
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDec(n: number): string {
+    return Number.isInteger(n) ? `${n}.0` : String(n);
+  }
+
+  function updateProgress(steps: StepId[], stepIdx: number) {
+    const totalQuestions = steps.length - 2; // exclude stage & team
+    if (state.currentStep === 'stage') {
+      progressLabel.textContent = 'Step 0 · Company stage';
+      progressCount.textContent = '0%';
+      progressFill.style.width = '4%';
+      progressBar.setAttribute('aria-valuenow', '0');
+      return;
+    }
+    if (state.currentStep === 'team') {
+      progressLabel.textContent = 'Step 0b · Team size (optional)';
+      progressCount.textContent = '5%';
+      progressFill.style.width = '8%';
+      progressBar.setAttribute('aria-valuenow', '5');
+      return;
+    }
+    const qIndex = stepIdx - 1; // 1-based among active questions
+    const pct = Math.min(99, Math.round((qIndex / totalQuestions) * 100));
+    progressLabel.textContent = `Question ${qIndex} of ${totalQuestions}`;
+    progressCount.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+    progressBar.setAttribute('aria-valuenow', String(pct));
+  }
+
+  function scrollToScorecardTop() {
+    const shell = document.querySelector('.scorecard-shell');
+    if (shell) {
+      const rect = shell.getBoundingClientRect();
+      if (rect.top < 0 || rect.top > 180) {
+        shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function goToNextStep() {
+    const steps = getStepSequence();
+    const idx = steps.indexOf(state.currentStep);
+    if (idx === -1) {
+      state.currentStep = 'stage';
+      renderQuiz();
+      return;
+    }
+    if (idx + 1 < steps.length) {
+      state.currentStep = steps[idx + 1];
+      renderQuiz();
+      stepCard.focus({ preventScroll: true });
+    } else {
+      showResults();
+    }
+  }
+
+  function goToPrevStep() {
+    const steps = getStepSequence();
+    const idx = steps.indexOf(state.currentStep);
+    if (idx > 0) {
+      state.currentStep = steps[idx - 1];
+      renderQuiz();
+      stepCard.focus({ preventScroll: true });
+    }
+  }
+
+  function renderQuiz() {
+    state.showingResults = false;
+    quizView.hidden = false;
+    resultsView.hidden = true;
+    if (introEl) introEl.classList.remove('is-results');
+
+    const steps = getStepSequence();
+    if (!steps.includes(state.currentStep)) {
+      state.currentStep = steps[0];
+    }
+    const stepIdx = steps.indexOf(state.currentStep);
+    updateProgress(steps, stepIdx);
+
+    btnBack.hidden = stepIdx === 0;
+    btnSkipTeam.hidden = state.currentStep !== 'team';
+
+    if (state.currentStep === 'stage') {
+      pillarBanner.hidden = true;
+      btnNext.hidden = !state.stageId;
+      btnNext.textContent = 'Continue →';
+
+      stepCard.innerHTML = `
+        <h2 class="step-prompt" id="step-heading">${escapeHtml(STAGE_QUESTION)}</h2>
+        <p class="step-helper">Used to benchmark your score against verified companies at your stage.</p>
+        <div class="options-grid two-col" role="radiogroup" aria-labelledby="step-heading">
+          ${STAGES.map((stage) => {
+            const checked = state.stageId === stage.id;
+            return `
+              <button
+                type="button"
+                class="option-card${checked ? ' is-selected' : ''}"
+                role="radio"
+                aria-checked="${checked ? 'true' : 'false'}"
+                data-stage="${stage.id}"
+              >
+                <span class="option-dot" aria-hidden="true"></span>
+                <span class="option-label">${escapeHtml(stage.label)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      stepCard.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.stageId = btn.dataset.stage as StageId;
+          goToNextStep();
+        });
+      });
+      wireRadioKeyboard(stepCard);
+      return;
+    }
+
+    if (state.currentStep === 'team') {
+      pillarBanner.hidden = true;
+      btnNext.hidden = !state.teamSizeId;
+      btnNext.textContent = 'Start scorecard →';
+
+      stepCard.innerHTML = `
+        <h2 class="step-prompt" id="step-heading">${escapeHtml(TEAM_SIZE_QUESTION)}</h2>
+        <p class="step-helper">Optional. Captured purely for headcount context and manual audit follow-up.</p>
+        <div class="options-grid pills-grid" role="radiogroup" aria-labelledby="step-heading">
+          ${TEAM_SIZES.map((t) => {
+            const checked = state.teamSizeId === t.id;
+            return `
+              <button
+                type="button"
+                class="option-card compact${checked ? ' is-selected' : ''}"
+                role="radio"
+                aria-checked="${checked ? 'true' : 'false'}"
+                data-team="${t.id}"
+              >
+                <span class="option-dot" aria-hidden="true"></span>
+                <span class="option-label">${escapeHtml(t.label)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      stepCard.querySelectorAll<HTMLButtonElement>('[data-team]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.teamSizeId = btn.dataset.team as TeamSizeId;
+          goToNextStep();
+        });
+      });
+      wireRadioKeyboard(stepCard);
+      return;
+    }
+
+    // Question step (Q1..Q18)
+    const q = QUESTION_MAP.get(state.currentStep)!;
+    const pillar = PILLAR_MAP.get(q.pillar)!;
+
+    pillarBanner.hidden = false;
+    pillarKicker.textContent = `Pillar ${pillar.number} of 5 · ${pillar.title}`;
+    pillarPoints.textContent = `${pillar.maxPoints} pts`;
+    pillarIntro.textContent = pillar.intro;
+
+    const currentAnswer = state.answers[q.id];
+    btnNext.hidden = !currentAnswer;
+    btnNext.textContent = stepIdx === steps.length - 1 ? 'See my score →' : 'Next →';
+
+    stepCard.innerHTML = `
+      <p class="q-code mono">Q${q.number}</p>
+      <h2 class="step-prompt" id="step-heading">${escapeHtml(q.prompt)}</h2>
+      <p class="step-helper">${escapeHtml(q.helper)}</p>
+      <div class="options-grid single-col" role="radiogroup" aria-labelledby="step-heading">
+        ${q.options
+          .map((opt) => {
+            const checked = currentAnswer === opt.id;
+            return `
+              <button
+                type="button"
+                class="option-card${checked ? ' is-selected' : ''}"
+                role="radio"
+                aria-checked="${checked ? 'true' : 'false'}"
+                data-opt="${opt.id}"
+              >
+                <span class="option-dot" aria-hidden="true"></span>
+                <span class="option-label">${escapeHtml(opt.label)}</span>
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+
+    stepCard.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.answers[q.id] = btn.dataset.opt!;
+        // Advance cleanly through recalculated active questions
+        goToNextStep();
+      });
+    });
+    wireRadioKeyboard(stepCard);
+  }
+
+  function wireRadioKeyboard(container: HTMLElement) {
+    const radios = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    radios.forEach((btn, idx) => {
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          radios[(idx + 1) % radios.length].focus();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          radios[(idx - 1 + radios.length) % radios.length].focus();
+        }
+      });
+    });
+  }
+
+  function renderBenchmarkBar(result: ScorecardResult) {
+    const chartEl = document.getElementById('res-bench-chart')!;
+    const legendEl = document.getElementById('res-bench-legend')!;
+    const pb = result.primaryBenchmark;
+    const all300 = result.all300Benchmark;
+    const isStudied = result.stage.routingMode === 'studied_cohort';
+
+    const scorePos = Math.max(0, Math.min(100, result.confirmedScore));
+    const maxPos = Math.max(0, Math.min(100, result.maxScore));
+
+    const compareRows: Array<{ label: string; value: number; kind: string; pendingTo?: number }> = [
+      {
+        label: result.pendingPoints > 0 ? 'Your confirmed score' : 'Your score',
+        value: result.confirmedScore,
+        kind: 'you',
+        pendingTo: result.pendingPoints > 0 ? result.maxScore : undefined,
+      },
+      { label: `${pb.label} median`, value: pb.median, kind: 'peer-med' },
+    ];
+    if (isStudied) {
+      compareRows.push({ label: 'All 300 median', value: all300.median, kind: 'all-med' });
+    }
+    compareRows.push(
+      { label: `${pb.label} top 25% (p75)`, value: pb.p75, kind: 'peer-p75' },
+      { label: `${pb.label} top 10% (p90)`, value: pb.p90, kind: 'peer-p90' },
+    );
+
+    const pinAlign = scorePos < 14 ? 'align-left' : scorePos > 86 ? 'align-right' : '';
+
+    chartEl.innerHTML = `
+      <div class="spectrum-wrap">
+        <div class="spectrum-pin-row" aria-hidden="true">
+          <div class="spectrum-pin ${pinAlign}" style="left: ${scorePos}%;">
+            <span class="spectrum-pin-pill mono">You: ${result.confirmedScore}${
+              result.pendingPoints > 0 ? ` (up to ${result.maxScore})` : ''
+            }</span>
+            <span class="spectrum-pin-stem"></span>
+          </div>
+        </div>
+        <div class="spectrum-track" aria-hidden="true">
+          <div class="spectrum-zone zone-invisible" style="width: 35%;">
+            <span class="zone-name">Invisible</span>
+            <span class="zone-range mono">0 to 34</span>
+          </div>
+          <div class="spectrum-zone zone-average" style="width: 25%;">
+            <span class="zone-name">Average</span>
+            <span class="zone-range mono">35 to 59</span>
+          </div>
+          <div class="spectrum-zone zone-contender" style="width: 20%;">
+            <span class="zone-name">Contender</span>
+            <span class="zone-range mono">60 to 79</span>
+          </div>
+          <div class="spectrum-zone zone-leader" style="width: 20%;">
+            <span class="zone-name">Leader</span>
+            <span class="zone-range mono">80+</span>
+          </div>
+          ${
+            result.pendingPoints > 0
+              ? `<div class="spectrum-pending-range" style="left: ${scorePos}%; width: ${maxPos - scorePos}%;"></div>`
+              : ''
+          }
+          <div class="spectrum-marker" style="left: ${scorePos}%;"></div>
+        </div>
+      </div>
+
+      <div class="compare-bars" role="list" aria-label="Score comparison against peer benchmarks">
+        ${compareRows
+          .map((row) => {
+            const pct = Math.max(0, Math.min(100, row.value));
+            const pendingWidth = row.pendingTo ? Math.max(0, Math.min(100, row.pendingTo) - pct) : 0;
+            const valueText = row.pendingTo
+              ? `${row.value} (up to ${row.pendingTo})`
+              : row.kind === 'you'
+                ? String(row.value)
+                : formatDec(row.value);
+            return `
+              <div class="compare-row row-${row.kind}" role="listitem">
+                <span class="compare-label">${escapeHtml(row.label)}</span>
+                <div class="compare-track" aria-hidden="true">
+                  <div class="compare-fill" style="width: ${pct}%;"></div>
+                  ${
+                    pendingWidth > 0
+                      ? `<div class="compare-pending" style="left: ${pct}%; width: ${pendingWidth}%;"></div>`
+                      : ''
+                  }
+                </div>
+                <span class="compare-val mono">${escapeHtml(valueText)}</span>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+
+    legendEl.innerHTML = '';
+    legendEl.hidden = true;
+  }
+
+  function populateHiddenFormFields(result: ScorecardResult) {
+    const fields: Array<[string, string]> = [
+      ['stage', result.stage.id],
+      ['stage_label', result.stage.label],
+      ['team_size', result.teamSizeLabel ?? 'skipped'],
+      ['confirmed_score', String(result.confirmedScore)],
+      ['pending_points', String(result.pendingPoints)],
+      ['max_score', String(result.maxScore)],
+      ['confirmed_tier', result.confirmedTier.label],
+      ['cta_variant', result.ctaVariant],
+      ['library_score', String(result.pillarScores.library)],
+      ['conversion_score', String(result.pillarScores.conversion)],
+      ['craft_score', String(result.pillarScores.craft)],
+      ['aid_score', String(result.pillarScores.aid)],
+      ['video_score', String(result.pillarScores.video)],
+      ['zero_case_studies', String(result.flags.zero_case_studies)],
+      ['hidden_pricing', String(result.flags.hidden_pricing)],
+      ['pending_ego', String(result.flags.pending_ego)],
+      ['results_url', window.location.href],
+    ];
+
+    for (const q of QUESTIONS) {
+      const optId = result.selectedOptionIds[q.id];
+      const pts = result.answersNumeric[q.id];
+      const optObj = q.options.find((o) => o.id === optId);
+      const val = optObj ? `${optObj.label} (${pts} pts)` : 'Skipped (0 pts)';
+      fields.push([q.id, val]);
+    }
+
+    hiddenFieldsWrap.innerHTML = fields
+      .map(([k, v]) => `<input type="hidden" name="${escapeHtml(k)}" value="${escapeHtml(v)}" />`)
+      .join('');
+  }
+
+  function renderResults(result: ScorecardResult) {
+    state.showingResults = true;
+    quizView.hidden = true;
+    resultsView.hidden = false;
+    if (introEl) introEl.classList.add('is-results');
+
+    // Sync URL query params for easy sharing & refresh persistence
+    const shareQuery = encodeShareParams(result.stage.id, state.answers, result.teamSizeId);
+    const newUrl = `${window.location.pathname}?${shareQuery}`;
+    window.history.replaceState(null, '', newUrl);
+
+    // Block A
+    const kickerEl = document.getElementById('res-score-kicker')!;
+    const scoreNumEl = document.getElementById('res-confirmed-score')!;
+    const pendingSubEl = document.getElementById('res-pending-sub')!;
+    const tierBadgeEl = document.getElementById('res-tier-badge')!;
+    const tierShareEl = document.getElementById('res-tier-share')!;
+    const tierUpgradeEl = document.getElementById('res-tier-upgrade')!;
+    const tierVerdictEl = document.getElementById('res-tier-verdict')!;
+
+    kickerEl.textContent = result.pendingPoints > 0 ? 'Confirmed score' : 'Your Proof Score';
+    scoreNumEl.textContent = String(result.confirmedScore);
+
+    if (result.pendingPoints > 0) {
+      pendingSubEl.hidden = false;
+      pendingSubEl.innerHTML = `<em>Up to ${result.maxScore} / 100 once we verify your Vendor Ego Ratio.</em>`;
+    } else {
+      pendingSubEl.hidden = true;
+      pendingSubEl.textContent = '';
+    }
+
+    tierBadgeEl.textContent = result.confirmedTier.label;
+    tierBadgeEl.className = `tier-badge tier-${result.confirmedTier.id}`;
+    tierShareEl.textContent = `${result.confirmedTier.shareLabel} of the 300-company study`;
+
+    if (result.tierUpgradeNote) {
+      tierUpgradeEl.hidden = false;
+      tierUpgradeEl.textContent = result.tierUpgradeNote;
+    } else {
+      tierUpgradeEl.hidden = true;
+      tierUpgradeEl.textContent = '';
+    }
+
+    tierVerdictEl.textContent = result.confirmedTier.verdict;
+
+    // Block B
+    renderBenchmarkBar(result);
+    document.getElementById('res-bench-narrative')!.textContent = result.benchmarkNarrative;
+
+    const headcountNoteEl = document.getElementById('res-headcount-note')!;
+    if (result.teamSizeId) {
+      const teamObj = TEAM_SIZES.find((t) => t.id === result.teamSizeId);
+      if (teamObj) {
+        headcountNoteEl.hidden = false;
+        headcountNoteEl.textContent = `Headcount context: companies in our study with ${teamObj.label} employees had a median Proof Score of ${formatDec(teamObj.benchmarkMedian)}.`;
+      }
+    } else {
+      headcountNoteEl.hidden = true;
+      headcountNoteEl.textContent = '';
+    }
+
+    // Block C
+    const peerCaption =
+      result.stage.routingMode === 'studied_cohort'
+        ? `vs ${result.primaryBenchmark.label} peer median`
+        : 'vs All-300 median';
+    document.getElementById('res-pillar-peer-caption')!.textContent = peerCaption;
+
+    const pillarsListEl = document.getElementById('res-pillars-list')!;
+    pillarsListEl.innerHTML = result.pillars
+      .map((p) => {
+        const pct = Math.round((p.score / p.maxPoints) * 100);
+        const peerPct = Math.round((p.peerMedian / p.maxPoints) * 100);
+        return `
+          <div class="pillar-row">
+            <div class="pillar-row-top">
+              <div class="pillar-name-wrap">
+                <span class="pillar-name">${escapeHtml(p.shortTitle)}</span>
+                <span class="status-pill status-${p.status}">${p.statusLabel}</span>
+              </div>
+              <div class="pillar-nums mono">
+                <strong>${p.score} / ${p.maxPoints}</strong>
+                <span class="peer-med">Peer median ${formatDec(p.peerMedian)}</span>
+              </div>
+            </div>
+            <div class="pillar-bar-track" aria-hidden="true">
+              <div class="pillar-bar-fill fill-${p.status}" style="width: ${pct}%;"></div>
+              <div class="pillar-peer-tick" style="left: ${peerPct}%;" title="Peer median: ${formatDec(p.peerMedian)}"></div>
+            </div>
+            <p class="pillar-verdict">${escapeHtml(p.verdict)}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    // Block D
+    const fixesListEl = document.getElementById('res-fixes-list')!;
+    if (result.topFixes.length === 0) {
+      fixesListEl.innerHTML = `
+        <div class="fix-card">
+          <div class="fix-head">
+            <span class="fix-num mono">100 / 100</span>
+            <span class="fix-pts mono">Clean sweep</span>
+          </div>
+          <p class="fix-copy">You scored full marks on every check in the scorecard. Your focus now is keeping stories fresh and defending your lead.</p>
+        </div>
+      `;
+    } else {
+      fixesListEl.innerHTML = result.topFixes
+        .map(
+          (fix, i) => `
+          <article class="fix-card">
+            <div class="fix-head">
+              <span class="fix-num mono">0${i + 1} · ${escapeHtml(fix.slotLabel)}</span>
+              <span class="fix-pts mono">${escapeHtml(fix.pointsLabel)}</span>
+            </div>
+            <p class="fix-copy">${escapeHtml(fix.copy)}</p>
+          </article>
+        `,
+        )
+        .join('');
+    }
+
+    // Block E
+    document.getElementById('res-cta-heading')!.textContent = result.ctaHeading;
+    const ctaBodyEl = document.getElementById('res-cta-body')!;
+    if (result.ctaVariant === 'verify_pending') {
+      ctaBodyEl.innerHTML =
+        "You left 6 points unverified (your Vendor Ego Ratio). Drop your website URL and work email below and I'll run a quick manual check on your live site, verify your exact Proof Score, and check three technical things this scorecard skips: your JSON-LD schema, <code>VideoObject</code> markup, and whether your stories back up your homepage AI claims. No sales pitch attached.";
+    } else if (result.ctaVariant === 'under_60') {
+      ctaBodyEl.innerHTML =
+        'Start with the quick DIY fix above this week. If customer video or fresh named stories are what\'s holding your score back, Best Case Studio handles the whole thing for <strong>$4,500</strong> per Video case study (or <strong>$12,000</strong> for a 3-Story Pack, no retainer): written story, edited video, social pack, and launch checklist delivered in 28 days.';
+    } else {
+      ctaBodyEl.innerHTML =
+        "You're beating the majority of the 300 companies we studied. If you want to push past 80 into Top Proof Leader territory, drop your URL and I'll manually check three technical things this scorecard skips: your JSON-LD schema, <code>VideoObject</code> markup, and whether your stories back up your homepage AI claims.";
+    }
+
+    submitLabel.textContent = result.ctaButtonLabel;
+    if (result.ctaSecondaryLink) {
+      secondaryLink.hidden = false;
+      secondaryLink.href = result.ctaSecondaryLink.href;
+      secondaryLink.textContent = `${result.ctaSecondaryLink.label} →`;
+    } else {
+      secondaryLink.hidden = true;
+    }
+
+    // Reset form state for fresh results view
+    leadForm.hidden = false;
+    formSuccess.hidden = true;
+    formError.hidden = true;
+    submitBtn.disabled = false;
+    populateHiddenFormFields(result);
+
+    scrollToScorecardTop();
+  }
+
+  function showResults() {
+    if (!state.stageId) {
+      state.currentStep = 'stage';
+      renderQuiz();
+      return;
+    }
+    const result = computeScorecardResult(state.stageId, state.answers, state.teamSizeId);
+    renderResults(result);
+  }
+
+  // Controls
+  btnBack.addEventListener('click', goToPrevStep);
+  btnNext.addEventListener('click', goToNextStep);
+  btnSkipTeam.addEventListener('click', () => {
+    state.teamSizeId = null;
+    goToNextStep();
+  });
+
+  btnCopyLink.addEventListener('click', async () => {
+    const url = window.location.href;
+    const orig = btnCopyLink.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      btnCopyLink.textContent = 'Link copied';
+      copyStatus.textContent = 'Shareable results link copied to clipboard.';
+    } catch {
+      window.prompt('Copy your shareable results link:', url);
+    }
+    window.setTimeout(() => {
+      btnCopyLink.textContent = orig;
+    }, 2400);
+  });
+
+  btnPrint.addEventListener('click', () => {
+    window.print();
+  });
+
+  btnEditAnswers.addEventListener('click', () => {
+    state.currentStep = 'q1';
+    renderQuiz();
+    scrollToScorecardTop();
+  });
+
+  btnRestart.addEventListener('click', () => {
+    state.stageId = null;
+    state.teamSizeId = null;
+    state.answers = {};
+    state.currentStep = 'stage';
+    window.history.replaceState(null, '', window.location.pathname);
+    renderQuiz();
+    scrollToScorecardTop();
+  });
+
+  // Optional manual audit form submission
+  leadForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    formError.hidden = true;
+
+    const urlInput = document.getElementById('audit-url') as HTMLInputElement;
+    if (urlInput.value && !/^https?:\/\//i.test(urlInput.value.trim())) {
+      urlInput.value = `https://${urlInput.value.trim()}`;
+    }
+
+    if (!leadForm.reportValidity()) return;
+
+    const formData = new FormData(leadForm);
+    const payload: Record<string, string> = {};
+    for (const [k, v] of formData.entries()) {
+      payload[k] = String(v);
+    }
+
+    const originalLabel = submitLabel.textContent;
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(leadForm.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      leadForm.hidden = true;
+      formSuccess.hidden = false;
+      formSuccessMsg.textContent = `Thanks. I'll review ${payload.website_url} and send your verified Proof Score and 1-page teardown to ${payload.work_email} within one business day.`;
+    } catch {
+      submitBtn.disabled = false;
+      submitLabel.textContent = originalLabel;
+      formError.hidden = false;
+      formError.innerHTML =
+        'Something went wrong sending the form. You can email your website URL directly to <a href="mailto:jon@bestcasestud.io?subject=B2B%20SaaS%20Proof%20Audit">jon@bestcasestud.io</a> and I\'ll run the manual check.';
+    }
+  });
+
+  // Boot: restore shareable URL state if present and valid
+  const restored = decodeShareParams(window.location.search);
+  if (restored) {
+    state.stageId = restored.stageId;
+    state.teamSizeId = restored.teamSizeId;
+    state.answers = restored.answers;
+    showResults();
+  } else {
+    renderQuiz();
+  }
+</script>
+
+<style>
+  .audit-hero {
+    background: var(--bg);
+    padding: 140px 0 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .audit-hero.is-results {
+    padding-bottom: 36px;
+  }
+  .intro-inner {
+    max-width: 780px;
+  }
+  .eyebrow {
+    color: #9e1c78;
+    margin: 0 0 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow .pip {
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    display: inline-block;
+  }
+  .audit-hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin: 0 0 24px;
+    max-width: 18ch;
+  }
+  .audit-hero h1 .yel {
+    background: var(--yellow);
+    padding: 0 0.12em 0.04em;
+    display: inline-block;
+    line-height: 0.96;
+  }
+  .intro-copy p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 16px;
+    max-width: 62ch;
+  }
+  .intro-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .scorecard-shell {
+    background: var(--bg-2);
+    padding: 52px 0 112px;
+    border-bottom: 1px solid var(--rule);
+    min-height: 540px;
+  }
+  .scorecard-app {
+    max-width: 840px;
+  }
+
+  .noscript-box {
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    padding: 32px;
+    max-width: 680px;
+  }
+  .noscript-box h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .noscript-box a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Quiz UI */
+  .quiz-topbar {
+    margin-bottom: 24px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(28, 27, 24, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .pillar-banner {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--pink);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .pillar-banner-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #9e1c78;
+    margin-bottom: 6px;
+  }
+  .pillar-intro {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .step-card {
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    padding: 36px 40px;
+  }
+  .step-card:focus {
+    outline: none;
+  }
+  .step-card :global(.q-code) {
+    color: #9e1c78;
+    margin: 0 0 10px;
+  }
+  .step-card :global(.step-prompt) {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .step-card :global(.step-helper) {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+    max-width: 60ch;
+  }
+
+  .step-card :global(.options-grid) {
+    display: grid;
+    gap: 12px;
+  }
+  .step-card :global(.options-grid.two-col) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-card :global(.options-grid.pills-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .step-card :global(.options-grid.single-col) {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card :global(.option-card) {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid rgba(28, 27, 24, 0.22);
+    border-radius: 6px;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .step-card :global(.option-card.compact) {
+    align-items: center;
+    padding: 16px 18px;
+  }
+  .step-card :global(.option-card:hover) {
+    border-color: var(--ink);
+    background: var(--bg);
+  }
+  .step-card :global(.option-card.is-selected) {
+    border-color: var(--ink);
+    background: var(--yellow);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .step-card :global(.option-dot) {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink-soft);
+    background: #ffffff;
+    position: relative;
+  }
+  .step-card :global(.option-card.compact .option-dot) {
+    margin-top: 0;
+  }
+  .step-card :global(.option-card.is-selected .option-dot) {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .step-card :global(.option-card.is-selected .option-dot::after) {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 999px;
+    background: var(--pink);
+  }
+
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .nav-btn {
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--ink);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-btn.primary {
+    margin-left: auto;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .nav-btn.primary:hover {
+    background: #000000;
+  }
+  .nav-btn.secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  .nav-btn.secondary:hover {
+    background: var(--bg);
+  }
+  .nav-btn.ghost {
+    margin-left: auto;
+    border-color: rgba(28, 27, 24, 0.25);
+    color: var(--ink-soft);
+    background: var(--bg);
+  }
+  .nav-btn.ghost:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* Results UI */
+  .results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .results-actions-left,
+  .results-actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .action-pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .action-pill:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .action-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 6px 4px;
+  }
+  .action-link:hover {
+    color: var(--ink);
+  }
+
+  .res-block {
+    background: var(--bg);
+    border: 1px solid rgba(28, 27, 24, 0.18);
+    padding: 36px 40px;
+    margin-bottom: 24px;
+  }
+  .block-kicker {
+    color: #9e1c78;
+    margin: 0 0 8px;
+  }
+  .block-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 24px;
+  }
+
+  /* Block A: Brand yellow editorial score card */
+  .block-a {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .block-a-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(28, 27, 24, 0.2);
+    margin-bottom: 24px;
+  }
+  .score-kicker {
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .score-display {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(58px, 8vw, 88px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .score-denom {
+    font-size: 0.4em;
+    color: rgba(28, 27, 24, 0.6);
+    font-weight: 400;
+  }
+  .pending-sub {
+    margin: 14px 0 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .tier-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--ink);
+  }
+  .tier-badge.tier-invisible {
+    background: var(--bg);
+    color: var(--ink-soft);
+    border-color: rgba(28, 27, 24, 0.35);
+  }
+  .tier-badge.tier-average {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .tier-badge.tier-contender {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .tier-badge.tier-leader {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .tier-share {
+    margin: 0;
+    color: rgba(28, 27, 24, 0.72);
+    font-size: 11px;
+  }
+  .tier-upgrade-note {
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 12px 16px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .tier-verdict {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 64ch;
+    color: var(--ink);
+  }
+
+  /* Block B: Rebuilt 4-Tier Spectrum + Horizontal Comparison Bars */
+  .bench-chart {
+    margin-bottom: 24px;
+  }
+  .bench-chart :global(.spectrum-wrap) {
+    margin-bottom: 28px;
+  }
+  .bench-chart :global(.spectrum-pin-row) {
+    position: relative;
+    height: 36px;
+    margin-bottom: 4px;
+  }
+  .bench-chart :global(.spectrum-pin) {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bench-chart :global(.spectrum-pin.align-left) {
+    transform: translateX(0);
+    align-items: flex-start;
+  }
+  .bench-chart :global(.spectrum-pin.align-right) {
+    transform: translateX(-100%);
+    align-items: flex-end;
+  }
+  .bench-chart :global(.spectrum-pin-pill) {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    white-space: nowrap;
+    border: 1px solid var(--ink);
+  }
+  .bench-chart :global(.spectrum-pin-stem) {
+    width: 2px;
+    height: 8px;
+    background: var(--ink);
+  }
+  .bench-chart :global(.spectrum-track) {
+    position: relative;
+    display: flex;
+    width: 100%;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .bench-chart :global(.spectrum-zone) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 10px;
+    border-right: 1px solid rgba(28, 27, 24, 0.16);
+    min-height: 58px;
+  }
+  .bench-chart :global(.spectrum-zone:last-of-type) {
+    border-right: none;
+  }
+  .bench-chart :global(.zone-invisible) {
+    background: var(--bg-2);
+  }
+  .bench-chart :global(.zone-average) {
+    background: var(--bg);
+  }
+  .bench-chart :global(.zone-contender) {
+    background: rgba(255, 229, 110, 0.42);
+  }
+  .bench-chart :global(.zone-leader) {
+    background: rgba(255, 122, 231, 0.28);
+  }
+  .bench-chart :global(.zone-name) {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .bench-chart :global(.zone-range) {
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .bench-chart :global(.spectrum-pending-range) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 122, 231, 0.35),
+      rgba(255, 122, 231, 0.35) 6px,
+      rgba(255, 229, 110, 0.35) 6px,
+      rgba(255, 229, 110, 0.35) 12px
+    );
+    border-right: 2px dashed #9e1c78;
+    pointer-events: none;
+  }
+  .bench-chart :global(.spectrum-marker) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--ink);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .bench-chart :global(.compare-bars) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid rgba(28, 27, 24, 0.14);
+    border-radius: 6px;
+  }
+  .bench-chart :global(.compare-row) {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+  .bench-chart :global(.compare-label) {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.25;
+  }
+  .bench-chart :global(.row-you .compare-label) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bench-chart :global(.compare-track) {
+    position: relative;
+    height: 12px;
+    background: var(--bg-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bench-chart :global(.compare-fill) {
+    height: 100%;
+    border-radius: 999px;
+    background: rgba(28, 27, 24, 0.28);
+  }
+  .bench-chart :global(.row-you .compare-fill) {
+    background: var(--ink);
+  }
+  .bench-chart :global(.row-peer-med .compare-fill) {
+    background: var(--pink);
+  }
+  .bench-chart :global(.row-all-med .compare-fill) {
+    background: #8a8478;
+  }
+  .bench-chart :global(.row-peer-p75 .compare-fill) {
+    background: rgba(28, 27, 24, 0.32);
+  }
+  .bench-chart :global(.row-peer-p90 .compare-fill) {
+    background: rgba(28, 27, 24, 0.58);
+  }
+  .bench-chart :global(.compare-pending) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--yellow);
+    border-right: 2px solid #9e1c78;
+  }
+  .bench-chart :global(.compare-val) {
+    font-size: 12px;
+    color: var(--ink);
+    min-width: 44px;
+    text-align: right;
+  }
+  .bench-chart :global(.row-you .compare-val) {
+    background: var(--yellow);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .bench-narrative {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 64ch;
+  }
+  .headcount-note {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  /* Block C: Five-pillar breakdown */
+  .block-c-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .block-c-head .block-title {
+    margin-bottom: 0;
+  }
+  .peer-caption {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 11px;
+  }
+  .pillars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .pillars-list :global(.pillar-row) {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .pillars-list :global(.pillar-row:first-child) {
+    padding-top: 0;
+    border-top: none;
+  }
+  .pillars-list :global(.pillar-row-top) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .pillars-list :global(.pillar-name-wrap) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pillars-list :global(.pillar-name) {
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .pillars-list :global(.status-pill) {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .pillars-list :global(.status-weak) {
+    background: var(--bg-2);
+    color: var(--ink-soft);
+    border: 1px solid rgba(28, 27, 24, 0.18);
+  }
+  .pillars-list :global(.status-solid) {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 1px solid rgba(28, 27, 24, 0.22);
+  }
+  .pillars-list :global(.status-strong) {
+    background: var(--pink);
+    color: var(--ink);
+    border: 1px solid rgba(28, 27, 24, 0.22);
+  }
+  .pillars-list :global(.pillar-nums) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+  }
+  .pillars-list :global(.peer-med) {
+    color: var(--ink-soft);
+  }
+  .pillars-list :global(.pillar-bar-track) {
+    position: relative;
+    height: 12px;
+    background: var(--bg-2);
+    border: 1px solid rgba(28, 27, 24, 0.12);
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .pillars-list :global(.pillar-bar-fill) {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .pillars-list :global(.fill-weak) {
+    background: #c7c0b2;
+  }
+  .pillars-list :global(.fill-solid) {
+    background: var(--yellow);
+    box-shadow: inset 0 0 0 1px rgba(28, 27, 24, 0.22);
+  }
+  .pillars-list :global(.fill-strong) {
+    background: var(--pink);
+    box-shadow: inset 0 0 0 1px rgba(28, 27, 24, 0.22);
+  }
+  .pillars-list :global(.pillar-peer-tick) {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 3px;
+    background: var(--ink);
+    border: 1px solid var(--bg);
+    transform: translateX(-50%);
+  }
+  .pillars-list :global(.pillar-verdict) {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* Block D: Top 3 Fixes */
+  .fixes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .fixes-list :global(.fix-card) {
+    background: #ffffff;
+    border: 1px solid rgba(28, 27, 24, 0.18);
+    border-left: 3px solid var(--ink);
+    padding: 22px 24px;
+  }
+  .fixes-list :global(.fix-head) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .fixes-list :global(.fix-num) {
+    color: #9e1c78;
+    font-size: 11px;
+  }
+  .fixes-list :global(.fix-pts) {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+  .fixes-list :global(.fix-copy) {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* Block E: Dynamic CTA + Form */
+  .block-e {
+    background: var(--bg);
+    border: 2px solid var(--ink);
+  }
+  .cta-body {
+    margin: 0 0 28px;
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 64ch;
+  }
+  .cta-body :global(code) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--bg-2);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-field label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .form-field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid rgba(28, 27, 24, 0.28);
+    border-radius: 4px;
+  }
+  .form-field input:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+  .form-error {
+    color: #9e1c78;
+    font-size: 15px;
+    margin: 0 0 16px;
+  }
+  .form-error :global(a) {
+    text-decoration: underline;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1;
+    border: 1px solid var(--ink);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .submit-btn:hover:not(:disabled) {
+    background: #000000;
+    transform: translateY(-1px);
+  }
+  .submit-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .secondary-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--ink);
+  }
+  .form-success {
+    padding: 20px 24px;
+    background: var(--yellow);
+    border: 1px solid var(--ink);
+  }
+  .form-success h4 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .form-success p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .print-header,
+  .print-footer {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .audit-hero {
+      padding: 124px 0 40px;
+    }
+    .step-card,
+    .res-block {
+      padding: 24px 20px;
+    }
+    .step-card :global(.options-grid.two-col),
+    .step-card :global(.options-grid.pills-grid),
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .tier-column {
+      align-items: flex-start;
+    }
+    .bench-chart :global(.compare-row) {
+      grid-template-columns: 1fr auto;
+      row-gap: 6px;
+    }
+    .bench-chart :global(.compare-track) {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    .bench-chart :global(.zone-name) {
+      font-size: 12px;
+    }
+  }
+
+  @media print {
+    :global(header.nav),
+    :global(footer),
+    :global(.skip-link),
+    .audit-hero,
+    .no-print {
+      display: none !important;
+    }
+
+    :global(body) {
+      background: #ffffff !important;
+      color: #1c1b18 !important;
+      font-size: 11.5pt !important;
+      line-height: 1.4 !important;
+    }
+
+    .scorecard-shell {
+      background: #ffffff !important;
+      padding: 0 !important;
+      border: none !important;
+      min-height: auto !important;
+    }
+
+    :global(.wrap-tight) {
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+
+    .scorecard-app {
+      max-width: 100% !important;
+    }
+
+    .print-header {
+      display: flex !important;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #1c1b18;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      font-size: 9pt;
+    }
+
+    .print-footer {
+      display: block !important;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #ccc;
+      font-size: 9pt;
+      color: #5b574e;
+    }
+
+    .res-block {
+      background: #ffffff !important;
+      border: 1px solid #d5cfc0 !important;
+      padding: 16px 18px !important;
+      margin-bottom: 12px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .block-a {
+      background: #ffe56e !important;
+      color: #1c1b18 !important;
+      border: 1px solid #1c1b18 !important;
+    }
+
+    .score-display {
+      font-size: 38pt !important;
+    }
+
+    .block-title {
+      font-size: 15pt !important;
+      margin-bottom: 12px !important;
+    }
+
+    .block-a,
+    .tier-badge,
+    .status-pill,
+    .fix-pts,
+    .pillar-bar-fill,
+    .pillar-peer-tick,
+    .tier-upgrade-note,
+    .bench-chart :global(.spectrum-pin-pill),
+    .bench-chart :global(.spectrum-zone),
+    .bench-chart :global(.spectrum-pending-range),
+    .bench-chart :global(.compare-fill),
+    .bench-chart :global(.compare-pending),
+    .bench-chart :global(.row-you .compare-val) {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .pillars-list {
+      gap: 10px !important;
+    }
+    .pillars-list :global(.pillar-row) {
+      padding-top: 10px !important;
+    }
+    .fixes-list {
+      gap: 10px !important;
+    }
+    .fixes-list :global(.fix-card) {
+      padding: 12px 14px !important;
+      background: #fbf9f3 !important;
+      break-inside: avoid;
+    }
+  }
+</style>

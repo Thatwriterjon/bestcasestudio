@@ -80,6 +80,7 @@ function loadContentLastmod() {
 const staticLastmodByPath = {
   '/': '2026-12-22',
   '/about/': '2026-12-22',
+  '/scorecard/': '2026-12-24',
   '/how-it-works/': '2026-12-21',
   '/pricing/': '2026-12-23',
   '/contact/': '2026-12-22',
