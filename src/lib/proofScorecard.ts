@@ -411,6 +411,10 @@ export function computeScorecardResult(
   const pillars: PillarResult[] = PILLARS.map((p) => {
     const score = pillarScores[p.id];
     const status = getPillarStatus(score, p.maxPoints);
+    const verdict =
+      p.id === 'video' && status === 'weak' && score > 0
+        ? 'One customer video is a start, though adding a second story plus YouTube and transcripts unlocks the full pillar.'
+        : p.verdicts[status];
     return {
       id: p.id,
       title: p.title,
@@ -420,7 +424,7 @@ export function computeScorecardResult(
       peerMedian: primaryBenchmark.pillars[p.id].median,
       status,
       statusLabel: statusLabels[status],
-      verdict: p.verdicts[status],
+      verdict,
     };
   });
 
