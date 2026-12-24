@@ -507,7 +507,7 @@ export function decodeShareParams(search: string): {
   teamSizeId: TeamSizeId | null;
   answers: AnswerMap;
 } | null {
-  const params = new URLSearchParams(search);
+  const params = new URLSearchParams(search.replace(/&amp;/gi, '&'));
   const s = params.get('s') as StageId | null;
   const a = params.get('a');
   const t = params.get('t') as TeamSizeId | null;

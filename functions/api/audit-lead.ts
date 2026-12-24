@@ -1,7 +1,7 @@
 /**
  * Cloudflare Pages Function for the /scorecard/ B2B SaaS Proof Scorecard forms.
  * Handles both Combo B capture lanes independently:
- *   1. benchmark_pdf_copy: sends a plain-text scorecard summary to the user + notifies Jon.
+ *   1. benchmark_pdf_copy: sends one plain-style scorecard summary email to the user with Jon CC'd.
  *   2. manual_proof_audit: sends the full 18-answer teardown payload to Jon.
  *
  * Reuses the same Resend environment variables as functions/api/lead.ts:
@@ -88,22 +88,22 @@ async function parsePayload(request: Request): Promise<AuditPayload> {
   return out;
 }
 
+function formatCellValue(key: string, value: string): string {
+  const escaped = escapeHtml(value);
+  if ((key === 'results_url' || key === 'website_url') && /^https?:\/\//i.test(value)) {
+    return `<a href="${escaped}">${escaped}</a>`;
+  }
+  return escaped;
+}
+
 function renderTableRows(payload: AuditPayload, rows: Array<[string, string]>): string {
   return rows
     .filter(([, key]) => payload[key] !== undefined && payload[key] !== '')
     .map(
       ([label, key]) =>
-        `<tr><td style="padding:4px 12px 4px 0;"><strong>${escapeHtml(label)}</strong></td><td style="padding:4px 0;">${escapeHtml(payload[key])}</td></tr>`,
+        `<tr><td style="padding:4px 12px 4px 0;"><strong>${escapeHtml(label)}</strong></td><td style="padding:4px 0;">${formatCellValue(key, payload[key])}</td></tr>`,
     )
     .join('');
-}
-
-function renderLane1NotificationHtml(payload: AuditPayload): string {
-  return [
-    `<h2>B2B SaaS Proof Scorecard PDF copy request</h2>`,
-    `<h3>Summary</h3><table>${renderTableRows(payload, SUMMARY_FIELDS)}</table>`,
-    `<h3>Pillar scores</h3><table>${renderTableRows(payload, PILLAR_FIELDS)}</table>`,
-  ].join('');
 }
 
 function renderAuditHtml(payload: AuditPayload): string {
@@ -147,14 +147,18 @@ function renderUserScorecardText(payload: AuditPayload, pdfUrl: string): string 
   ];
 
   if (payload.results_url) {
-    lines.push('', `Full interactive results link (easy to forward to your CEO or team):`, payload.results_url);
+    lines.push('', 'Full interactive results link (easy to forward to your CEO or team):', payload.results_url);
   }
 
   if (pdfUrl) {
-    lines.push('', `300-company stage benchmark PDF:`, pdfUrl);
+    lines.push('', '300-company stage benchmark PDF:', pdfUrl);
   } else {
     // TODO: set BENCHMARK_PDF_URL env var in Cloudflare Pages once the PDF is live.
-    lines.push('', `I'll follow up directly with the 300-company stage benchmark PDF shortly.`);
+    lines.push('', "I'll follow up directly with the 300-company stage benchmark PDF shortly.");
+  }
+
+  if (payload.newsletter_opt_in === 'true') {
+    lines.push('', 'You also opted in to occasional updates from the 300-company study.');
   }
 
   lines.push(
@@ -168,6 +172,59 @@ function renderUserScorecardText(payload: AuditPayload, pdfUrl: string): string 
   );
 
   return lines.join('\n');
+}
+
+function renderUserScorecardHtml(payload: AuditPayload, pdfUrl: string): string {
+  const confirmed = escapeHtml(payload.confirmed_score || '0');
+  const pending = Number(payload.pending_points || '0');
+  const maxScore = escapeHtml(payload.max_score || payload.confirmed_score || '0');
+  const tier = escapeHtml(payload.confirmed_tier || 'Scored');
+  const stage = escapeHtml(payload.stage_label || payload.stage || 'B2B SaaS');
+
+  const scoreLine =
+    pending > 0
+      ? `Confirmed score: <strong>${confirmed}/100</strong> (up to ${maxScore}/100 once we verify your Vendor Ego Ratio)`
+      : `Proof Score: <strong>${confirmed}/100</strong>`;
+
+  const blocks: string[] = [
+    '<p>Hi,</p>',
+    '<p>Here is a clean copy of your B2B SaaS Proof Scorecard results:</p>',
+    `<p>${scoreLine}<br>Tier: ${tier}<br>Stage: ${stage}</p>`,
+    [
+      '<p>Pillar breakdown:<br>',
+      `- Case study library: ${escapeHtml(payload.library_score ?? '0')}/20<br>`,
+      `- Conversion and money pages: ${escapeHtml(payload.conversion_score ?? '0')}/20<br>`,
+      `- Story craft: ${escapeHtml(payload.craft_score ?? '0')}/20<br>`,
+      `- AI Discoverability: ${escapeHtml(payload.aid_score ?? '0')}/15<br>`,
+      `- Customer video: ${escapeHtml(payload.video_score ?? '0')}/25</p>`,
+    ].join(''),
+  ];
+
+  if (payload.results_url && /^https?:\/\//i.test(payload.results_url)) {
+    const safeUrl = escapeHtml(payload.results_url);
+    blocks.push(
+      `<p>Full interactive results link (easy to forward to your CEO or team):<br><a href="${safeUrl}">${safeUrl}</a></p>`,
+    );
+  }
+
+  if (pdfUrl && /^https?:\/\//i.test(pdfUrl)) {
+    const safePdfUrl = escapeHtml(pdfUrl);
+    blocks.push(`<p>300-company stage benchmark PDF:<br><a href="${safePdfUrl}">${safePdfUrl}</a></p>`);
+  } else {
+    // TODO: set BENCHMARK_PDF_URL env var in Cloudflare Pages once the PDF is live.
+    blocks.push("<p>I'll follow up directly with the 300-company stage benchmark PDF shortly.</p>");
+  }
+
+  if (payload.newsletter_opt_in === 'true') {
+    blocks.push('<p>You also opted in to occasional updates from the 300-company study.</p>');
+  }
+
+  blocks.push(
+    '<p>Thanks for running the scorecard,<br>Jon McGreevy<br>Best Case Studio<br><a href="https://bestcasestud.io">bestcasestud.io</a></p>',
+    '<p>PS: Want a free manual check on your live site (JSON-LD schema, VideoObject markup, and whether your stories back up your homepage AI claims)? Just hit reply with your website URL.</p>',
+  );
+
+  return blocks.join('\n');
 }
 
 async function sendResendEmail(apiKey: string, body: Record<string, unknown>, label: string): Promise<void> {
@@ -235,29 +292,17 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         reply_to: toEmail,
         subject: `Your B2B SaaS Proof Scorecard (${scoreSummary}) + benchmark PDF`,
         text: renderUserScorecardText(payload, pdfUrl),
+        html: renderUserScorecardHtml(payload, pdfUrl),
       };
       if (!sameAsOwner) {
         userEmailPayload.cc = toEmail;
       }
 
-      await Promise.all([
-        sendResendEmail(
-          env.RESEND_API_KEY,
-          userEmailPayload,
-          'lane1-user-summary',
-        ),
-        sendResendEmail(
-          env.RESEND_API_KEY,
-          {
-            from: fromEmail,
-            to: toEmail,
-            reply_to: payload.work_email,
-            subject: `Scorecard PDF copy (${scoreSummary}): ${payload.work_email}`,
-            html: renderLane1NotificationHtml(payload),
-          },
-          'lane1-notify-jon',
-        ),
-      ]);
+      await sendResendEmail(
+        env.RESEND_API_KEY,
+        userEmailPayload,
+        'lane1-user-summary',
+      );
     } else {
       await sendResendEmail(
         env.RESEND_API_KEY,
