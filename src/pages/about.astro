@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import MobileCta from '../components/MobileCta.astro';
 import jonPhoto from '../assets/team/jon-portrait-1.jpg';
 import jessiePhoto from '../assets/team/jessie.jpg';
 
@@ -15,7 +14,7 @@ const books = [
     coverSrc: '/books/bad-positioning.webp',
     coverAlt: 'Cover of Bad Positioning Kills Good SaaS by Jon McGreevy',
     summary:
-      'Why strong B2B SaaS products stall when buyers cannot tell what makes them different — and how to sharpen positioning around real customer proof.',
+      'Why strong B2B SaaS products stall when buyers cannot tell what makes them different, and how to sharpen positioning around real customer proof.',
     href: amazonAuthorUrl,
     label: 'View on Jon\'s Amazon Author page ↗',
   },
@@ -50,7 +49,7 @@ const boutiqueReasons = [
   {
     num: '04',
     title: 'A predictable 28-day timeline',
-    body: 'Once your customer sits down for their 20 to 30 minute interview, all seven assets are delivered within 28 days. Clear milestones, structured project operations, and one clean review round — no lingering six-month agency projects.',
+    body: 'Once your customer sits down for their 25-minute interview, all seven assets are delivered within 28 days. Clear milestones, structured project operations, and one clean review round, with no lingering six-month agency projects.',
   },
 ];
 
@@ -61,7 +60,7 @@ const aboutSchema = [
     url: 'https://bestcasestud.io/about/',
     name: 'About Best Case Studio',
     description:
-      'Meet Jon McGreevy and Jessie McGreevy — the two-person studio behind Best Case Studio, producing done-for-you B2B video and written case studies.',
+      'Meet Jon McGreevy and Jessie McGreevy: the two-person studio behind Best Case Studio, producing done-for-you B2B video and written case studies.',
     mainEntity: { '@id': 'https://bestcasestud.io/#org' },
     inLanguage: 'en',
   },
@@ -71,7 +70,7 @@ const aboutSchema = [
     name: 'Jon McGreevy',
     jobTitle: 'Founder · Strategy, Interviews & Content',
     description:
-      'Over 9 years working with B2B SaaS and tech teams on positioning, messaging, and conversion — including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul. Author of Bad Positioning Kills Good SaaS and The First Domino.',
+      'Over 9 years working with B2B SaaS and tech teams on positioning, messaging, and conversion (including Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul). Author of Bad Positioning Kills Good SaaS and The First Domino.',
     worksFor: { '@id': 'https://bestcasestud.io/#org' },
     url: 'https://jonmcgreevy.com',
     knowsAbout: [
@@ -104,7 +103,7 @@ const aboutSchema = [
 
 <Base
   title="About Jon & Jessie McGreevy | Best Case Studio"
-  description="Meet Jon and Jessie McGreevy — the two-person B2B case study studio turning one customer conversation into 7 verifiable proof assets in 28 days."
+  description="Meet Jon and Jessie McGreevy: the two-person B2B case study studio turning one customer conversation into 7 verifiable proof assets in 28 days."
   schema={aboutSchema}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -118,13 +117,12 @@ const aboutSchema = [
         B2B buyers ignore marketing claims and AI slop. They trust a <span class="yel">real customer</span>, on the record.
       </h1>
       <p class="lede">
-        Best Case Studio exists for one reason: giving B2B sales and marketing teams verifiable, named-customer proof in their buyer's own words — without anybody on your team having to chase a single customer.
+        Best Case Studio exists for one reason: giving B2B sales and marketing teams verifiable, named-customer proof in their buyer's own words, without anybody on your team having to chase a single customer.
       </p>
       <div class="hero-ctas">
-        <Button href="/contact/" variant="primary">Book a discovery call</Button>
+        <Button href="/contact/" variant="primary" arrow>Book an intro call</Button>
         <Button href="/how-it-works/" variant="secondary">See how it works</Button>
       </div>
-      <MobileCta />
     </div>
   </section>
 
@@ -136,13 +134,13 @@ const aboutSchema = [
       </div>
       <div class="col-body">
         <p>
-          Every B2B website now sounds the same. AI made it effortless to publish polished claims, generic "customer success stories", and vague quotes attributed to "VP of Operations, Fortune 500 Company". Buying committees know it — and they tune it out.
+          Every B2B website now sounds the same. AI made it effortless to publish polished claims, generic "customer success stories", and vague quotes attributed to "VP of Operations, Fortune 500 Company". Buying committees know it, and they tune it out.
         </p>
         <p>
           What still cuts through in a committee deal is a real person, with a real job title, talking plainly on camera and in print about what was broken before they bought, why they chose you, and what changed afterwards.
         </p>
         <p>
-          Most teams know they need better case studies. They just never get built because nobody wants to pester happy customers, book interviews, wrangle video production, and chase approvals across three departments. We built Best Case Studio to take the entire job off your plate — from the first polite outreach to seven ready-to-use assets delivered within 28 days of the interview.
+          Most teams know they need better case studies. They just never get built because nobody wants to pester happy customers, book interviews, wrangle video production, and chase approvals across three departments. We built Best Case Studio to take the entire job off your plate, from the first polite outreach to seven ready-to-use assets delivered within 28 days of the interview.
         </p>
       </div>
     </div>
@@ -162,7 +160,7 @@ const aboutSchema = [
             <span class="role-tag">Founder · Strategy, Interviews &amp; Content</span>
             <h3>Jon McGreevy</h3>
             <p class="bio">
-              Jon has spent <strong>over 9 years</strong> working with B2B SaaS and technology teams on positioning, messaging, and conversion — including <strong>Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul</strong>.
+              Jon has spent <strong>over 9 years</strong> working with B2B SaaS and technology teams on positioning, messaging, and conversion, including <strong>Google, Elastic, Float, Scoro, ISMS.online, Vivaldi, and Projul</strong>.
             </p>
             <p class="bio">
               He runs every customer interview personally. That part is never delegated. Getting past rehearsed soundbites to the exact moment a buyer hesitated, switched, and saw results takes someone who understands both B2B positioning and how to hold a relaxed conversation on camera.
@@ -201,7 +199,7 @@ const aboutSchema = [
         <p class="eyebrow mono">Published work</p>
         <h2>Two books on B2B positioning and <em>conversion</em>.</h2>
         <p class="books-lede">
-          Case studies don't work in a vacuum — they work when they reinforce the exact argument your sales team needs to win. Jon wrote two books on the positioning and messaging foundations behind every story we produce.
+          Case studies don't work in a vacuum. They work when they reinforce the exact argument your sales team needs to win. Jon wrote two books on the positioning and messaging foundations behind every story we produce.
         </p>
       </div>
       <div class="book-grid">
@@ -268,10 +266,10 @@ const aboutSchema = [
       <p class="eyebrow mono">Ready when you are</p>
       <h2>Want to see if a customer story is the right move <span class="yel">right now</span>?</h2>
       <p class="cta-sub">
-        Book a free 30-minute discovery call with zero pitch — or read through the step-by-step 28-day process first.
+        Book a free 20-minute intro call with zero pitch, or read through the step-by-step 28-day process first.
       </p>
       <div class="cta-actions">
-        <Button href="/contact/" variant="primary">Book a discovery call</Button>
+        <Button href="/contact/" variant="accent" arrow>Book an intro call</Button>
         <Button href="/how-it-works/" variant="secondary">See how it works</Button>
       </div>
     </div>
@@ -501,7 +499,7 @@ const aboutSchema = [
   }
   .book-kicker {
     font-size: 11px;
-    color: #9e1c78;
+    color: var(--ink-soft);
   }
   .book-info h3 {
     font-family: var(--serif);
@@ -560,7 +558,7 @@ const aboutSchema = [
   .reason-num {
     display: block;
     font-size: 11px;
-    color: #a6197e;
+    color: var(--ink-soft);
     margin-bottom: 14px;
   }
   .reason h3 {
@@ -649,14 +647,23 @@ const aboutSchema = [
     gap: 12px;
     flex-wrap: wrap;
   }
-  .about-cta :global(.btn) {
-    border-color: var(--bg);
-    color: var(--bg);
+  .about-cta :global(.btn.secondary) {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff;
   }
-  .about-cta :global(.btn.primary) {
-    background: var(--pink);
-    color: var(--ink);
-    border-color: var(--pink);
+  .about-cta :global(.btn.secondary:hover) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ffffff;
+  }
+  .about-cta :global(.btn.accent) {
+    background: #ffe56e;
+    color: #161616;
+    border-color: #ffe56e;
+  }
+  .about-cta :global(.btn.accent:hover) {
+    background: #f5d84c;
+    border-color: #f5d84c;
   }
 
   @media (max-width: 960px) {

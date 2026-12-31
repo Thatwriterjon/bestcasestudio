@@ -51,7 +51,7 @@ const youtubeId = ex.video?.embedUrl.match(/embed\/([\w-]+)/)?.[1];
 const videoSchema: Record<string, unknown> | null = ex.video
   ? {
       '@type': 'VideoObject',
-      name: `${ex.client} & ${ex.customer} — B2B Video Case Study`,
+      name: `${ex.client} & ${ex.customer}: B2B Video Case Study`,
       description: ex.pageDescription,
       embedUrl: ex.video.embedUrl,
       ...(youtubeId ? { contentUrl: `https://www.youtube.com/watch?v=${youtubeId}` } : {}),

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Privacy Policy | Best Case Studio"
-  description="How Best Case Studio collects, uses, and protects your personal data. Two-person studio, no ad trackers, no data selling."
+  description="How Best Case Studio collects, uses, and protects your personal data. Two-person UK studio, clear cookie and analytics practices, no data selling."
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Privacy', url: '/privacy/' },
@@ -14,53 +14,67 @@ import Base from '../layouts/Base.astro';
     <div class="wrap-article">
       <p class="eyebrow mono">Privacy</p>
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 1 July 2026</p>
+      <p class="updated">Last updated: 31 December 2026</p>
 
       <p>
         Best Case Studio is a two-person studio (Jon and Jessie McGreevy) producing B2B case
         studies. This policy explains what personal data we collect, why, and what you can do
-        about it. Any questions, email <a href="mailto:jon@bestcasestud.io">jon@bestcasestud.io</a>.
+        about it. For any questions, email <a href="mailto:jon@bestcasestud.io">jon@bestcasestud.io</a>.
       </p>
 
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Information you give us.</strong> When you email us, fill in a form, or book a
-          call, we collect your name, email address, company, and anything else you choose to
-          tell us.
+          <strong>Information you give us.</strong> When you email us, fill in a contact form, or
+          book a call, we collect your name, email address, company, and anything else you choose
+          to tell us. If you use our Proof Scorecard, we optionally collect your work email address
+          and website URL when you request a PDF report or manual proof audit.
         </li>
         <li>
-          <strong>Booking data.</strong> We use Calendly to schedule discovery calls. When you
-          book, Calendly processes your name, email, and scheduling details on our behalf.
+          <strong>Booking data.</strong> We use Calendly to schedule 20-minute intro calls. When
+          you book, Calendly processes your name, email address, and scheduling details on our
+          behalf.
         </li>
         <li>
-          <strong>Technical data.</strong> Our host, Cloudflare, processes standard server logs
-          (such as IP address and browser type) to serve and secure the site. We don't run
-          advertising or cross-site tracking.
+          <strong>Interview recordings.</strong> During client case study projects, we use
+          Riverside to record remote video and audio interviews with consenting, named customers.
+        </li>
+        <li>
+          <strong>Analytics and technical data.</strong> We use Google Analytics 4
+          (<code>G-RQTLRXMYNV</code>) to understand aggregated site traffic and page performance.
+          Our host, Cloudflare, also processes standard server logs (such as IP address and
+          browser type) to serve and secure the site. We do not run cross-site advertising
+          trackers or sell your data.
         </li>
       </ul>
 
       <h2>How we use it</h2>
       <p>
-        We use your data to reply to you, run discovery calls, deliver our services, and operate
-        and secure the website. Our lawful bases are performing a contract with you and our
-        legitimate interest in running the studio. We do not sell your data or use it for
-        advertising.
+        We use your data to reply to enquiries, run 20-minute intro calls, record and produce
+        customer case studies, deliver requested Proof Scorecard reports or audits, measure
+        aggregated site performance, and operate and secure the website. Our lawful bases are
+        performing a contract with you, taking steps at your request before entering a contract,
+        and our legitimate interest in running and improving the studio. We do not sell your
+        personal data.
       </p>
 
       <h2>Who we share it with</h2>
       <p>
-        We share data only with the service providers who help us run the business — Calendly
-        (scheduling), our email provider, and Cloudflare (hosting and security) — and they
-        process it on our instructions. Some providers are based outside the UK; where they are,
-        they rely on appropriate safeguards for international transfers. We may also disclose
-        data if the law requires it.
+        We share data only with the service providers who help us run the studio: Calendly
+        (scheduling), Riverside (remote video interview recording), Google Analytics 4 (site
+        analytics), our email provider, and Cloudflare (hosting and security). They process data
+        on our instructions. Some providers are based outside the UK; where they are, they rely
+        on appropriate safeguards for international transfers. We may also disclose data if the
+        law requires it.
       </p>
 
       <h2>Cookies</h2>
       <p>
-        The site itself sets no marketing cookies. Calendly may set cookies when you use its
-        booking widget — see Calendly's own privacy policy for details.
+        This website uses Google Analytics 4 (<code>G-RQTLRXMYNV</code>), which sets analytics
+        cookies to measure aggregated visitor counts and page interactions. Calendly may also set
+        cookies when you open its booking widget. See Google's and Calendly's own privacy
+        policies for details. You can block, restrict, or clear cookies at any time through your
+        browser settings.
       </p>
 
       <h2>How long we keep it</h2>
@@ -141,13 +155,21 @@ import Base from '../layouts/Base.astro';
     border-bottom: 1px solid var(--rule);
   }
   li::before {
-    content: '—';
+    content: '•';
     position: absolute;
-    left: 0;
-    color: var(--pink);
+    left: 2px;
+    color: var(--ink);
+    font-weight: 700;
   }
   li strong {
     font-weight: 600;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 14px;
+    background: var(--bg-2);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
   a {
     text-decoration: underline;
@@ -155,6 +177,6 @@ import Base from '../layouts/Base.astro';
     text-decoration-thickness: 1px;
   }
   a:hover {
-    color: var(--pink);
+    color: var(--ink-soft);
   }
 </style>

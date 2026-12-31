@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
+import jonPhoto from '../assets/team/jon-portrait-1.jpg';
 
 const calendlyUrl = 'https://calendly.com/thatwriterjon/best-case-studio';
 
@@ -8,7 +10,7 @@ const contactSchema = {
   '@type': 'ContactPage',
   '@id': 'https://bestcasestud.io/contact/#page',
   name: 'Contact Best Case Studio',
-  description: 'Book a free 30-minute discovery call or email jon@bestcasestud.io.',
+  description: 'Book a free 20-minute intro call or email jon@bestcasestud.io.',
   url: 'https://bestcasestud.io/contact/',
   mainEntity: { '@id': 'https://bestcasestud.io/#org' },
 };
@@ -16,7 +18,7 @@ const contactSchema = {
 
 <Base
   title="Book a Call or Free Case Study Audit | Best Case Studio"
-  description="Book a free 30-minute discovery call or email a live case study for a free written audit (no call required). Fixed pricing, 28-day turnaround."
+  description="Book a free 20-minute intro call or email a live case study for a free written audit (no call required). Fixed pricing, 28-day turnaround."
   schema={[contactSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -29,27 +31,36 @@ const contactSchema = {
       <div class="head">
         <p class="eyebrow mono">A customer worth <span class="yelhl">featuring</span>?</p>
         <h1>
-          Book a <em>discovery call</em> — or request a free audit.
+          Book a <em>20-minute intro call</em>, or request a free audit.
         </h1>
         <p class="lede">
-          30 minutes, remote, free. We talk through your customers, your sales motion, and whether case studies are the right move right now — <em>zero pitch</em>. Prefer email? Send us a live case study for a free written audit, no call required.
+          20 minutes, remote, free. We talk through your customers, your sales motion, and whether case studies are the right move right now, with <em>zero pitch</em>. Prefer email? Send us a live case study for a free written audit, no call required.
         </p>
-        <p class="sub">Or skip the call and email <a href="mailto:jon@bestcasestud.io?subject=Discovery%20call">jon@bestcasestud.io</a>. We aim to reply within one business day.</p>
+        <p class="sub">Or skip the call and email <a href="mailto:jon@bestcasestud.io?subject=Intro%20call">jon@bestcasestud.io</a>. We aim to reply within one business day.</p>
         <p class="sub"><a href="/pricing/">See our pricing →</a></p>
       </div>
 
       <div class="booking">
         <div class="meta">
-          <div class="row"><span class="k">Duration</span><span class="v">30 minutes</span></div>
+          <div class="row"><span class="k">Duration</span><span class="v">20 minutes</span></div>
           <div class="row"><span class="k">Format</span><span class="v">Remote · video call</span></div>
           <div class="row"><span class="k">Cost</span><span class="v"><em>Free</em></span></div>
           <div class="row"><span class="k">Pitch level</span><span class="v">Zero</span></div>
           <div class="row"><span class="k">Output</span><span class="v">An honest answer</span></div>
-          <div class="row last"><span class="k">Or email</span><span class="v"><a href="mailto:jon@bestcasestud.io?subject=Discovery%20call">jon@bestcasestud.io</a></span></div>
+          <div class="row last"><span class="k">Or email</span><span class="v"><a href="mailto:jon@bestcasestud.io?subject=Intro%20call">jon@bestcasestud.io</a></span></div>
         </div>
 
         <div class="booking-launch">
-          <p class="booking-launch-lede">Pick a time that works for you — the calendar opens in a pop-up window, so it always fits your screen.</p>
+          <div class="booking-host">
+            <div class="host-avatar">
+              <Image src={jonPhoto} alt="Jon McGreevy" width={52} height={52} loading="eager" format="webp" />
+            </div>
+            <div class="host-meta">
+              <p class="host-eyebrow">20-minute intro call</p>
+              <p class="host-name">Jon McGreevy · Founder</p>
+            </div>
+          </div>
+          <p class="booking-launch-lede">Pick a time that works for you. The calendar opens in a pop-up window, so it always fits your screen.</p>
           <Button
             href={calendlyUrl}
             variant="primary"
@@ -80,7 +91,7 @@ const contactSchema = {
           <h2>What happens on the call.</h2>
           <ol>
             <li>You tell us about a customer or two you'd want featured, and why.</li>
-            <li>We ask the questions that decide whether a case study is the right move for you right now — or whether something else would serve you better.</li>
+            <li>We ask the questions that decide whether a case study is the right move for you right now, or whether something else would serve you better.</li>
             <li>If it's a fit, we walk through the process, timeline, and how the customer interview works.</li>
             <li>If it isn't a fit, we say so on the call. No follow-up sequence.</li>
           </ol>
@@ -237,7 +248,7 @@ const contactSchema = {
   }
   .row .v em {
     font-style: italic;
-    color: #9e1c78;
+    color: var(--ink);
   }
   .row.last .v a {
     text-decoration: underline;
@@ -249,11 +260,60 @@ const contactSchema = {
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
-    min-width: 320px;
-    border: none;
+    min-width: 0;
+    border: 1px solid rgba(22, 22, 22, 0.08);
     border-radius: 24px;
     background: var(--surface);
     padding: 48px;
+  }
+  .booking-host {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+    width: 100%;
+  }
+  .host-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--dark);
+    background: var(--bg-2);
+  }
+  .host-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .host-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .host-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: #fcf8e8;
+    border: 1px solid rgba(22, 22, 22, 0.08);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin: 0;
+    align-self: flex-start;
+  }
+  .host-name {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin: 2px 0 0;
   }
   .booking-launch-lede {
     font-family: var(--serif);

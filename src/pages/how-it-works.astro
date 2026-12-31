@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import MobileCta from '../components/MobileCta.astro';
 import { pricingConfig } from '../data/pricing.config';
 
 const { video, pack, written } = pricingConfig;
@@ -24,7 +23,7 @@ const timelineSteps = [
     num: '01',
     timing: 'Day 0',
     title: 'One warm intro',
-    body: 'You tell us which customer you want featured and send one short warm intro email. We have a quick alignment chat on the story angle and messaging pillars — no giant briefing doc or 12-page creative questionnaire required.',
+    body: 'You tell us which customer you want featured and send one short warm intro email. We have a quick alignment chat on the story angle and messaging pillars. No giant briefing doc or 12-page creative questionnaire required.',
   },
   {
     num: '02',
@@ -36,7 +35,7 @@ const timelineSteps = [
     num: '03',
     timing: 'The interview',
     title: 'Jon runs the recorded conversation',
-    body: 'Jon hosts a relaxed, 20 to 30 minute remote interview on Riverside. No rigid script, no stiff interrogation — just an experienced B2B interviewer guiding your customer to tell the story naturally in their own words.',
+    body: 'Jon hosts a relaxed 25-minute remote interview on Riverside. No rigid script, no stiff interrogation: just an experienced B2B interviewer guiding your customer to tell the story naturally in their own words.',
   },
   {
     num: '04',
@@ -59,7 +58,7 @@ const customerExperience = [
   },
   {
     kicker: 'Zero tech friction',
-    title: 'One browser link — no downloads',
+    title: 'One browser link, no downloads',
     body: 'We record remotely on Riverside right inside Chrome, Edge, or Safari. We send simple two-minute mic and lighting pointers ahead of time so they look and sound sharp.',
   },
   {
@@ -70,12 +69,12 @@ const customerExperience = [
   {
     kicker: 'Co-branded upside',
     title: 'Polished assets they can share too',
-    body: 'They walk away looking like a smart operator who solved a real business problem — with crisp video clips and LinkedIn assets they can share on their own channels.',
+    body: 'They walk away looking like a smart operator who solved a real business problem, with crisp video clips and LinkedIn assets they can share on their own channels.',
   },
   {
     kicker: 'Sensitive data',
     title: 'Keep confidential numbers safe',
-    body: 'We only publish named-customer stories, but you never have to share raw revenue or proprietary metrics — we can frame outcomes as percentages or ranges.',
+    body: 'We only publish named-customer stories, but you never have to share raw revenue or proprietary metrics. We can frame outcomes as percentages or ranges.',
   },
 ];
 
@@ -135,7 +134,7 @@ const hiwFaq = [
   },
   {
     q: 'What if our customer wants edits after seeing the draft?',
-    a: 'We make them. Your customer has full approval rights before anything goes live — if they want a quote tightened, a clip trimmed, or a sensitive number expressed as a percentage or range, we handle it promptly.',
+    a: 'We make them. Your customer has full approval rights before anything goes live. If they want a quote tightened, a clip trimmed, or a sensitive number expressed as a percentage or range, we handle it promptly.',
   },
   {
     q: 'How does the 28-day turnaround work?',
@@ -143,11 +142,11 @@ const hiwFaq = [
   },
   {
     q: 'Do you produce anonymous or disguised case studies?',
-    a: 'No. We only produce named-customer stories — if a prospect cannot verify who said it, it does not build trust. We can omit confidential internal figures or share results as ranges, and your customer approves every word.',
+    a: 'No. We only produce named-customer stories. If a prospect cannot verify who said it, it does not build trust. We can omit confidential internal figures or share results as ranges, and your customer approves every word.',
   },
   {
     q: 'What if my customer is camera-shy?',
-    a: `If a great customer is happy to go on the record in writing but not on video, we also offer written-only case studies for ${written.price} — delivered within 28 days of the interview.`,
+    a: `If a great customer is happy to go on the record in writing but not on video, we also offer written-only case studies for ${written.price}, delivered within 28 days of the interview.`,
   },
 ];
 
@@ -157,7 +156,7 @@ const webPageSchema = {
   url: 'https://bestcasestud.io/how-it-works/',
   name: 'How It Works: 7 Proof Assets in 28 Days | Best Case Studio',
   description:
-    'One 20-30 minute customer interview turned into 7 written, video, and social proof assets in 28 days — with zero chasing for your team.',
+    'One 25-minute customer interview turned into 7 written, video, and social proof assets in 28 days, with zero chasing for your team.',
   inLanguage: 'en',
 };
 
@@ -188,7 +187,7 @@ const videoObjectSchema = founderVideoEmbedUrl
 
 <Base
   title="How It Works: 7 Proof Assets in 28 Days | Best Case Studio"
-  description="One 20-30 minute customer interview turned into 7 written, video, and social proof assets in 28 days — with zero chasing for your team."
+  description="One 25-minute customer interview turned into 7 written, video, and social proof assets in 28 days, with zero chasing for your team."
   schema={[webPageSchema, faqSchema]}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -204,13 +203,12 @@ const videoObjectSchema = founderVideoEmbedUrl
             One conversation. <span class="yel">Seven proof assets</span> in 28 days.
           </h1>
           <p class="lede">
-            You send one warm intro email. Jessie handles the ask, scheduling, and approvals. Jon runs a relaxed 20 to 30 minute remote interview. Within 28 days, your team has a finished written case study, customer videos, social clips, a LinkedIn carousel, and sales enablement copy ready to deploy.
+            You send one warm intro email. Jessie handles the ask, scheduling, and approvals. Jon runs a relaxed 25-minute remote interview. Within 28 days, your team has a finished written case study, customer videos, social clips, a LinkedIn carousel, and sales enablement copy ready to deploy.
           </p>
           <div class="hero-ctas">
-            <Button href="/contact/" variant="primary">Book a discovery call</Button>
+            <Button href="/contact/" variant="primary" arrow>Book an intro call</Button>
             <Button href="/examples/saasydb-leadforce-solutions/" variant="secondary">See a finished example</Button>
           </div>
-          <MobileCta />
         </div>
 
         {founderVideoId && (
@@ -267,7 +265,7 @@ const videoObjectSchema = founderVideoEmbedUrl
         <p class="eyebrow mono">For your customer</p>
         <h2>What your customer <em>actually experiences</em>.</h2>
         <p class="ce-lede">
-          The biggest hesitation most founders have isn't budget — it's worrying a case study will feel like an awkward favour that burns goodwill with a great customer. We designed the entire interview experience so your customer enjoys it.
+          The biggest hesitation most founders have isn't budget; it's worrying a case study will feel like an awkward favour that burns goodwill with a great customer. We designed the entire interview experience so your customer enjoys it.
         </p>
       </div>
       <div class="ce-grid">
@@ -288,7 +286,7 @@ const videoObjectSchema = founderVideoEmbedUrl
         <p class="eyebrow mono">All 7 deliverables · {video.price}</p>
         <h2>Everything you get from <em>one interview</em>.</h2>
         <p class="del-lede">
-          One 20 to 30 minute conversation fuels your website, outbound sequences, LinkedIn feed, and live enterprise deals — delivered within 28 days of the interview.
+          One 25-minute conversation fuels your website, outbound sequences, LinkedIn feed, and live enterprise deals, delivered within 28 days of the interview.
         </p>
       </div>
       <ol class="del-list">
@@ -319,13 +317,13 @@ const videoObjectSchema = founderVideoEmbedUrl
       </div>
       <div class="col-body">
         <p>
-          We never produce anonymous or "Leading FinTech Company" case studies. If a sceptical buying committee cannot verify who spoke, the story doesn't do its job. We can always leave out sensitive internal numbers or frame results as percentages or ranges — and your customer signs off on every word before publication.
+          We never produce anonymous or "Leading FinTech Company" case studies. If a sceptical buying committee cannot verify who spoke, the story doesn't do its job. We can always leave out sensitive internal numbers or frame results as percentages or ranges, and your customer signs off on every word before publication.
         </p>
         <p>
           <strong>Simple pricing:</strong> {video.price} for a complete single video case study (50% upfront, 50% on first draft), or {pack.price} for a 3-Story Pack ({pack.perStoryPrice}/story, valid 12 months, no retainer). Customer not comfortable on camera? Written-only stories are {written.price}.
         </p>
         <div class="policy-links">
-          <Button href="/contact/" variant="primary">Book a discovery call</Button>
+          <Button href="/contact/" variant="accent" arrow>Book an intro call</Button>
           <Button href="/pricing/" variant="secondary">See full pricing</Button>
         </div>
       </div>
@@ -552,7 +550,7 @@ const videoObjectSchema = founderVideoEmbedUrl
   }
   .t-num {
     font-size: 12px;
-    color: #9e1c78;
+    color: var(--ink-soft);
   }
   .t-timing {
     font-size: 10px;
@@ -583,7 +581,7 @@ const videoObjectSchema = founderVideoEmbedUrl
     border-bottom: 1px solid var(--rule);
   }
   .customer-exp .eyebrow {
-    color: #9e1c78;
+    color: var(--ink-soft);
   }
   .ce-head h2 {
     font-family: var(--serif);
@@ -684,7 +682,7 @@ const videoObjectSchema = founderVideoEmbedUrl
   }
   .del-num {
     font-size: 12px;
-    color: #a6197e;
+    color: var(--ink-soft);
   }
   .del-main h3 {
     font-family: var(--serif);
@@ -747,14 +745,23 @@ const videoObjectSchema = founderVideoEmbedUrl
     flex-wrap: wrap;
     margin-top: 32px;
   }
-  .policy-cta :global(.btn) {
-    border-color: var(--bg);
-    color: var(--bg);
+  .policy-cta :global(.btn.secondary) {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff;
   }
-  .policy-cta :global(.btn.primary) {
-    background: var(--pink);
-    color: var(--ink);
-    border-color: var(--pink);
+  .policy-cta :global(.btn.secondary:hover) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ffffff;
+  }
+  .policy-cta :global(.btn.accent) {
+    background: #ffe56e;
+    color: #161616;
+    border-color: #ffe56e;
+  }
+  .policy-cta :global(.btn.accent:hover) {
+    background: #f5d84c;
+    border-color: #f5d84c;
   }
 
   /* ---- FAQ ---- */

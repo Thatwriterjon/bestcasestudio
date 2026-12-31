@@ -686,7 +686,7 @@ export const examples: CaseStudyExample[] = [
     region: 'United States',
     title:
       "How LeadForce Solutions found SaaS leads that don't exist in other databases with SaasyDB",
-    deck: `<a href="https://www.leadforce.solutions/" target="_blank" rel="noopener noreferrer">LeadForce Solutions</a>, a go-to-market engineering firm for AI and software companies, needed a lead source with contacts that weren't already saturated with outreach from competing agencies. Founder Aaron Gusinov discovered <a href="https://www.saasydb.com/" target="_blank" rel="noopener noreferrer">SaasyDB</a> through a recommendation from go-to-market practitioner Taylor Heron, tested the data with a monthly subscription, and found that most contacts <strong>did not appear in any other database</strong> he checked. When scored against his target persona criteria, the majority of SaasyDB leads landed in <strong>"perfect fit" or "good fit"</strong> — a hit rate he had not seen from broader platforms. Aaron purchased a lifetime deal for $1,500, calling it his best investment in lead sourcing. Cold email campaigns using SaasyDB leads produce a <strong>3% overall reply rate</strong> with 10–15% positive responses.`,
+    deck: `<a href="https://www.leadforce.solutions/" target="_blank" rel="noopener noreferrer">LeadForce Solutions</a>, a go-to-market engineering firm for AI and software companies, needed a lead source with contacts that weren't already saturated with outreach from competing agencies. Founder Aaron Gusinov discovered <a href="https://www.saasydb.com/" target="_blank" rel="noopener noreferrer">SaasyDB</a> through a recommendation from go-to-market practitioner Taylor Heron, tested the data with a monthly subscription, and found that most contacts <strong>did not appear in any other database</strong> he checked. When scored against his target persona criteria, the majority of SaasyDB leads landed in <strong>"perfect fit" or "good fit"</strong>, a hit rate he had not seen from broader platforms. Aaron purchased a lifetime deal for $1,500, calling it his best investment in lead sourcing. Cold email campaigns using SaasyDB leads produce a <strong>3% overall reply rate</strong> with 10–15% positive responses.`,
     hero: { value: 'Not found elsewhere', label: 'most SaasyDB contacts don\'t appear anywhere else' },
     metrics: [
       { value: 'Majority', label: 'scored "perfect fit" against B2B and decision-maker criteria' },
@@ -695,7 +695,7 @@ export const examples: CaseStudyExample[] = [
       { value: '~6 months', label: 'duration of SaasyDB usage at time of interview' },
     ],
     profile: [
-      { label: 'Organization', value: 'LeadForce Solutions' },
+      { label: 'Organisation', value: 'LeadForce Solutions' },
       { label: 'Location', value: 'New York, US' },
       { label: 'Sector', value: 'Go-to-market engineering and outbound systems for AI/software companies' },
       { label: 'Size', value: 'Solo founder' },
@@ -737,7 +737,7 @@ export const examples: CaseStudyExample[] = [
         {
           src: '/examples/saasydb-leadforce-solutions/clip-1.mp4',
           poster: '/examples/saasydb-leadforce-solutions/clip-1-poster.webp',
-          caption: `What SaasyDB wasn't at first — and why the data quality outweighed all of it.`,
+          caption: `What SaasyDB wasn't at first, and why the data quality outweighed all of it.`,
         },
         {
           src: '/examples/saasydb-leadforce-solutions/clip-2.mp4',
@@ -747,7 +747,7 @@ export const examples: CaseStudyExample[] = [
         {
           src: '/examples/saasydb-leadforce-solutions/clip-3.mp4',
           poster: '/examples/saasydb-leadforce-solutions/clip-3-poster.webp',
-          caption: `Aaron flagged slow exports — Stuart fixed them. Proof the vendor listens.`,
+          caption: `Aaron flagged slow exports and Stuart fixed them: proof the vendor listens.`,
         },
         {
           src: '/examples/saasydb-leadforce-solutions/clip-4.mp4',
@@ -756,14 +756,14 @@ export const examples: CaseStudyExample[] = [
         },
       ],
       carouselSlides: [
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-1.webp', alt: `"Cold email doesn't have a copy problem. It has a list problem." — Aaron Gusinov, Founder at LeadForce Solutions` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-1.webp', alt: `"Cold email doesn't have a copy problem. It has a list problem." (Aaron Gusinov, Founder at LeadForce Solutions)` },
         { src: '/examples/saasydb-leadforce-solutions/carousel/slide-2.webp', alt: `The problem: You don't know whether the leads you just bought are already getting fifty other pitches this week.` },
         { src: '/examples/saasydb-leadforce-solutions/carousel/slide-3.webp', alt: `Why it exists: General databases sort companies by the label the company picked for itself on LinkedIn.` },
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-4.webp', alt: `Why the usual solutions fail: you export 100,000 and prune it down to 10,000 — you've paid to evaluate 90,000 people you never wanted.` },
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-5.webp', alt: `The test: Aaron scored a sample against his own criteria — B2B, vertical, decision-makers present.` },
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-6.webp', alt: `What happened: "the majority, obviously, of the leads that came from SaasyDB fell into the perfect and good fit." — Aaron Gusinov` },
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-7.webp', alt: `Verdict: "if you want niche data that is not as present in other databases, this is the place to go." — Aaron Gusinov` },
-        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-8.webp', alt: `Advice to future customers: take a month, score a sample against your own criteria — "the risk to reward trade-off is very asymmetrical in your favor."` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-4.webp', alt: `Why the usual solutions fail: you export 100,000 and prune it down to 10,000, so you've paid to evaluate 90,000 people you never wanted.` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-5.webp', alt: `The test: Aaron scored a sample against his own criteria: B2B, vertical, decision-makers present.` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-6.webp', alt: `What happened: "the majority, obviously, of the leads that came from SaasyDB fell into the perfect and good fit." (Aaron Gusinov)` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-7.webp', alt: `Verdict: "if you want niche data that is not as present in other databases, this is the place to go." (Aaron Gusinov)` },
+        { src: '/examples/saasydb-leadforce-solutions/carousel/slide-8.webp', alt: `Advice to future customers: take a month, score a sample against your own criteria. "The risk to reward trade-off is very asymmetrical in your favor."` },
       ],
     },
     sections: [
@@ -800,7 +800,7 @@ export const examples: CaseStudyExample[] = [
         heading: 'Why did LeadForce Solutions choose SaasyDB over other databases?',
         body: [
           `Aaron is candid about what SaasyDB was not when he joined approximately six months before the interview. It did not have the slickest interface. Export times were slow. There were UI issues. But the data quality overrode those friction points.`,
-          `Two factors drove his decision. First, niche specificity — SaasyDB focuses exclusively on SaaS and software companies. With other databases, Aaron would export a broader list and then run AI scripts to prune it. With SaasyDB, the gap between the raw export and a qualified list was smaller because the database was already filtered to his market. Second, the contacts did not appear elsewhere. In cold email, reaching people who aren't already getting dozens of other pitches matters.`,
+          `Two factors drove his decision. First, niche specificity: SaasyDB focuses exclusively on SaaS and software companies. With other databases, Aaron would export a broader list and then run AI scripts to prune it. With SaasyDB, the gap between the raw export and a qualified list was smaller because the database was already filtered to his market. Second, the contacts did not appear elsewhere. In cold email, reaching people who aren't already getting dozens of other pitches matters.`,
         ],
         quote: {
           text: `I would cross-reference, I'm like, can I find this contact in another database? And I couldn't. So for me, that was very attractive.`,
@@ -816,7 +816,7 @@ export const examples: CaseStudyExample[] = [
       {
         heading: 'What results has LeadForce Solutions seen?',
         body: [
-          `Aaron uses SaasyDB primarily to source leads for his own client acquisition, running cold email campaigns to AI and software company founders. His outreach is deliberately unscalable — custom video research for each prospect — trading volume for relevance.`,
+          `Aaron uses SaasyDB primarily to source leads for his own client acquisition, running cold email campaigns to AI and software company founders. His outreach is deliberately unscalable (custom video research for each prospect), trading volume for relevance.`,
           `He doesn't need high volume. Aaron targets five high-end clients and approximately ten smaller engagements, so each qualified response counts. SaasyDB also doubles as a sales tool: one client needed to target SaaS companies, and Aaron pitched his access to a proprietary database that most competitors don't know about.`,
           `He committed to a lifetime deal after validating the data on a monthly subscription.`,
         ],
@@ -828,7 +828,7 @@ export const examples: CaseStudyExample[] = [
       {
         heading: 'Aaron recommends testing with a monthly subscription',
         body: [
-          `The risk is low, Aaron says: "the risk to reward trade-off is very asymmetrical in your favor." Start with a monthly subscription — approximately $90–$100 at the time of the interview — test a sample of leads against your own scoring criteria, and decide from results.`,
+          `The risk is low, Aaron says: "the risk to reward trade-off is very asymmetrical in your favor." Start with a monthly subscription (approximately $90–$100 at the time of the interview), test a sample of leads against your own scoring criteria, and decide from results.`,
         ],
         quote: {
           text: `Right now, it's good enough that Taylor Heron, who's like a big boy, called him out. And this is the worst that it will ever be because it's only going to improve.`,
@@ -838,7 +838,7 @@ export const examples: CaseStudyExample[] = [
     ],
     cta: {
       heading: 'Ready to reach founders who aren\'t already buried in outreach?',
-      body: `The hardest part of cold email isn't the offer — it's landing in an inbox that isn't already full of the same pitch. LeadForce Solutions sources SaaS contacts through SaasyDB that most competing databases don't carry, and the majority score as a genuine fit against a real persona.`,
+      body: `The hardest part of cold email isn't the offer; it's landing in an inbox that isn't already full of the same pitch. LeadForce Solutions sources SaaS contacts through SaasyDB that most competing databases don't carry, and the majority score as a genuine fit against a real persona.`,
       links: [
         { label: 'See what\'s in the database', href: 'https://www.saasydb.com/' },
       ],
@@ -946,7 +946,7 @@ export const kitAssets: KitAsset[] = [
     n: '01',
     key: 'video-case',
     title: 'Video case study',
-    tag: 'VIDEO · 2–4 MIN',
+    tag: 'VIDEO · 2–3 MIN',
     desc: "The full story, in your customer's own words, on camera.",
   },
   {
@@ -960,8 +960,8 @@ export const kitAssets: KitAsset[] = [
     n: '03',
     key: 'video-testi',
     title: 'Video testimonial',
-    tag: 'VIDEO · ~30 SEC',
-    desc: 'A short, sharp cut for your homepage and socials.',
+    tag: 'VIDEO · ~50 SEC',
+    desc: 'A 50-second homepage cut, sharpened for your hero and socials.',
   },
   {
     n: '04',
