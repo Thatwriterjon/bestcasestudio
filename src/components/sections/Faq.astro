@@ -4,7 +4,6 @@ import SectionHead from '../SectionHead.astro';
 
 const items = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
 
-/** Strip basic inline HTML (e.g. <em>) so the schema text matches the plain rendered question/answer. */
 const stripHtml = (s: string) => s.replace(/<[^>]*>/g, '');
 
 const faqSchema = {
@@ -27,9 +26,13 @@ const faqSchema = {
 />
 
 <section id="faq" class="faq">
-  <div class="wrap-tight">
-    <SectionHead title="Frequently asked <em>questions</em>." compact />
-    <p class="lede">Everything you need to know before sending us a case study.</p>
+  <div class="wrap-tight faq-wrap">
+    <SectionHead
+      align="center"
+      title="Common questions"
+      subhead="Everything you need to know before sending us a case study."
+    />
+
     <div class="faq-list">
       {items.map(({ data: q }) => (
         <details class="q">
@@ -48,38 +51,42 @@ const faqSchema = {
 
 <style>
   .faq {
-    padding: 120px 0;
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--rule);
+    padding: 0 0 136px;
+    background: var(--bg);
   }
-  .lede {
-    font-size: 19px;
-    line-height: 1.45;
-    max-width: 60ch;
-    margin: 0 0 40px;
-    color: var(--ink-soft);
+  .faq-wrap {
+    max-width: 900px;
   }
   .faq-list {
-    border-top: 1px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   details.q {
-    border-bottom: 1px solid var(--rule);
-    padding: 0;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 0 28px;
+    outline: 4px solid transparent;
+    transition: outline-color 0.2s ease;
+  }
+  details.q:hover {
+    outline-color: var(--rule-strong);
   }
   details.q summary {
     list-style: none;
-    padding: 28px 0;
+    padding: 24px 0;
     cursor: pointer;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 32px;
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 24px;
+    gap: 24px;
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: 22px;
     line-height: 1.25;
-    letter-spacing: -0.01em;
-    transition: color 0.15s;
+    letter-spacing: -0.015em;
+    color: var(--dark);
   }
   details.q summary::-webkit-details-marker {
     display: none;
@@ -88,33 +95,59 @@ const faqSchema = {
     font-style: italic;
   }
   details.q .marker {
-    flex: 0 0 32px;
-    text-align: right;
-    font-family: var(--serif);
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 32px;
+    font-size: 22px;
     line-height: 1;
-    color: var(--ink);
-    transition: transform 0.2s;
-    font-style: italic;
+    color: var(--dark);
+    transition: transform 0.2s ease, background 0.2s ease;
   }
   details.q[open] .marker {
     transform: rotate(45deg);
+    background: #ffe56e;
+    color: #161616;
   }
   details.q .a {
-    padding: 0 0 32px;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink);
-    max-width: 72ch;
+    padding: 0 0 26px;
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 68ch;
   }
   details.q .a p {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
   }
   details.q .a p:last-child {
     margin-bottom: 0;
   }
   details.q .a :global(em) {
     font-style: italic;
+  }
+  details.q .a :global(a) {
+    color: #161616;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .faq {
+      padding: 0 0 96px;
+    }
+    details.q {
+      padding: 0 20px;
+    }
+    details.q summary {
+      font-size: 19px;
+      padding: 20px 0;
+    }
   }
 </style>

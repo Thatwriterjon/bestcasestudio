@@ -9,13 +9,11 @@ const featuredReviews = (await getCollection('testimonials'))
 
 <section class="logos" aria-label="Best Case Studio clients">
   <div class="wrap">
-    <div class="head mono">
-      <span class="head-label"><span class="pip" aria-hidden="true"></span>Best Case Studio clients</span>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
+    <p class="logos-eyebrow">A done-for-you case study studio for B2B SaaS teams</p>
+
     <ul class="studio-grid">
       {studioClientLogos.map((logo) => (
-        <li class:list={['logo', logo.svgPath && 'has-image', logo.scale && `is-${logo.scale}`]}>
+        <li class:list={['logo-tile', logo.scale && `is-${logo.scale}`]}>
           {logo.svgPath ? (
             <img
               src={logo.svgPath}
@@ -32,12 +30,12 @@ const featuredReviews = (await getCollection('testimonials'))
     </ul>
 
     {featuredReviews.map(({ data: t }) => (
-      <article class="clutch-featured" aria-label="Verified client review">
+      <article class="clutch-card" aria-label="Verified client review">
         <p class="clutch-quote" set:html={t.quote} />
         <div class="clutch-foot">
           <div class="clutch-author">
             {t.avatar ? (
-              <img class="clutch-avatar" src={t.avatar} alt={t.name} loading="eager" width="44" height="44" />
+              <img class="clutch-avatar" src={t.avatar} alt={t.name} loading="eager" width="46" height="46" />
             ) : (
               <span class="clutch-avatar" aria-hidden="true">{t.initials}</span>
             )}
@@ -75,34 +73,18 @@ const featuredReviews = (await getCollection('testimonials'))
 
 <style>
   .logos {
-    padding: 56px 0 64px;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    background: var(--bg-2);
+    padding: 16px 0 56px;
+    background: var(--bg);
   }
-  .head {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    color: #1a1917;
-    margin-bottom: 28px;
-  }
-  .head-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pip {
-    width: 8px;
-    height: 8px;
-    background: var(--pink);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-  .head .rule {
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
+  .logos-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    margin: 0 0 28px;
   }
   .studio-grid {
     list-style: none;
@@ -111,95 +93,90 @@ const featuredReviews = (await getCollection('testimonials'))
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    align-items: stretch;
   }
-  .logo {
+  .logo-tile {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 28px 24px;
-    background: var(--pk-surface);
-    border: 1px solid rgba(28, 27, 24, 0.14);
-    border-bottom: 3px solid var(--yellow);
-    border-radius: 6px;
-    box-shadow: 0 10px 24px -18px rgba(28, 27, 24, 0.28);
-    color: #1a1917;
-    min-height: 92px;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--surface);
+    border-radius: 12px;
+    min-height: 98px;
+    outline: 5px solid transparent;
+    transition: outline-color 0.2s ease;
   }
-  .logo:hover {
-    transform: translateY(-2px);
-    border-color: var(--ink);
-    border-bottom-color: var(--pink);
-    box-shadow: 0 16px 32px -22px rgba(28, 27, 24, 0.36);
+  .logo-tile:hover {
+    outline-color: var(--rule-strong);
   }
-  .logo img {
+  .logo-tile img {
     max-width: min(148px, 100%);
     max-height: 34px;
     width: auto;
     height: auto;
     object-fit: contain;
     filter: brightness(0);
-    opacity: 0.82;
+    opacity: 0.72;
     transition: opacity 0.2s ease, filter 0.2s ease;
   }
-  .logo.is-wide img {
+  .logo-tile.is-wide img {
     max-width: min(176px, 100%);
     max-height: 28px;
   }
-  .logo.is-xwide img {
+  .logo-tile.is-xwide img {
     max-width: min(192px, 100%);
     max-height: 20px;
   }
-  .logo.is-pill img {
+  .logo-tile.is-pill img {
     max-width: min(228px, 100%);
     max-height: 36px;
   }
-  .logo.is-tall img {
+  .logo-tile.is-tall img {
     max-width: min(192px, 100%);
     max-height: 48px;
   }
-  .logo:hover img {
+  .logo-tile:hover img {
     filter: none;
     opacity: 1;
   }
   .wordmark-fallback {
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
     color: var(--ink);
   }
-  .clutch-featured {
-    margin-top: 28px;
-    padding: 32px 36px;
-    background: var(--pk-surface);
-    border: 1px solid rgba(28, 27, 24, 0.18);
-    border-left: 4px solid var(--pink);
-    border-radius: 6px;
-    box-shadow: 0 14px 32px -24px rgba(28, 27, 24, 0.35);
+
+  .clutch-card {
+    max-width: 960px;
+    margin: 36px auto 0;
+    padding: 40px 44px;
+    background: var(--surface);
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
+    outline: 6px solid transparent;
+    transition: outline-color 0.2s ease;
+  }
+  .clutch-card:hover {
+    outline-color: var(--rule-strong);
   }
   .clutch-quote {
-    font-family: var(--serif);
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
     font-weight: 400;
     font-size: clamp(20px, 2.2vw, 26px);
     line-height: 1.38;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--ink);
     margin: 0;
-    max-width: 62ch;
   }
   .clutch-quote::before {
     content: '\201C';
-    font-family: var(--serif);
-    font-size: 46px;
+    color: #161616;
+    font-size: 1.35em;
     line-height: 0;
-    vertical-align: -12px;
+    vertical-align: -0.18em;
     margin-right: 4px;
-    color: #9e1c78;
   }
   .clutch-foot {
     display: flex;
@@ -208,7 +185,7 @@ const featuredReviews = (await getCollection('testimonials'))
     flex-wrap: wrap;
     gap: 16px 24px;
     padding-top: 20px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid rgba(41, 41, 41, 0.08);
   }
   .clutch-author {
     display: flex;
@@ -216,86 +193,75 @@ const featuredReviews = (await getCollection('testimonials'))
     gap: 14px;
   }
   .clutch-avatar {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: var(--ink);
-    overflow: hidden;
-    flex-shrink: 0;
-    font-family: var(--mono);
-    color: var(--bg);
+    background: var(--dark);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
     object-fit: cover;
+    flex-shrink: 0;
   }
   .clutch-name {
-    font-family: var(--serif);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: 16px;
     line-height: 1.2;
-    letter-spacing: -0.01em;
     color: var(--ink);
   }
   .clutch-role {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 13px;
     color: var(--ink-soft);
-    font-weight: 500;
     margin-top: 2px;
   }
   .clutch-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--mono);
-    font-size: 11px;
-    line-height: 1;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    font-weight: 500;
-    color: var(--ink);
+    color: var(--dark);
     background: var(--bg);
-    border: 1px solid rgba(28, 27, 24, 0.22);
     border-radius: 999px;
     padding: 9px 16px;
-    box-shadow: 0 2px 6px -2px rgba(28, 27, 24, 0.08);
-    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  }
-  .clutch-pill span {
-    transform: translateY(1px);
+    transition: background 0.18s ease, transform 0.18s ease;
   }
   .clutch-pill:hover {
-    background: #fff;
-    border-color: var(--ink);
-    box-shadow: 0 8px 18px -12px rgba(28, 27, 24, 0.35);
+    background: #fcf8e8;
+    color: #161616;
     transform: translateY(-1px);
   }
   .clutch-pill .clutch-logo {
-    width: 53px;
-    height: 15px;
-    max-width: 53px;
-    max-height: 15px;
-    flex-shrink: 0;
+    width: 50px;
+    height: 14px;
     object-fit: contain;
     display: block;
     transform: translateY(-1px);
   }
+
   @media (max-width: 900px) {
+    .logos {
+      padding: 8px 0 40px;
+    }
     .studio-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
-    .logo {
-      padding: 24px 20px;
+    .logo-tile {
       min-height: 82px;
+      padding: 20px 16px;
     }
-    .clutch-featured {
-      padding: 24px 22px;
+    .clutch-card {
+      padding: 28px 24px;
     }
   }
   @media (max-width: 480px) {

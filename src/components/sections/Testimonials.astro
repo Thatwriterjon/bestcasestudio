@@ -9,10 +9,12 @@ const items = (await getCollection('testimonials'))
 
 <section id="testimonials" class="testimonials">
   <div class="wrap">
-    <SectionHead title="These folks trust <em>me</em>." />
-    <p class="lede">
-      Before Best Case Studio, I spent over 9 years working with B2B tech and SaaS teams as a copywriter and positioning consultant. Here are a few things past clients have kindly said about working with me.
-    </p>
+    <SectionHead
+      align="center"
+      title="Over 9 years earning trust with B2B SaaS teams"
+      subhead="Before founding Best Case Studio, Jon spent over 9 years working with B2B tech and SaaS teams on positioning, messaging, and conversion. Here is why those teams trust him to interview their best customers."
+    />
+
     <div class="t-grid">
       {items.map(({ data: t }) => (
         <article class="t-card">
@@ -31,56 +33,41 @@ const items = (await getCollection('testimonials'))
         </article>
       ))}
     </div>
-
   </div>
 </section>
 
 <style>
   .testimonials {
-    padding: 120px 0;
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--rule);
-  }
-  .lede {
-    font-size: 19px;
-    line-height: 1.55;
-    max-width: 64ch;
-    margin: 0;
-    color: var(--ink-soft);
+    padding: 0 0 136px;
+    background: var(--bg);
   }
   .t-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 32px;
-    margin-top: 48px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
   .t-card {
-    grid-column: span 2;
     padding: 36px 32px;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: var(--pk-surface);
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid rgba(22, 22, 22, 0.08);
     display: flex;
     flex-direction: column;
     gap: 24px;
-    position: relative;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .t-card:nth-child(4),
-  .t-card:nth-child(5) {
-    grid-column: span 3;
+    outline: 5px solid transparent;
+    transition: outline-color 0.2s ease;
   }
   .t-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--ink);
-    box-shadow: 0 14px 32px -24px rgba(28, 27, 24, 0.35);
+    outline-color: var(--rule-strong);
   }
   .quote {
-    font-family: var(--serif);
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
     font-weight: 400;
-    font-size: 20px;
-    line-height: 1.4;
-    letter-spacing: -0.005em;
+    font-size: 18.5px;
+    line-height: 1.46;
+    letter-spacing: -0.01em;
+    color: var(--ink);
     flex: 1;
     margin: 0;
   }
@@ -89,73 +76,60 @@ const items = (await getCollection('testimonials'))
   }
   .quote::before {
     content: '\201C';
-    font-family: var(--serif);
-    font-size: 48px;
+    font-family: var(--font-display);
+    font-size: 1.45em;
     line-height: 0;
-    vertical-align: -12px;
+    vertical-align: -0.2em;
     margin-right: 4px;
-    color: #9e1c78;
+    color: #161616;
   }
   .author {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding-top: 20px;
-    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    border-top: 1px solid rgba(22, 22, 22, 0.08);
   }
   .avatar {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--ink);
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
-    font-family: var(--mono);
-    color: var(--bg);
+    background: #161616;
+    color: #ffe56e;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
     object-fit: cover;
+    flex-shrink: 0;
   }
   .name {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--dark);
   }
   .role {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 13px;
     color: var(--ink-soft);
-    font-weight: 500;
     margin-top: 2px;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1024px) {
+    .testimonials {
+      padding: 0 0 96px;
+    }
     .t-grid {
       grid-template-columns: repeat(2, 1fr);
     }
-    .t-card,
-    .t-card:nth-child(4),
-    .t-card:nth-child(5) {
-      grid-column: auto;
-    }
-    .t-card:nth-child(5) {
-      grid-column: 1 / -1;
-    }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .t-grid {
       grid-template-columns: 1fr;
-    }
-    .t-card:nth-child(5) {
-      grid-column: auto;
     }
   }
 </style>

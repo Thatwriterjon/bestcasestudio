@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/sections/Hero.astro';
 import LogoWall from '../components/sections/LogoWall.astro';
-import WhyCaseStudies from '../components/sections/WhyCaseStudies.astro';
-import Agitate from '../components/sections/Agitate.astro';
-import WhyItWorks from '../components/sections/WhyItWorks.astro';
-import HowItWorks from '../components/sections/HowItWorks.astro';
+import VideoProof from '../components/sections/VideoProof.astro';
 import ProofExamples from '../components/sections/ProofExamples.astro';
+import WhyCaseStudies from '../components/sections/WhyCaseStudies.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import About from '../components/sections/About.astro';
+import LatestGuides from '../components/sections/LatestGuides.astro';
 import Faq from '../components/sections/Faq.astro';
 import CloseCta from '../components/sections/CloseCta.astro';
 import { pricingConfig } from '../data/pricing.config';
@@ -74,14 +74,14 @@ const homepageSchema = [
   <link slot="head" rel="preconnect" href="https://img.youtube.com" />
   <Hero />
   <LogoWall />
+  <VideoProof />
+  <ProofExamples />
   <WhyCaseStudies />
-  <Agitate />
-  <WhyItWorks />
   <HowItWorks />
   <Pricing />
-  <ProofExamples />
   <Testimonials />
   <About />
+  <LatestGuides />
   <Faq />
   <CloseCta />
 </Base>

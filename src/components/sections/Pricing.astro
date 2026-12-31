@@ -6,15 +6,19 @@ import { pricingConfig } from '../../data/pricing.config';
 const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
 ---
 
-<section id="pricing">
+<section id="pricing" class="pricing-section">
   <div class="wrap">
-    <SectionHead title="One flagship format. <em>Two ways to buy.</em>" />
+    <SectionHead
+      align="center"
+      title="Two ways to buy"
+      subhead="Fixed transparent pricing. No monthly retainers, no wasted slots."
+    />
 
     <div class="pricing-grid">
       <div class="pricing-card featured">
         <div class="pricing-inner">
-          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{video.name} · Flagship</span>
-          <h3>Written, video <em>and social</em>.</h3>
+          <span class="tier-pill is-accent">{video.name} · Flagship</span>
+          <h3>Written, video and social</h3>
           <div class="price-row">
             <span class="price">{video.price}</span>
             <span class="price-meta">one-off · no retainer</span>
@@ -30,15 +34,15 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
           </div>
           <div class="card-foot">
             <p class="terms-note">{video.paymentTerms}</p>
-            <Button href="/contact/" variant="primary">Book a call</Button>
+            <Button href="/contact/" variant="accent" arrow class="pricing-cta">Book a call</Button>
           </div>
         </div>
       </div>
 
-      <div class="pricing-card">
+      <div class="pricing-card standard">
         <div class="pricing-inner">
-          <span class="eyebrow"><span class="pip" aria-hidden="true"></span>{pack.name} · Save {pack.savings}</span>
-          <h3>Three stories, <em>at your own pace</em>.</h3>
+          <span class="tier-pill is-muted">{pack.name} · Save {pack.savings}</span>
+          <h3>Three stories, at your own pace</h3>
           <div class="price-row">
             <span class="price">{pack.price}</span>
             <span class="price-meta">{pack.perStoryPrice} per story</span>
@@ -54,133 +58,143 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
           </div>
           <div class="card-foot">
             <p class="terms-note">{pack.paymentTerms}</p>
-            <Button href="/contact/" variant="primary">Book a call</Button>
+            <Button href="/contact/" variant="primary" arrow class="pricing-cta">Book a call</Button>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="guide-note">{guideNote}</p>
-
-    <div class="written-fallback">
-      <p>{writtenFallbackNote}</p>
+    <div class="pricing-notes">
+      <p class="guide-note">{guideNote}</p>
+      <p class="written-fallback">{writtenFallbackNote}</p>
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 120px 0;
-    background: var(--ink);
-    color: var(--bg);
-  }
-  section :global(.sec-head h2) {
-    color: var(--bg);
-  }
-  section :global(.sec-head h2 em) {
-    color: var(--pink);
-  }
-  section :global(.sec-num) {
-    color: #8a857a;
+  .pricing-section {
+    padding: 72px 0 120px;
+    background: var(--bg);
   }
   .pricing-grid {
-    margin-top: 48px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
-
   .pricing-card {
-    background: var(--bg);
-    color: var(--ink);
-    width: 100%;
+    border-radius: 24px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
   .pricing-card.featured {
-    border: 2px solid var(--pink);
+    background: var(--dark);
+    color: #ffffff;
+  }
+  .pricing-card.standard {
+    background: var(--surface);
+    color: var(--dark);
+    border: 1px solid rgba(41, 41, 41, 0.08);
   }
   .pricing-inner {
-    padding: 48px;
+    padding: 44px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     flex: 1;
   }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    font-weight: 500;
+  .tier-pill {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    align-self: flex-start;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
   }
-  .eyebrow .pip {
-    width: 8px;
-    height: 8px;
-    background: var(--pink);
-    display: inline-block;
+  .tier-pill.is-accent {
+    background: #ffe56e;
+    color: #161616;
+  }
+  .tier-pill.is-muted {
+    background: #fcf8e8;
+    color: #161616;
+    border: 1px solid rgba(22, 22, 22, 0.08);
   }
   .pricing-card h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 32px;
-    line-height: 1.05;
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(28px, 2.8vw, 36px);
+    line-height: 1.08;
     letter-spacing: -0.02em;
     margin: 0;
-    max-width: 18ch;
-    min-height: 68px;
-  }
-  .pricing-card h3 :global(em) {
-    font-style: italic;
+    max-width: 17ch;
   }
   .price-row {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 14px;
+    margin-top: 4px;
   }
   .price {
-    font-family: var(--serif);
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
     font-weight: 500;
-    font-size: clamp(48px, 6vw, 72px);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-    font-style: italic;
-    background: var(--yellow);
-    padding: 0 0.14em 0.04em;
-    display: inline-block;
-    color: var(--ink);
+    font-size: clamp(48px, 5vw, 68px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+  .featured .price {
+    color: #ffffff;
+  }
+  .standard .price {
+    color: var(--dark);
   }
   .price-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 14px;
     font-weight: 500;
+  }
+  .featured .price-meta {
+    color: #e2e8f0;
+  }
+  .standard .price-meta {
+    color: var(--ink-soft);
   }
   .delivery-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #a6197e;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
     display: block;
   }
+  .featured .delivery-badge {
+    color: #ffe56e;
+  }
+  .standard .delivery-badge {
+    color: #161616;
+  }
 
+  .included {
+    margin-top: 4px;
+  }
   .included h4 {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-soft);
-    font-weight: 500;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
+  }
+  .featured .included h4 {
+    color: #cbd5e1;
+  }
+  .standard .included h4 {
+    color: var(--ink-faint);
   }
   .included ul {
     list-style: none;
@@ -188,82 +202,97 @@ const { video, pack, writtenFallbackNote, guideNote } = pricingConfig;
     margin: 0;
     display: flex;
     flex-direction: column;
-    counter-reset: price-item;
   }
   .included li {
-    font-family: var(--serif);
-    font-size: 15px;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
     line-height: 1.45;
     display: grid;
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: 22px 1fr;
     align-items: baseline;
-    padding: 9px 0;
+    padding: 10px 0;
+  }
+  .featured .included li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f6f4ef;
+  }
+  .standard .included li {
     border-bottom: 1px solid var(--rule);
+    color: var(--ink);
   }
   .included li:last-child {
     border-bottom: none;
   }
   .included li::before {
-    counter-increment: price-item;
-    content: counter(price-item, decimal-leading-zero);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: var(--ink-soft);
-    font-weight: 500;
+    content: '✓';
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .featured .included li::before {
+    color: #ffe56e;
+  }
+  .standard .included li::before {
+    color: #161616;
   }
 
   .card-foot {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 12px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+    gap: 18px;
   }
   .terms-note {
     margin: 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 14.5px;
+    font-family: var(--font-sans);
+    font-size: 14px;
     line-height: 1.5;
+  }
+  .featured .terms-note {
+    color: #e2e8f0;
+  }
+  .standard .terms-note {
+    color: var(--ink-soft);
+  }
+  .card-foot :global(.pricing-cta) {
+    width: 100%;
+    padding: 16px 24px;
+  }
+
+  .pricing-notes {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid rgba(41, 41, 41, 0.08);
+    border-radius: 18px;
+    padding: 26px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 48px;
+  }
+  .guide-note,
+  .written-fallback {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--ink-soft);
   }
 
-  .guide-note {
-    margin: 32px 0 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #cfcabd;
-    max-width: 64ch;
-  }
-
-  .written-fallback {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(246, 243, 236, 0.18);
-  }
-  .written-fallback p {
-    margin: 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 16px;
-    line-height: 1.55;
-    max-width: 68ch;
-    color: #cfcabd;
-  }
-
   @media (max-width: 900px) {
+    .pricing-section {
+      padding: 48px 0 88px;
+    }
     .pricing-grid {
       grid-template-columns: 1fr;
     }
     .pricing-inner {
-      padding: 36px;
+      padding: 32px 26px;
     }
-    .price {
-      font-size: clamp(44px, 10vw, 64px);
+    .pricing-notes {
+      grid-template-columns: 1fr;
+      padding: 22px 24px;
+      gap: 14px;
     }
   }
 </style>

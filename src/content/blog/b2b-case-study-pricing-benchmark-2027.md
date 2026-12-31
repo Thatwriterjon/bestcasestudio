@@ -67,7 +67,7 @@ Entry paid plans across the four video collection apps sit at a **$39.50/mo medi
 
 ### Written-only specialists ($544-$3,500; median $2,500)
 
-Across six human-written rate cards, the **median sits at $2,500** whether you use bare entry floors or mid-tier packages. Ace Case Studies publishes UK rates at £425 (~$544) for 300w, £735 (~$941) for 600-800w, and £985 (~$1,261) for 1,200-1,400w (10% off 3+). Uplift Content lists a $750 floor plus often $250-$500 onboarding (100% upfront on asset one), then quotes after a call. Best Case Studio ($2,500 written-only) matches CaseLeap's $2,500 written add-on, Testimonial Hero prices standalone written stories at $2,530 (AI) or $3,450 (human), and Concurate lists a $3,500 project baseline on `/work-with-us/`. Senior B2B freelance writers sit alongside this band at **$1,200-$4,000+**.
+Across six human-written rate cards, the **median sits at $2,500** whether you use bare entry floors or mid-tier packages. Ace Case Studies publishes UK rates at £425 (around $544) for 300w, £735 (around $941) for 600-800w, and £985 (around $1,261) for 1,200-1,400w (10% off 3+). Uplift Content lists a $750 floor plus often $250-$500 onboarding (100% upfront on asset one), then quotes after a call. Best Case Studio ($2,500 written-only) matches CaseLeap's $2,500 written add-on, Testimonial Hero prices standalone written stories at $2,530 (AI) or $3,450 (human), and Concurate lists a $3,500 project baseline on `/work-with-us/`. Senior B2B freelance writers sit alongside this band at **$1,200-$4,000+**.
 
 ### Remote video plus written studios ($2,750-$8,449; matched median $5,125)
 
@@ -79,7 +79,7 @@ Best Case Studio charges **$4,500 fixed** for seven assets out of one 25-minute 
 
 ### On-site video production ($4,480-$20,000+; entry median $8,500)
 
-Across five published on-site providers, entry pricing hits an **$8,500 median**. In the UK, Slinky Productions (MotionFare) posts a ~£3,500-£4,000 ex VAT floor, while MHF Creative starts at £3,500 + VAT for a half-day London testimonial interview and £5,300 + VAT (~$6,784) for a story-led customer film (£5,000 each for 3+; £11,050+ multi-location). In the US, CaseLeap runs $8,500-$20,000 on-site, Testimonial Hero charges $12,190, and Demo Duck lists $14,000-$20,000 plus crew travel outside Chicago.
+Across five published on-site providers, entry pricing hits an **$8,500 median**. In the UK, Slinky Productions (MotionFare) posts a roughly £3,500-£4,000 ex VAT floor, while MHF Creative starts at £3,500 + VAT for a half-day London testimonial interview and £5,300 + VAT (around $6,784) for a story-led customer film (£5,000 each for 3+; £11,050+ multi-location). In the US, CaseLeap runs $8,500-$20,000 on-site, Testimonial Hero charges $12,190, and Demo Duck lists $14,000-$20,000 plus crew travel outside Chicago.
 
 ### Content agency retainers and enterprise platforms ($3,500/mo-$80,000+/yr)
 

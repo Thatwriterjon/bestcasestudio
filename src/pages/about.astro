@@ -438,13 +438,12 @@ const aboutSchema = [
 
   /* ---- Books ---- */
   .books {
-    background: var(--bg-2);
-    padding: 112px 0;
-    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 96px 0;
   }
   .books-head h2 {
     font-family: var(--serif);
-    font-weight: 500;
+    font-weight: 400;
     font-size: clamp(32px, 4vw, 52px);
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -456,28 +455,28 @@ const aboutSchema = [
     line-height: 1.55;
     color: var(--ink-soft);
     max-width: 60ch;
-    margin: 0 0 48px;
+    margin: 0 0 40px;
   }
   .book-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
   .book-card {
     display: grid;
     grid-template-columns: 150px 1fr;
     gap: 28px;
     padding: 32px;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: var(--pk-surface);
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 22px;
+    background: var(--surface);
+    outline: 6px solid transparent;
+    transition: outline-color 0.2s ease, transform 0.2s ease;
     align-items: center;
   }
   .book-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--ink);
-    box-shadow: 0 20px 38px -28px rgba(28, 27, 24, 0.35);
+    transform: translateY(-2px);
+    outline-color: #e2e1de;
   }
   .book-cover {
     width: 150px;
@@ -551,9 +550,12 @@ const aboutSchema = [
   .reasons-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px 56px;
-    border-top: 1px solid var(--ink);
-    padding-top: 40px;
+    gap: 24px;
+  }
+  .reason {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 32px;
   }
   .reason-num {
     display: block;
@@ -578,20 +580,19 @@ const aboutSchema = [
 
   /* ---- Enterprise testimonial ---- */
   .enterprise-quote {
-    background: var(--bg-2);
-    padding: 112px 0;
-    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 96px 0;
   }
   .enterprise-quote .eyebrow {
-    color: #9e1c78;
+    color: var(--pink-ink);
   }
   .enterprise-quote blockquote {
     margin: 0;
-    padding: 48px;
-    background: var(--pk-surface);
-    border: 1px solid var(--rule);
+    padding: 44px;
+    background: var(--surface);
+    border: none;
     border-left: 4px solid var(--pink);
-    border-radius: 6px;
+    border-radius: 20px;
   }
   .enterprise-quote blockquote p {
     font-family: var(--serif);

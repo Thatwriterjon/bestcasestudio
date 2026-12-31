@@ -1,41 +1,52 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'dark' | 'accent' | 'yellow';
   /** Whether to mark the link as opening externally (rel + target). */
   external?: boolean;
+  /** Optional trailing arrow. */
+  arrow?: boolean;
   class?: string;
-  /** Optional inline JS handler, e.g. to trigger a third-party popup widget. `href` still
-   *  serves as the no-JS fallback destination. */
   onclick?: string;
   id?: string;
   [key: `data-${string}`]: string | undefined;
 }
 
-const { href, variant = 'secondary', external = false, class: className, onclick, ...rest } = Astro.props;
+const {
+  href,
+  variant = 'secondary',
+  external = false,
+  arrow = false,
+  class: className,
+  onclick,
+  ...rest
+} = Astro.props;
 const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
 <a href={href} class:list={['btn', variant, className]} {...externalAttrs} onclick={onclick} {...rest}>
-  <slot /> <span class="arr" aria-hidden="true">→</span>
+  <span class="btn-label"><slot /></span>
+  {arrow && <span class="arr" aria-hidden="true">→</span>}
 </a>
 
 <style>
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    padding: 18px 24px;
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 17px;
-    line-height: 1;
-    border: 1px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.1;
+    border: 1px solid transparent;
+    background: var(--surface);
+    color: var(--dark);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s, transform 0.15s;
-    border-radius: 999px;
+    border-radius: var(--radius);
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
   }
   .btn:hover {
     transform: translateY(-1px);
@@ -44,25 +55,49 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
     transform: translateY(0);
   }
   .btn .arr {
-    transition: transform 0.2s;
-    font-family: var(--serif);
+    transition: transform 0.2s ease;
+    font-family: var(--font-sans);
   }
   .btn:hover .arr {
     transform: translateX(4px);
   }
-  .btn.primary {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+  .btn.primary,
+  .btn.dark {
+    background: var(--dark);
+    color: #ffffff;
+    border-color: var(--dark);
   }
-  .btn.primary:hover {
-    background: #000;
+  .btn.primary:hover,
+  .btn.dark:hover {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+  .btn.accent,
+  .btn.yellow {
+    background: #ffe56e;
+    color: #161616;
+    border-color: #ffe56e;
+  }
+  .btn.accent:hover,
+  .btn.yellow:hover {
+    background: #f5d84c;
+    color: #161616;
+    border-color: #f5d84c;
+  }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--dark);
+    border-color: rgba(22, 22, 22, 0.18);
+  }
+  .btn.secondary:hover {
+    background: var(--surface);
+    border-color: var(--dark);
   }
   @media (max-width: 600px) {
     .btn {
       font-size: 16px;
-      padding: 16px 20px;
-      gap: 12px;
+      padding: 15px 20px;
     }
   }
 </style>

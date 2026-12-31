@@ -4,284 +4,297 @@ import { examples, exampleHref } from '../../data/examples';
 
 const featured = examples.find((e) => e.slug === 'saasydb-leadforce-solutions')!;
 const featuredHref = exampleHref(featured);
-const youtubeId = featured.video?.embedUrl.match(/embed\/([\w-]+)/)?.[1];
-const videoThumb = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg` : undefined;
+
+const cards = [
+  {
+    theme: 'dark',
+    eyebrow: 'Complete deliverable package',
+    title: 'One interview, seven proof assets',
+    body: 'Most teams record a customer call and stop at a lonely PDF nobody reads. We turn one 25-minute conversation into a full video, written, and social case study your sales and marketing teams can deploy everywhere buyers look.',
+    pills: [
+      'Written case study',
+      '2–3 min hero video',
+      '50-sec homepage cut',
+      'Captioned social clips',
+      '8-slide LinkedIn carousel',
+      'Sales pull-quote',
+      'Launch guide',
+    ],
+    rightLabel: 'What you receive',
+    metric: '7 assets',
+    metricSub: 'Video, written, and social from one call',
+    linkLabel: 'Explore the full SaasyDB example',
+    href: featuredHref,
+  },
+  {
+    theme: 'pale',
+    eyebrow: 'Sales, search & AI citations',
+    title: 'Built to close deals and get cited',
+    body: 'Buyers believe other customers more than they believe you. Champions need concrete proof to win over finance, IT, and sceptical VPs, structured once to work in sales follow-ups, Google search, and AI answers.',
+    pills: [
+      'Buying committee proof',
+      'Google Search schema',
+      'AI citation structure',
+      'Sales follow-up ready',
+      'Named customer quotes',
+    ],
+    rightLabel: 'Turnaround SLA',
+    metric: '28 days',
+    metricSub: 'From recorded interview to all 7 finished assets',
+    linkLabel: 'See all examples',
+    href: '/examples/',
+  },
+  {
+    theme: 'dark',
+    eyebrow: 'Zero-chasing concierge',
+    title: 'Make one intro. We handle the rest.',
+    body: 'Jessie handles the ask, scheduling, reminders, and customer sign-off. Jon personally leads the relaxed 25-minute remote interview, so the person asking the questions is the person writing the story.',
+    pills: [
+      'One warm intro',
+      'No briefing docs',
+      'Remote on Riverside',
+      'Full customer sign-off',
+      'No monthly retainer',
+    ],
+    rightLabel: 'Customer time needed',
+    metric: '25 minutes',
+    metricSub: 'Relaxed remote conversation, with zero prep required',
+    linkLabel: 'See the 28-day process',
+    href: '/how-it-works/',
+  },
+];
 ---
 
 <section id="proof" class="proof-examples">
   <div class="wrap">
-    <SectionHead title="Real <em>case studies</em> we've produced." />
-    <p class="lede">
-      Promises without proof? We'd never. Watch and read a finished case study — built from one remote conversation, exactly like the one you'd get.
-    </p>
+    <SectionHead
+      align="center"
+      title="Proof <em>so real</em> it doesn't feel like marketing"
+      subhead="One 25-minute remote customer interview becomes seven ready-to-deploy assets: written, video, and social."
+    />
 
-    <article class="showcase-card">
-      <div class="showcase-media">
-        {featured.video && (
-          <div class="cs-video-frame">
-            <button
-              type="button"
-              class="cs-video-facade"
-              data-embed-url={featured.video.embedUrl}
-              aria-label="Play video case study: SaasyDB and LeadForce Solutions"
-            >
-              {videoThumb && (
-                <img
-                  src={videoThumb}
-                  width="480"
-                  height="360"
-                  alt="SaasyDB × LeadForce Solutions video case study thumbnail"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <span class="cs-video-play" aria-hidden="true">▶</span>
-            </button>
+    <div class="split-stack">
+      {cards.map((card) => (
+        <article class:list={['split-card', `theme-${card.theme}`]}>
+          <div class="split-left">
+            <span class="split-eyebrow">{card.eyebrow}</span>
+            <h3>{card.title}</h3>
+            <p class="split-body">{card.body}</p>
+            <ul class="pill-list" aria-label="Included">
+              {card.pills.map((pill) => (
+                <li class="pill-item">
+                  <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="8" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M5.7 9.1L8 11.4L12.5 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{pill}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        )}
-      </div>
 
-      <div class="showcase-copy">
-        <span class="showcase-kicker mono">Featured case study · SaasyDB × LeadForce Solutions</span>
-        <h3>How SaasyDB helped LeadForce Solutions hit a 3% cold-email reply rate with untapped SaaS leads</h3>
-
-        <div class="showcase-metrics">
-          <div class="metric">
-            <span class="metric-v">3%</span>
-            <span class="metric-l">cold-email reply rate</span>
+          <div class="split-right">
+            <span class="right-label">{card.rightLabel}</span>
+            <div class="right-metric-wrap">
+              <p class="right-metric">{card.metric}</p>
+              <p class="right-sub">{card.metricSub}</p>
+            </div>
+            <a class="right-link" href={card.href}>
+              <span>{card.linkLabel}</span>
+              <span class="right-arr" aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="metric">
-            <span class="metric-v">Majority</span>
-            <span class="metric-l">scored &ldquo;perfect fit&rdquo;</span>
-          </div>
-        </div>
-
-        <p class="showcase-blurb">
-          LeadForce Solutions founder Aaron Gusinov needed SaaS contacts untouched by competing outbound agencies. One 25-minute remote interview turned into a full written case study, customer video, 30-second testimonial cut, social clips, and LinkedIn carousel.
-        </p>
-
-        <div class="showcase-actions">
-          <a class="showcase-cta" href={featuredHref}>
-            Read full case study &amp; watch interview <span class="arr" aria-hidden="true">→</span>
-          </a>
-          <a class="showcase-all mono" href="/examples/">See all examples →</a>
-        </div>
-      </div>
-    </article>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('#proof .cs-video-facade:not([data-bound])').forEach((btn) => {
-    btn.setAttribute('data-bound', '');
-    btn.addEventListener('click', () => {
-      const url = btn.getAttribute('data-embed-url');
-      if (!url) return;
-      const iframe = document.createElement('iframe');
-      const separator = url.includes('?') ? '&' : '?';
-      iframe.src = `${url}${separator}autoplay=1`;
-      iframe.title = btn.getAttribute('aria-label') || 'Video case study';
-      iframe.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
-      btn.replaceWith(iframe);
-    });
-  });
-</script>
-
 <style>
   .proof-examples {
-    padding: 120px 0;
+    padding: 0 0 128px;
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
   }
-  .lede {
-    font-size: 19px;
-    line-height: 1.55;
-    max-width: 64ch;
-    margin: 0 0 48px;
-    color: var(--ink-soft);
+  .split-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
-  .showcase-card {
+  .split-card {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 56px;
-    align-items: center;
-    padding: 44px;
-    background: var(--pk-surface);
-    border: 1px solid var(--ink);
-    border-radius: 8px;
-    box-shadow: 0 24px 48px -36px rgba(28, 27, 24, 0.35);
-  }
-  .cs-video-frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--ink);
-    border-radius: 6px;
+    grid-template-columns: 3fr 2fr;
+    background: var(--surface);
+    border: 1px solid rgba(22, 22, 22, 0.08);
+    border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(28, 27, 24, 0.16);
   }
-  .cs-video-facade {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    background: var(--ink);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cs-video-facade img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.88;
-    transition: opacity 0.2s, transform 0.35s;
-  }
-  .cs-video-facade:hover img {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-  .cs-video-play {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 68px;
-    height: 68px;
-    border-radius: 999px;
-    background: var(--yellow);
-    color: #1a1917;
-    font-size: 20px;
-    padding-left: 4px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s, background 0.2s;
-  }
-  .cs-video-facade:hover .cs-video-play {
-    transform: scale(1.08);
-    background: var(--pink);
-  }
-  .showcase-copy {
+  .split-left {
+    padding: 48px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
     gap: 20px;
   }
-  .showcase-kicker {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: #1a1917;
-    background: var(--yellow);
-    padding: 5px 10px;
-  }
-  .showcase-copy h3 {
-    font-family: var(--serif);
+  .split-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 13px;
     font-weight: 500;
-    font-size: clamp(28px, 3vw, 38px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin: 0;
-    color: var(--ink);
-  }
-  .showcase-metrics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-    padding: 18px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .metric {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .metric-v {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(26px, 2.6vw, 32px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .metric-l {
-    font-family: var(--mono);
-    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--ink-faint);
   }
-  .showcase-blurb {
-    font-size: 17px;
-    line-height: 1.58;
+  .split-left h3 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(32px, 3.8vw, 52px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: #161616;
+    max-width: 15ch;
+  }
+  .split-body {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.55;
     color: var(--ink-soft);
     margin: 0;
+    max-width: 50ch;
   }
-  .showcase-actions {
+  .pill-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 24px;
-    margin-top: 4px;
+    gap: 10px;
   }
-  .showcase-cta {
+  .pill-item {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: var(--ink);
-    color: var(--bg);
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 500;
-    padding: 14px 24px;
+    gap: 8px;
+    padding: 9px 14px;
     border-radius: 999px;
-    transition: background 0.2s, transform 0.2s;
+    background: var(--bg);
+    color: #161616;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    border: 1px solid rgba(22, 22, 22, 0.06);
+    transition: background 0.18s ease, border-color 0.18s ease;
   }
-  .showcase-all {
-    font-size: 12px;
-    letter-spacing: 0.1em;
+  .pill-item:hover {
+    background: #fcf8e8;
+    border-color: rgba(22, 22, 22, 0.14);
+  }
+
+  .split-right {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .theme-dark .split-right {
+    background: #161616;
+    color: #ffffff;
+  }
+  .theme-pale .split-right {
+    background: #fcf8e8;
+    color: #161616;
+    border-left: 1px solid rgba(22, 22, 22, 0.07);
+  }
+  .right-label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    color: var(--ink);
   }
-  .showcase-cta:hover {
-    background: #000;
+  .theme-dark .right-label {
+    color: #ffe56e;
   }
-  .showcase-cta .arr {
-    transition: transform 0.2s;
+  .theme-pale .right-label {
+    color: #161616;
   }
-  .showcase-cta:hover .arr {
-    transform: translateX(4px);
+  .right-metric-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
+  .right-metric {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .theme-dark .right-metric {
+    color: #ffffff;
+  }
+  .theme-pale .right-metric {
+    color: #161616;
+  }
+  .right-sub {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .theme-dark .right-sub {
+    color: #e2e8f0;
+  }
+  .theme-pale .right-sub {
+    color: #52514c;
+  }
+  .right-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    transition: gap 0.2s ease;
+    width: fit-content;
+  }
+  .theme-dark .right-link {
+    color: #ffe56e;
+  }
+  .theme-pale .right-link {
+    color: #161616;
+  }
+  .right-link:hover {
+    gap: 16px;
+  }
+  .right-arr {
+    font-size: 18px;
+    line-height: 1;
+  }
+
   @media (max-width: 960px) {
-    .showcase-card {
+    .proof-examples {
+      padding: 0 0 96px;
+    }
+    .split-card {
       grid-template-columns: 1fr;
-      gap: 32px;
-      padding: 28px;
+    }
+    .theme-pale .split-right {
+      border-left: none;
+      border-top: 1px solid rgba(22, 22, 22, 0.07);
+    }
+    .split-left,
+    .split-right {
+      padding: 32px;
     }
   }
-  @media (max-width: 520px) {
-    .showcase-metrics {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .showcase-cta {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
+  @media (max-width: 600px) {
+    .split-left,
+    .split-right {
+      padding: 26px 22px;
     }
   }
 </style>

@@ -116,7 +116,10 @@ export default defineConfig({
     sitemap({
       // Paid-search landing pages are noindex and shouldn't compete with the homepage in
       // organic search — keep them out of the sitemap entirely.
-      filter: (page) => !new URL(page).pathname.startsWith('/b2b-case-study-writer'),
+      filter: (page) => {
+        const p = new URL(page).pathname;
+        return !p.startsWith('/b2b-case-study-writer') && !p.startsWith('/typography-mockups');
+      },
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lastmod = lastmodByPath[path];

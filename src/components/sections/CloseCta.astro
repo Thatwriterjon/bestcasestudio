@@ -1,89 +1,254 @@
 ---
-import Button from '../Button.astro';
+import { Image } from 'astro:assets';
 import { examples, exampleHref } from '../../data/examples';
+import jonPhoto from '../../assets/team/jon-portrait-1.jpg';
 
-// "See a real example first" points at a specific finished case study (SaasyDB), not the hub.
 const featuredExample = examples.find((e) => e.slug === 'saasydb-leadforce-solutions');
 const featuredExampleHref = featuredExample ? exampleHref(featuredExample) : '/examples/';
 ---
 
-<section id="contact-bottom" class="close">
+<section id="contact-bottom" class="close-section">
   <div class="wrap">
-    <p class="eyebrow"><em>Your move.</em></p>
-    <h2>Your best customer already said the thing that closes your next <span class="yel">deal</span>.</h2>
-    <p class="aside">
-      You just haven't captured it yet. One introduction. We handle the rest.
-    </p>
-    <div class="ctas">
-      <Button href="/contact/" variant="primary">Book a call</Button>
-      <Button href={featuredExampleHref} variant="secondary">See a real example first</Button>
+    <div class="close-panel">
+      <div class="close-left">
+        <h2>
+          Your best customer already said the thing that closes your next <em>deal</em>.
+        </h2>
+        <p class="aside">
+          Send us one warm introduction and we'll handle the ask, the interview, the edits, and customer sign-off.
+        </p>
+      </div>
+
+      <div class="close-right">
+        <div class="booking-host">
+          <div class="host-avatar">
+            <Image src={jonPhoto} alt="Jon McGreevy" width={56} height={56} loading="lazy" format="webp" />
+          </div>
+          <div class="host-meta">
+            <p class="panel-eyebrow">Start with a 20-minute intro call</p>
+            <p class="host-name">Jon McGreevy · Founder</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact">
+            <span class="fact-k">Duration</span>
+            <span class="fact-v">20-min intro call</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">Sales pitch</span>
+            <span class="fact-v">Zero pitch</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">Pricing</span>
+            <span class="fact-v">Fixed $4,500</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">Delivery</span>
+            <span class="fact-v">28 days flat</span>
+          </div>
+        </div>
+
+        <a href="/contact/" class="close-submit">
+          <span>Book a call</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+
+        <div class="secondary-links">
+          <a href={featuredExampleHref}>See a real example first →</a>
+          <p class="soft-note">
+            Or email a live case study for a free audit: <a href="mailto:jon@bestcasestud.io">jon@bestcasestud.io</a>
+          </p>
+        </div>
+      </div>
     </div>
-    <p class="soft-note">Or send us a case study you've already got and we'll tell you, free, what's letting it down. <a href="mailto:jon@bestcasestud.io">Email Jon →</a></p>
   </div>
 </section>
 
 <style>
-  .close {
-    background: var(--ink);
-    color: var(--bg);
-    padding: 140px 0;
+  .close-section {
+    background: var(--bg);
+    padding: 0 0 88px;
   }
-  .eyebrow {
-    font-family: var(--serif);
-    font-size: 18px;
+  .close-panel {
+    background: #161616;
+    color: #ffffff;
+    border-radius: 28px;
+    padding: clamp(36px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .close-left h2 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    margin: 0 0 22px;
+    color: #ffffff;
+    max-width: 14ch;
+  }
+  .close-left h2 em {
     font-style: italic;
-    color: #bdb7a8;
-    margin: 0 0 20px;
-  }
-  h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(56px, 7vw, 108px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    max-width: 18ch;
-    margin: 0 0 40px;
-    color: var(--bg);
-  }
-  h2 .yel {
-    background: var(--yellow);
-    color: var(--ink);
-    padding: 0 0.12em 0.04em;
-    display: inline-block;
+    color: #ffe56e;
   }
   .aside {
-    color: #bdb7a8;
-    font-size: 18px;
-    line-height: 1.55;
-    max-width: 54ch;
-    margin: 0 0 40px;
+    font-family: var(--font-sans);
+    font-size: 19px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    margin: 0;
+    max-width: 42ch;
   }
-  .ctas {
+
+  .close-right {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 32px;
     display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .booking-host {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .host-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 229, 110, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .host-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .host-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .panel-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #ffe56e;
+    margin: 0;
+  }
+  .host-name {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    flex-wrap: wrap;
   }
-  .close :global(.btn) {
-    border-color: var(--bg);
-    color: var(--bg);
+  .fact {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
-  .close :global(.btn.primary) {
-    background: var(--pink);
-    color: var(--ink);
-    border-color: var(--pink);
+  .fact-k {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cbd5e1;
   }
-  .close :global(.btn.primary:hover) {
-    background: var(--pink);
+  .fact-v {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .close-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: #ffe56e;
+    color: #161616;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    padding: 18px 28px;
+    border-radius: 12px;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .close-submit .arr {
+    transition: transform 0.2s ease;
+  }
+  .close-submit:hover {
+    background: #f5d84c;
+    transform: translateY(-1px);
+  }
+  .close-submit:hover .arr {
+    transform: translateX(4px);
+  }
+  .secondary-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .secondary-links > a {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .secondary-links > a:hover {
+    color: #ffe56e;
   }
   .soft-note {
-    margin: 28px 0 0;
-    font-size: 15px;
-    color: #bdb7a8;
-    font-style: italic;
+    margin: 0;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
   }
   .soft-note a {
-    color: var(--bg);
+    color: #ffe56e;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .close-panel {
+      grid-template-columns: 1fr;
+      padding: 36px 26px;
+    }
+  }
+  @media (max-width: 560px) {
+    .close-right {
+      padding: 22px;
+    }
+    .facts-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

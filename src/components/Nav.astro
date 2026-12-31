@@ -6,13 +6,8 @@ const featuredExample = examples.find((e) => e.slug === 'saasydb-leadforce-solut
 const exampleNavHref = exampleHref(featuredExample);
 
 interface Props {
-  /** When true, the nav starts transparent and is upgraded to the solid state once the user
-   * scrolls past the first <section>. Used on the home page over the pink hero. */
   transparent?: boolean;
-  /** When true, renders just the wordmark and a single CTA — no site links, no burger menu.
-   * Used on standalone paid-landing pages that intentionally have one job. */
   minimal?: boolean;
-  /** CTA href + label, used only when minimal is true. */
   minimalCtaHref?: string;
   minimalCtaLabel?: string;
 }
@@ -25,20 +20,53 @@ const {
 } = Astro.props;
 ---
 
-<header class:list={['nav', !transparent && 'scrolled', transparent && 'is-transparent']} id="nav">
+<header class:list={['nav', transparent && 'is-transparent']} id="nav">
   <div class="wrap nav-inner">
     <Wordmark asLink={!minimal} />
     {minimal ? (
-      <a href={minimalCtaHref} class="cta" data-track="cta_click" data-track-location="header">{minimalCtaLabel} →</a>
+      <a href={minimalCtaHref} class="cta" data-track="cta_click" data-track-location="header">
+        <span>{minimalCtaLabel}</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
     ) : (
       <nav aria-label="Primary">
         <ul class="desktop-links">
-          <li><a href="/how-it-works/">How it works</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
-          <li><a href={exampleNavHref}>Example</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="/contact/" class="cta">Book a call →</a></li>
+          <li><a class="nav-link" href="/how-it-works/">How it works</a></li>
+          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
+          <li><a class="nav-link" href="/examples/">Examples</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="nav-link dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <span>Resources</span>
+              <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="/blog/" role="menuitem">
+                <strong>Blog &amp; guides</strong>
+                <span>2027 pricing data &amp; playbooks</span>
+              </a>
+              <a href="/compare/" role="menuitem">
+                <strong>Compare agencies</strong>
+                <span>Side-by-side vendor breakdowns</span>
+              </a>
+              <a href="/scorecard/" role="menuitem">
+                <strong>Proof Scorecard</strong>
+                <span>Score your SaaS proof in 3 minutes</span>
+              </a>
+              <a href={exampleNavHref} role="menuitem">
+                <strong>Featured example</strong>
+                <span>SaasyDB × LeadForce Solutions</span>
+              </a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="/about/">About</a></li>
+          <li>
+            <a href="/contact/" class="cta">
+              <span>Book a call</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </li>
         </ul>
         <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span class="burger-line"></span>
@@ -52,20 +80,48 @@ const {
       <ul>
         <li><a href="/how-it-works/">How it works</a></li>
         <li><a href="/pricing/">Pricing</a></li>
-        <li><a href={exampleNavHref}>Example</a></li>
+        <li><a href="/examples/">Examples</a></li>
+        <li><a href="/blog/">Blog &amp; guides</a></li>
+        <li><a href="/compare/">Compare agencies</a></li>
+        <li><a href="/scorecard/">Proof Scorecard</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/blog/">Blog</a></li>
         <li><a href="/contact/">Contact</a></li>
-        <li><a href="/contact/" class="cta">Book a call →</a></li>
+        <li>
+          <a href="/contact/" class="cta">
+            <span>Book a call</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </div>
   )}
 </header>
 
 <script>
+  const nav = document.getElementById('nav');
   const burger = document.getElementById('burger');
   const menu = document.getElementById('mobile-menu');
-  const nav = document.getElementById('nav');
+
+  if (nav) {
+    const SOLID_AT = 24;
+    let ticking = false;
+    const sync = () => {
+      nav.classList.toggle('scrolled', window.scrollY > SOLID_AT);
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(sync);
+        }
+      },
+      { passive: true }
+    );
+    sync();
+  }
+
   if (burger && menu && nav) {
     const setMenuOpen = (open: boolean) => {
       nav.classList.toggle('menu-open', open);
@@ -76,11 +132,9 @@ const {
     burger.addEventListener('click', () => {
       setMenuOpen(!nav.classList.contains('menu-open'));
     });
-    // Close menu when a link is tapped
     menu.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => setMenuOpen(false));
     });
-    // Close menu on Escape and return focus to toggle button
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
         setMenuOpen(false);
@@ -88,37 +142,20 @@ const {
       }
     });
   }
-</script>
 
-{transparent && (
-  <script>
-    const nav = document.getElementById('nav');
-    if (nav) {
-      // Switch to the solid background as soon as the page is scrolled a little, rather than
-      // waiting for the whole hero to leave the viewport. On a tall (mobile) hero the old
-      // approach left the nav transparent for most of the scroll, so the wordmark and menu
-      // collided with hero copy passing underneath. A small threshold avoids that entirely
-      // while still showing the clean transparent nav at the very top.
-      const SOLID_AT = 24;
-      let ticking = false;
-      const sync = () => {
-        nav.classList.toggle('scrolled', window.scrollY > SOLID_AT);
-        ticking = false;
-      };
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(sync);
-          }
-        },
-        { passive: true }
-      );
-      sync();
-    }
-  </script>
-)}
+  document.querySelectorAll('.has-dropdown').forEach((item) => {
+    const trigger = item.querySelector('.dropdown-trigger');
+    if (!trigger) return;
+    item.addEventListener('mouseenter', () => trigger.setAttribute('aria-expanded', 'true'));
+    item.addEventListener('mouseleave', () => trigger.setAttribute('aria-expanded', 'false'));
+    item.addEventListener('focusin', () => trigger.setAttribute('aria-expanded', 'true'));
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains((e as FocusEvent).relatedTarget as Node)) {
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>
 
 <style>
   .nav {
@@ -127,24 +164,24 @@ const {
     left: 0;
     right: 0;
     z-index: 50;
-    padding: 20px 0;
+    padding: 24px 0;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
+  }
+  .nav.is-transparent:not(.scrolled) {
     background: transparent;
-    transition: background 0.25s, border-color 0.25s, padding 0.25s;
   }
   .nav.scrolled {
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
     padding: 14px 0;
+    background: rgba(249, 248, 245, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: rgba(22, 22, 22, 0.08);
   }
-  /* While the nav is still transparent over the pink hero, the wordmark's pink dot would
-     vanish into the background. Swap it to yellow until the nav switches to its solid state. */
-  .nav.is-transparent:not(.scrolled) {
-    --wordmark-dot: var(--yellow);
-  }
-  /* When mobile menu is open, always show solid background */
   .nav.menu-open {
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
+    border-bottom-color: var(--rule);
   }
   .nav-inner {
     display: flex;
@@ -155,55 +192,138 @@ const {
   nav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
   }
   .desktop-links {
     list-style: none;
     display: flex;
-    gap: 28px;
+    gap: 8px;
     padding: 0;
     margin: 0;
     align-items: center;
   }
-  nav a,
-  .nav-inner > a.cta {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 16px;
     font-weight: 500;
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.16s ease, color 0.16s ease;
   }
-  nav a.cta,
-  .nav-inner > a.cta {
-    background: var(--ink);
-    color: var(--bg);
-    padding: 10px 16px;
-    border-radius: 999px;
+  .nav-link:hover {
+    background: var(--surface);
+  }
+  .has-dropdown {
+    position: relative;
+  }
+  .chevron {
+    transition: transform 0.2s ease;
+    opacity: 0.7;
+  }
+  .has-dropdown:hover .nav-link,
+  .has-dropdown:focus-within .nav-link {
+    background: var(--surface);
+  }
+  .has-dropdown:hover .chevron,
+  .has-dropdown:focus-within .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 272px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px;
+    border: 1px solid rgba(41, 41, 41, 0.08);
+    box-shadow: 0 18px 40px -24px rgba(41, 41, 41, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+  .has-dropdown:hover .dropdown-menu,
+  .has-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown-menu a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    transition: background 0.15s ease;
+  }
+  .dropdown-menu a:hover {
+    background: var(--bg);
+  }
+  .dropdown-menu strong {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .dropdown-menu span {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .cta {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--dark);
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 8px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
   }
-  nav a.cta:hover,
-  .nav-inner > a.cta:hover {
-    background: #000;
+  .cta .arr {
+    transition: transform 0.18s ease;
   }
-  nav a:not(.cta):hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .cta:hover {
+    background: #000000;
+    color: #ffffff;
+    transform: translateY(-1px);
   }
-
-  /* Hamburger button — hidden on desktop */
+  .cta:hover .arr {
+    transform: translateX(3px);
+  }
   .burger {
     display: none;
     flex-direction: column;
     justify-content: center;
     gap: 6px;
-    width: 48px;
-    height: 48px;
-    padding: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
     cursor: pointer;
-    background: none;
-    border: none;
+    background: var(--surface);
+    border-radius: 8px;
   }
   .burger-line {
     display: block;
@@ -218,13 +338,11 @@ const {
   .menu-open .burger .burger-line:last-child {
     transform: translateY(-4px) rotate(-45deg);
   }
-
-  /* Mobile menu panel */
   .mobile-menu {
     display: none;
     background: var(--bg);
     border-bottom: 1px solid var(--rule);
-    padding: 0 48px 32px;
+    padding: 8px 20px 28px;
   }
   .mobile-menu ul {
     list-style: none;
@@ -232,37 +350,35 @@ const {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0;
   }
   .mobile-menu li {
     border-top: 1px solid var(--rule);
   }
+  .mobile-menu li:last-child {
+    border-top: none;
+    padding-top: 16px;
+  }
   .mobile-menu a {
     display: block;
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 500;
-    padding: 16px 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    padding: 14px 0;
     color: var(--ink);
   }
   .mobile-menu a.cta {
-    display: inline-block;
-    margin-top: 8px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--ink);
-    color: var(--bg);
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--dark);
+    color: #ffffff;
     padding: 14px 24px;
-    border-radius: 999px;
-    border: none;
+    border-radius: 10px;
   }
-  .mobile-menu li:last-child {
-    border-top: none;
-    padding-top: 8px;
-  }
-
   @media (max-width: 960px) {
     .desktop-links {
       display: none;
@@ -272,12 +388,6 @@ const {
     }
     .menu-open .mobile-menu {
       display: block;
-    }
-  }
-  @media (max-width: 900px) {
-    .mobile-menu {
-      padding-left: 24px;
-      padding-right: 24px;
     }
   }
 </style>

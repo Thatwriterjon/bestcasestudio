@@ -95,17 +95,19 @@ const itemListSchema = {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    background: var(--bg-2);
-    border: 1px solid var(--ink);
-    border-radius: 12px;
+    background: var(--surface);
+    border: none;
+    border-radius: 22px;
     padding: 40px;
     text-decoration: none;
-    color: var(--ink);
-    transition: transform 0.15s, background 0.15s;
+    color: var(--dark);
+    outline: 6px solid transparent;
+    transition: transform 0.18s ease, outline-color 0.18s ease, background 0.18s ease;
   }
   .ex-card:hover {
-    transform: translateY(-3px);
-    background: var(--pink);
+    transform: translateY(-2px);
+    outline-color: var(--yellow);
+    background: var(--surface);
   }
   .ex-client {
     font-family: var(--mono);

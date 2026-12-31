@@ -2,59 +2,121 @@
 interface Props {
   /** HTML allowed — use <em> for italics. */
   title: string;
-  /** Right-aligned mono number, e.g. "§ 01 / The case". */
+  /** Right-aligned or eyebrow label. */
   num?: string;
+  /** Optional uppercase sans eyebrow above the heading. */
+  eyebrow?: string;
+  /** Optional subhead paragraph below the heading. */
+  subhead?: string;
+  /** Horizontal alignment. Defaults to 'left' for inner pages; pass 'center' for Animalz-style homepage sections. */
+  align?: 'left' | 'center';
   /** Tighter bottom margin variant. */
   compact?: boolean;
-  /** Heading level to render. Defaults to h2 (the component's normal use as a sub-section
-   *  header under a page's own h1). Pass 'h1' on pages where this is the only heading. */
+  /** Heading level to render. Defaults to h2. */
   level?: 'h1' | 'h2';
 }
 
-const { title, num, compact = false, level = 'h2' } = Astro.props;
+const {
+  title,
+  num,
+  eyebrow,
+  subhead,
+  align = 'left',
+  compact = false,
+  level = 'h2',
+} = Astro.props;
 const Tag = level;
 ---
 
-<div class:list={['sec-head', compact && 'compact']}>
-  <Tag set:html={title} />
-  {num && <span class="sec-num">{num}</span>}
+<div class:list={['sec-head', align === 'center' && 'is-center', compact && 'compact']}>
+  {eyebrow && <p class="sec-eyebrow">{eyebrow}</p>}
+  <div class="sec-head-row">
+    <Tag set:html={title} />
+    {num && align === 'left' && <span class="sec-num">{num}</span>}
+  </div>
+  {subhead && <p class="sec-subhead">{subhead}</p>}
 </div>
 
 <style>
   .sec-head {
+    margin-bottom: 40px;
+  }
+  .sec-head.compact {
+    margin-bottom: 24px;
+  }
+  .sec-head.is-center {
+    text-align: center;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+  }
+  .sec-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+  }
+  .sec-head-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 64px;
     gap: 32px;
   }
-  .sec-head.compact {
-    margin-bottom: 48px;
+  .sec-head.is-center .sec-head-row {
+    justify-content: center;
   }
+  .sec-head h1,
   .sec-head h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(40px, 5vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
     margin: 0;
-    max-width: 20ch;
+    color: var(--ink);
+    max-width: 19ch;
   }
+  .sec-head.is-center h1,
+  .sec-head.is-center h2 {
+    max-width: 17ch;
+  }
+  .sec-head h1 :global(em),
   .sec-head h2 :global(em) {
     font-style: italic;
   }
-  .sec-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .sec-subhead {
+    font-family: var(--font-sans);
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.48;
     color: var(--ink-soft);
+    margin: 18px 0 0;
+    max-width: 58ch;
+  }
+  .sec-head.is-center .sec-subhead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sec-num {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
     white-space: nowrap;
   }
   @media (max-width: 700px) {
-    .sec-head {
+    .sec-head-row {
       flex-direction: column;
       gap: 12px;
+    }
+    .sec-head.is-center .sec-head-row {
+      align-items: center;
     }
   }
 </style>

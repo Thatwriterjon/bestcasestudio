@@ -1,110 +1,167 @@
 ---
 import SectionHead from '../SectionHead.astro';
+
+const oldWay = [
+  'Your only proof is a logo wall and a claim',
+  "Champions can't answer finance, IT, or sceptical VPs",
+  'Deals go quiet and shortlists stay out of reach',
+  'Sales calls spent defending instead of proving',
+  'The case study sits “pending” for months',
+];
+
+const bestCaseWay = [
+  'Real, named customers speaking on the record',
+  'Answers buying-committee objections before they stall',
+  'Video, written, and social assets from one 25-min call',
+  'Jessie handles the ask, scheduling, and sign-off',
+  'Delivered in 28 days, never dies in draft',
+];
 ---
 
-<section id="problem" aria-label="Why deals stall after a good sales call">
+<section id="problem" class="vs-section" aria-label="The old way vs the Best Case way">
   <div class="wrap">
-    <div class="two-col">
-      <div class="col-prose">
-        <SectionHead title="Buyers decide before they talk to you. Then someone asks <em>'why them?'</em>" />
-        <div class="prose-body">
-          <p>Most of the buying decision happens before your sales team is even in the room. By the time a prospect books a call, they've already shortlisted you.</p>
-          <p><em>Then it stalls.</em> Someone else on the buying committee, finance, IT, a sceptical VP, asks why you, specifically. And your sales team has a logo wall and a claim.</p>
-          <p>A logo wall isn't an answer. A real customer, on the record, is.</p>
-        </div>
-      </div>
-      <div class="col-diag">
-        <h3>Ring a bell?</h3>
+    <SectionHead
+      align="center"
+      title="Customer proof is <em>evolving</em>"
+      subhead="Most of the buying decision happens before sales enters the room. Then someone on the buying committee asks “why them?”"
+    />
+
+    <div class="vs-deck">
+      <article class="vs-card vs-old">
+        <h3>The old way</h3>
         <ul>
-          <li>A champion likes you but can't get the rest of the committee to agree</li>
-          <li>Finance or IT asks questions your site never answers</li>
-          <li>Your only proof is a logo wall</li>
-          <li>Your happy customer was never asked</li>
-          <li>The case study has been "pending" for months</li>
+          {oldWay.map((item) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 12h6" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
         </ul>
-        <p class="closing">If any of these sound familiar, your sales team needs an answer to "why them?"</p>
-      </div>
+      </article>
+
+      <div class="vs-divider" aria-hidden="true">vs.</div>
+
+      <article class="vs-card vs-new">
+        <h3>The Best Case way</h3>
+        <ul>
+          {bestCaseWay.map((item) => (
+            <li>
+              <svg class="vs-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" />
+                <path d="M8 12.2l2.6 2.6L16.2 9.2" stroke="#161616" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 120px 0;
+  .vs-section {
+    padding: 0 0 136px;
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
   }
-  .two-col {
+  .vs-deck {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .col-prose :global(.sec-head) {
-    margin-bottom: 48px;
-  }
-  .col-prose :global(.sec-head h2) {
-    font-size: clamp(36px, 4.5vw, 56px);
-  }
-  .prose-body {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 28px;
     margin-top: 48px;
   }
-  .prose-body p {
-    font-size: 21px;
-    line-height: 1.55;
-    color: var(--ink);
+  .vs-card {
+    border-radius: 20px;
+    padding: 40px 38px;
+  }
+  .vs-old {
+    background: var(--bg-2);
+    color: var(--dark);
+    border: 1px solid rgba(41, 41, 41, 0.08);
+  }
+  .vs-new {
+    background: var(--dark);
+    color: #ffffff;
+  }
+  .vs-card h3 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     margin: 0 0 24px;
   }
-  .prose-body p:last-child {
-    margin-bottom: 0;
+  .vs-old h3 {
+    color: var(--ink-soft);
   }
-  .prose-body p :global(em) {
-    font-style: italic;
+  .vs-new h3 {
+    color: #ffffff;
   }
-  h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(28px, 3.5vw, 36px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 32px;
-  }
-  ul {
+  .vs-card ul {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 0 0 32px;
-  }
-  li {
-    font-family: var(--serif);
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--ink);
-    padding: 12px 0;
-    border-bottom: 1px solid var(--rule);
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
     gap: 16px;
   }
-  li:first-child {
-    border-top: 1px solid var(--rule);
-  }
-  li::before {
-    content: '—';
-    color: var(--ink-soft);
-    flex-shrink: 0;
-  }
-  .closing {
-    font-family: var(--serif);
+  .vs-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    font-family: var(--font-sans);
     font-size: 17px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
-    font-style: italic;
+    line-height: 1.45;
   }
-  @media (max-width: 900px) {
-    .two-col {
+  .vs-old li {
+    color: #4a4741;
+  }
+  .vs-old li svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--ink-faint);
+  }
+  .vs-new li {
+    color: #f6f4ef;
+    font-weight: 500;
+  }
+  .vs-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #ffe56e;
+  }
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--ink-faint);
+    padding: 0 4px;
+  }
+
+  @media (max-width: 960px) {
+    .vs-section {
+      padding: 0 0 96px;
+    }
+    .vs-deck {
       grid-template-columns: 1fr;
-      gap: 48px;
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .vs-card {
+      padding: 32px 26px;
+    }
+    .vs-divider {
+      font-size: 24px;
     }
   }
 </style>

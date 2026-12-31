@@ -251,8 +251,7 @@ const faqSchema = {
   /* Intro */
   .pricing-intro {
     background: var(--bg);
-    padding: 180px 0 80px;
-    border-bottom: 1px solid var(--rule);
+    padding: 164px 0 36px;
   }
   .eyebrow {
     color: var(--ink-soft);
@@ -274,17 +273,17 @@ const faqSchema = {
   /* Finance strip */
   .finance-strip {
     background: var(--bg);
-    padding: 72px 0 0;
+    padding: 36px 0 0;
   }
   .finance-card {
-    background: var(--bg-2);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--pink);
-    border-radius: 12px;
+    background: var(--surface);
+    border: none;
+    border-left: 4px solid var(--pink);
+    border-radius: 20px;
     padding: 36px 40px;
   }
   .finance-eyebrow {
-    color: var(--pk-accent, #b0492e);
+    color: var(--pink-ink);
     margin: 0 0 12px;
   }
   .finance-card h2 {
@@ -321,20 +320,22 @@ const faqSchema = {
   /* Cost comparison */
   .cost-compare {
     background: var(--bg);
-    padding: 120px 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 96px 0;
   }
   .cost-compare h2 {
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
     line-height: 1.05;
     letter-spacing: -0.02em;
-    margin: 0 0 40px;
+    margin: 0 0 32px;
     max-width: 20ch;
   }
   .table-wrap {
     position: relative;
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 28px 36px;
   }
   .table-scroll {
     overflow-x: auto;
@@ -382,7 +383,7 @@ const faqSchema = {
     font-weight: 500;
     color: var(--ink-soft);
     text-align: left;
-    padding: 0 20px 14px 0;
+    padding: 0 16px 14px 16px;
   }
   .cost-compare tbody th[scope='row'] {
     font-family: var(--serif);
@@ -392,7 +393,7 @@ const faqSchema = {
   }
   .cost-compare td,
   .cost-compare tbody th {
-    padding: 18px 20px 18px 0;
+    padding: 18px 16px;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
     font-size: 16px;
@@ -403,9 +404,16 @@ const faqSchema = {
   .cost-compare tr.is-kit td {
     background: var(--yellow);
     font-weight: 600;
+    border-bottom-color: rgba(41, 41, 41, 0.12);
   }
   .cost-compare tr.is-kit th[scope='row'] {
     font-weight: 700;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+  .cost-compare tr.is-kit td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
   }
   .table-note {
     margin: 32px 0 0;
@@ -424,14 +432,13 @@ const faqSchema = {
 
   /* FAQ */
   .pricing-faq {
-    padding: 120px 0;
+    padding: 72px 0 120px;
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
   }
   .faq-head {
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0 0 16px;
@@ -443,35 +450,38 @@ const faqSchema = {
     font-size: 19px;
     line-height: 1.45;
     max-width: 60ch;
-    margin: 0 0 40px;
+    margin: 0 0 36px;
     color: var(--ink-soft);
   }
   .faq-list {
-    border-top: 1px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .faq-subhead {
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 34px);
     line-height: 1.15;
     letter-spacing: -0.015em;
-    margin: 64px 0 24px;
+    margin: 56px 0 20px;
   }
   details.q {
-    border-bottom: 1px solid var(--rule);
-    padding: 0;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 0 28px;
   }
   details.q summary {
     list-style: none;
-    padding: 28px 0;
+    padding: 24px 0;
     cursor: pointer;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 24px;
     font-family: var(--serif);
-    font-weight: 500;
-    font-size: 24px;
+    font-weight: 400;
+    font-size: 22px;
     line-height: 1.25;
     letter-spacing: -0.01em;
     transition: color 0.15s;
@@ -480,18 +490,24 @@ const faqSchema = {
     display: none;
   }
   details.q .marker {
-    flex: 0 0 32px;
-    text-align: right;
-    font-family: var(--serif);
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 32px;
+    font-size: 22px;
     line-height: 1;
-    color: var(--ink);
-    transition: transform 0.2s;
-    font-style: italic;
+    color: var(--dark);
+    transition: transform 0.2s ease, background 0.2s ease;
   }
   details.q[open] .marker {
     transform: rotate(45deg);
+    background: var(--yellow);
   }
   details.q .a {
     padding: 0 0 32px;

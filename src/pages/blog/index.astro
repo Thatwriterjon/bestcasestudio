@@ -253,16 +253,17 @@ const blogItemListSchema = {
   }
   .jump-nav a {
     display: inline-block;
-    padding: 8px 14px;
-    border: 1px solid var(--rule);
+    padding: 9px 16px;
+    border: none;
     border-radius: 999px;
-    background: var(--bg-2);
-    color: var(--ink);
-    transition: border-color 0.15s ease, background 0.15s ease;
+    background: var(--surface);
+    color: var(--dark);
+    font-weight: 600;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
   .jump-nav a:hover {
-    border-color: var(--ink);
     background: var(--yellow);
+    transform: translateY(-1px);
   }
 
   .blog-group {
@@ -292,17 +293,24 @@ const blogItemListSchema = {
     max-width: 64ch;
   }
   .group-list {
-    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
   .post-card {
     display: block;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 28px 32px;
+    background: var(--surface);
+    border-radius: 18px;
+    outline: 5px solid transparent;
+    transition: outline-color 0.2s ease, transform 0.2s ease;
+  }
+  .post-card:hover {
+    outline-color: #e2e1de;
+    transform: translateY(-2px);
   }
   .post-card:hover h3 {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1.5px;
+    color: var(--pink-ink);
   }
   .post-card time {
     color: var(--ink-soft);

@@ -1,9 +1,6 @@
 ---
-import Button from '../Button.astro';
 import { examples, exampleHref } from '../../data/examples';
 
-// "See a real example" points at a specific finished case study (SaasyDB), not the hub —
-// a concrete example converts better than a directory.
 const featuredExample = examples.find((e) => e.slug === 'saasydb-leadforce-solutions');
 const featuredExampleHref = featuredExample ? exampleHref(featuredExample) : '/examples/';
 ---
@@ -11,24 +8,24 @@ const featuredExampleHref = featuredExample ? exampleHref(featuredExample) : '/e
 <!-- H1 alternate, kept for later testing:
 "Your case study isn't there to win the deal. It's there to prove the buyer is right to choose you." -->
 <section class="hero" aria-label="Introduction">
-  <div class="wrap">
-    <p class="hero-kicker">B2B case studies, done for you</p>
-    <div class="hero-grid">
-      <div class="hero-head">
-        <h1 class="hero-display">Real customer proof, <span class="yel">without</span> chasing your customers.</h1>
-      </div>
-      <div class="hero-right">
-        <p class="lede lede-lead">
-          Make one warm intro. We run a 25-minute interview and turn it into a video and written case study, plus social clips, in 28 days.
-        </p>
-        <p class="lede">
-          Your customer approves everything before it goes live.
-        </p>
-        <div class="ctas">
-          <Button href="/contact/" variant="primary" class="hero-cta">Book a call</Button>
-          <Button href={featuredExampleHref} variant="secondary">See a real example</Button>
-        </div>
-      </div>
+  <div class="wrap hero-inner">
+    <h1 class="hero-display">
+      Real customer proof, <em>without</em> chasing your customers.
+    </h1>
+
+    <p class="hero-sub">
+      Make one warm intro and we turn a single 25-minute customer interview into a video and written case study, plus social clips, delivered and customer-approved in 28 days.
+    </p>
+
+    <div class="ctas">
+      <a href="/contact/" class="hero-cta-primary">
+        <span>Book a call</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a href={featuredExampleHref} class="hero-cta-secondary">
+        <span>See a real example</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -38,116 +35,110 @@ const featuredExampleHref = featuredExample ? exampleHref(featuredExample) : '/e
     background: var(--bg);
     color: var(--ink);
     position: relative;
-    overflow: hidden;
-    padding: 124px 0 80px;
+    padding: 164px 0 88px;
+    display: flex;
+    align-items: center;
   }
-  .hero::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--rule);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(36px, 4.8vw, 72px);
-    align-items: start;
-  }
-  .hero-head {
-    margin-top: 0;
-  }
-  .hero-kicker {
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #9e1c78;
-    margin: 0 0 20px;
+  .hero-inner {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .hero-display {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(44px, 6vw, 96px);
-    line-height: 1;
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 400;
+    font-size: clamp(44px, 6.2vw, 82px);
+    line-height: 1.02;
     letter-spacing: -0.025em;
     margin: 0;
     max-width: 15ch;
+    color: var(--dark);
   }
   .hero-display em {
     font-style: italic;
-    font-weight: 500;
   }
-  .hero-display .yel {
-    background: var(--yellow);
-    padding: 0 0.12em 0.04em;
-    display: inline-block;
-    line-height: 0.94;
-  }
-  .hero-right {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    max-width: 44ch;
-    /* Optically align the first line of the subhead with the cap-height of the display H1. */
-    padding-top: 0.35em;
-  }
-  .hero-right .lede {
-    font-family: var(--serif);
+  .hero-sub {
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: clamp(17px, 1.35vw, 20px);
+    font-size: clamp(18px, 1.8vw, 22px);
     line-height: 1.5;
-    margin: 0 0 18px;
-    color: var(--ink);
-  }
-  .hero-right .lede-lead {
-    margin-bottom: 18px;
-  }
-  .hero-right .lede:last-of-type {
-    margin-bottom: 32px;
-  }
-  .hero-right .lede :global(em) {
-    font-style: italic;
-    color: var(--ink);
+    color: var(--ink-soft);
+    margin: 24px 0 0;
+    max-width: 54ch;
   }
   .ctas {
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+  }
+  .hero-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
+    background: var(--dark);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1;
+    padding: 19px 30px;
+    border-radius: 10px;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
-  .ctas :global(.btn) {
-    width: auto;
+  .hero-cta-primary:hover {
+    background: #000000;
+    color: #ffffff;
+    transform: translateY(-1px);
   }
-  @media (max-width: 960px) {
+  .hero-cta-primary .arr,
+  .hero-cta-secondary .arr {
+    transition: transform 0.2s ease;
+  }
+  .hero-cta-primary:hover .arr,
+  .hero-cta-secondary:hover .arr {
+    transform: translateX(4px);
+  }
+  .hero-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--dark);
+    border: 1px solid rgba(41, 41, 41, 0.16);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1;
+    padding: 19px 26px;
+    border-radius: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .hero-cta-secondary:hover {
+    border-color: var(--dark);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 720px) {
     .hero {
-      padding: 96px 0 56px;
+      padding: 132px 0 60px;
     }
-    .hero-display {
-      line-height: 1.04;
-    }
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .hero-right {
-      max-width: 52ch;
-      padding-top: 0;
-    }
-  }
-  @media (max-width: 600px) {
-    /* Full-width, stacked CTAs make for comfortable tap targets on phones. */
     .ctas {
+      width: 100%;
       flex-direction: column;
     }
-    .ctas :global(.btn) {
+    .hero-cta-primary,
+    .hero-cta-secondary {
       width: 100%;
-      justify-content: center;
-      text-align: center;
     }
   }
 </style>

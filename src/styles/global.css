@@ -1,5 +1,4 @@
-/* Newsreader Variable — self-hosted for stable preload paths.
-   Replaces @fontsource-variable/newsreader imports. */
+/* Newsreader Variable — self-hosted fallback for display serif. */
 @font-face {
   font-family: 'Newsreader Variable';
   font-style: normal;
@@ -33,7 +32,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* IBM Plex Mono 400+500 — self-hosted for stable paths. */
+/* IBM Plex Mono 400+500 — self-hosted for technical labels. */
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
@@ -68,34 +67,58 @@
 }
 
 :root {
-  --bg: #f6f3ec;
-  --bg-2: #efebe1;
-  --ink: #1c1b18;
-  --ink-soft: #5b574e;
-  --ink-faint: #6b6558;
-  --rule: rgba(28, 27, 24, 0.125);
-  --pink: #ff7ae7;
+  /* Monochrome editorial canvas + single signature logo yellow (#FFE56E) */
+  --bg: #f9f8f5;
+  --bg-2: #efede6;
+  --surface: #ffffff;
+  --dark: #161616;
+  --ink: #161616;
+  --ink-soft: #52514c;
+  --ink-faint: #6f6d66;
+  --rule: rgba(22, 22, 22, 0.11);
+  --rule-strong: #d8d5cc;
+
+  /* Single accent: signature logo yellow */
+  --accent: #ffe56e;
+  --accent-hover: #f5d84c;
+  --accent-soft: #fcf8e8;
+  --accent-on-dark: #ffe56e;
+
+  /* Legacy tokens remapped to monochrome + yellow so no pink or terracotta leaks */
+  --pink: #ffe56e;
+  --pink-hover: #f5d84c;
+  --pink-soft: #fcf8e8;
+  --pink-ink: #161616;
   --yellow: #ffe56e;
-  --serif: 'Newsreader Variable', Newsreader, Georgia, serif;
+  --yellow-hover: #f5d84c;
+  --yellow-soft: #fcf8e8;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: var(--font-display);
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---- Case study preview palette ----
-     Warm cream editorial tokens for the case study preview section (2A) and the
-     /examples case-study page (2B). Scoped by convention to those surfaces only —
-     the rest of the site keeps its pink/yellow accents. From design_handoff_proof_kit. */
-  --pk-surface: #fbf9f3;      /* cards, panels */
-  --pk-surface-2: #f7f4ec;    /* inset sections, rail */
-  --pk-panel: #f4f1e8;        /* viewer / page backdrop */
-  --pk-ink: #201d16;          /* primary text, dark CTA */
-  --pk-ink-body: #4a4436;     /* article body copy */
-  --pk-muted: #6f6857;        /* secondary text */
-  --pk-faint: #686153;        /* mono labels, captions (WCAG AA >= 5.3:1 on #fbf9f3) */
-  --pk-line: #e3dccb;         /* hairline borders */
-  --pk-line-2: #ede7d8;       /* lighter dividers */
-  --pk-line-strong: #ddd5c2;  /* card / frame borders */
-  --pk-accent: #b0492e;       /* eyebrows, active states, italic emphasis, metrics */
-  --pk-accent-hover: #8f3a24; /* link hover */
-  --pk-dark: #1b1913;         /* video / clip frames */
+  /* Case study preview & /examples palette harmonized with monochrome + yellow */
+  --pk-surface: #ffffff;
+  --pk-surface-2: #efede6;
+  --pk-panel: #f9f8f5;
+  --pk-ink: #161616;
+  --pk-ink-body: #3e3d3a;
+  --pk-muted: #52514c;
+  --pk-faint: #6f6d66;
+  --pk-line: #e4e1d8;
+  --pk-line-2: #efede6;
+  --pk-line-strong: #d8d5cc;
+  --pk-accent: #161616;
+  --pk-accent-hover: #000000;
+  --pk-dark: #161616;
 }
 
 *,
@@ -105,12 +128,7 @@
 }
 
 html {
-  /* Always reserve space for the vertical scrollbar so navigating between pages of
-     different heights doesn't shift the centered layout sideways (which made the fixed
-     nav's wordmark and menu appear to "jump" when switching examples). */
   scrollbar-gutter: stable;
-  /* Offset in-page anchor jumps (e.g. "What you get", "Proof") so the fixed nav doesn't
-     cover the target heading when it scrolls into view. */
   scroll-padding-top: 96px;
 }
 
@@ -126,15 +144,21 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
 }
 
 body {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
 }
 
 a {
@@ -147,8 +171,8 @@ em {
 }
 
 ::selection {
-  background: var(--pink);
-  color: var(--ink);
+  background: #ffe56e;
+  color: #161616;
 }
 
 img,
@@ -168,44 +192,44 @@ button {
 }
 
 .mono {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
 }
 
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
 .wrap {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding-left: 48px;
-  padding-right: 48px;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
 .wrap-tight {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding-left: 48px;
-  padding-right: 48px;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
-/* Article container — single readable column for long-form pages.
-   Use on every section of an article so prose fills its visible width
-   instead of pooling on the left of a wider container. */
 .wrap-article {
   max-width: 780px;
   margin: 0 auto;
-  padding-left: 48px;
-  padding-right: 48px;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
-/* Two-column section layout for marketing pages.
-   Apply to a .wrap div as: <div class="wrap cols">
-     <div class="col-head">heading + eyebrow + optional lede</div>
-     <div class="col-body">paragraphs / lists / CTAs</div>
-   </div>
-   Stops prose-heavy sections from collapsing into a thin left-aligned
-   column inside the 1440px wrap. Stacks on viewports under 1100px. */
+/* Two-column section layout for marketing pages. */
 .cols {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) 2fr;
@@ -219,16 +243,18 @@ button {
 .cols .col-head h2 {
   margin: 0;
   max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 .cols .col-head .eyebrow {
   margin-bottom: 24px;
 }
 .cols .col-head .lede {
-  font-size: 20px;
-  line-height: 1.45;
+  font-size: 19px;
+  line-height: 1.5;
   color: var(--ink-soft);
   margin: 24px 0 0;
-  max-width: 32ch;
+  max-width: 34ch;
 }
 .cols .col-body > *:first-child {
   margin-top: 0;
@@ -237,15 +263,12 @@ button {
   margin-top: 32px;
 }
 
-/* Heading block for full-width sections (tables, image grids, etc.)
-   Use when the body content needs the full wrap width and shouldn't be
-   forced into the cols grid. */
 .sec-head-block {
   margin-bottom: 32px;
 }
 .sec-head-block .lede {
-  font-size: 20px;
-  line-height: 1.45;
+  font-size: 19px;
+  line-height: 1.5;
   color: var(--ink-soft);
   margin: 16px 0 0;
   max-width: 60ch;
@@ -255,13 +278,15 @@ button {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--dark);
+  color: #ffffff;
   padding: 12px 16px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
   z-index: 100;
 }
 
@@ -270,16 +295,11 @@ button {
   top: 16px;
 }
 
-/* Consistent, on-brand keyboard focus ring across all interactive elements. Kept at zero
-   specificity via :where() so component styles still win — only the ring is standardised.
-   The outline follows each element's own border-radius (pills, cards) automatically. */
 :where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--dark);
   outline-offset: 3px;
 }
 
-/* Respect users who prefer reduced motion: neutralise transitions, transforms-on-hover,
-   and smooth scrolling site-wide. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -308,7 +328,7 @@ button {
   .wrap,
   .wrap-tight,
   .wrap-article {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
