@@ -100,7 +100,7 @@
   --radius-lg: 24px;
 
   /* Typography */
-  --font-display: 'Fraunces', 'Newsreader Variable', Georgia, serif;
+  --font-display: 'Gambetta', 'Newsreader Variable', Georgia, serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --serif: var(--font-display);
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -153,12 +153,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3 {
-  font-variation-settings: 'SOFT' 100, 'WONK' 0;
 }
 
 a {
@@ -244,7 +238,7 @@ button {
   margin: 0;
   max-width: 18ch;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
 }
 .cols .col-head .eyebrow {
   margin-bottom: 24px;
